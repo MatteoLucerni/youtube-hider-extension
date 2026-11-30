@@ -717,7 +717,7 @@ async function findOpenManagerTab(pageUrl) {
 
 async function openManagerPage(list, current) {
   const pageUrl = chrome.runtime.getURL('popup/manage.html');
-  const currentParam = Array.isArray(current) && current.length ? '&current=' + encodeURIComponent(current.join(',')) : '';
+  const currentParam = Array.isArray(current) ? '&current=' + encodeURIComponent(current.join(',')) : '';
   const hash = MANAGE_PAGE_LISTS.includes(list) ? '#' + list + currentParam : '';
   let existing = null;
   try {

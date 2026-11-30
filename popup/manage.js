@@ -522,9 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function readHash() {
     const [rawId, ...rest] = location.hash.replace(/^#/, '').split('&');
     const params = new URLSearchParams(rest.join('&'));
-    if (params.has('current')) {
-      currentChannels = new Set(params.get('current').split(',').filter(Boolean));
-    }
+    currentChannels = new Set((params.get('current') || '').split(',').filter(Boolean));
     const id = decodeURIComponent(rawId);
     return listsById[id] ? id : MANAGE_LISTS[0].id;
   }

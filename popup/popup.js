@@ -158,7 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
     Object.assign(state, updates);
     chrome.storage.sync.set(updates, () => {
       void chrome.runtime.lastError;
-      updateToolbarBadge();
       scheduleContextRefresh();
     });
   }
@@ -190,17 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function isFilterEffective(filter) {
     return isFilterOn(filter) && !isFilterOverlapping(filter) && pagesEnabledCount(filter) > 0;
-  }
-
-  function updateToolbarBadge() {
-    const active =
-      state.extensionEnabled &&
-      (isFilterEffective('hide') ||
-        isFilterEffective('views') ||
-        isFilterEffective('date') ||
-        Object.values(FORMAT_TOGGLES).some(key => state[key]));
-    chrome.action.setBadgeText({ text: getBadgeText(active) });
-    chrome.action.setBadgeBackgroundColor({ color: active ? '#008000' : '#808080' });
   }
 
   function enableAllPagesIfNone(filter, updates) {
@@ -981,7 +969,6 @@ document.addEventListener('DOMContentLoaded', () => {
       syncStatus.marked = local[MARKED_WATCHED_SYNC_STATE_KEY] || null;
       renderAll();
       if (isFirstInstall) storeSync(Object.assign({}, SYNC_DEFAULTS));
-      else updateToolbarBadge();
     });
   });
 

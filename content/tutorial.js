@@ -615,7 +615,12 @@ function startSpotlightTour() {
     if (repositionFrame) return;
     repositionFrame = requestAnimationFrame(() => {
       repositionFrame = 0;
-      if (tutorialActive) layout();
+      if (!tutorialActive) return;
+      layout();
+      const step = steps[currentStep];
+      if (step.section && headerDropdownOpen) {
+        sendMessageToHeaderDropdown({ type: 'YH_TOUR_HIGHLIGHT', section: step.section });
+      }
     });
   };
   window.addEventListener('resize', tourRepositionHandler);
