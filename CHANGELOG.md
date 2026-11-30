@@ -14,6 +14,10 @@
 - **The Manage page follows the menu**: Marked as watched is the last tab, the channel of the tab you came from is marked **Open in your tab**, the Move button takes the color of the list it moves to, and everything pasted that is not a channel is listed with the reason, such as a video link or a word without @
 - Interface sentences no longer end with a period, in every language
 
+**Fixed**
+
+- The toolbar badge said a filter was active when only Shorts in Search results was on, even though that switch does nothing while Shorts itself is off
+
 **Removed**
 
 - The Advanced Controls setting and the old "Open settings in a tab" handler, which nothing used any more

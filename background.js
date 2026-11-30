@@ -601,7 +601,7 @@ function getBadgeText(flags = {}) {
       (flags.viewsHideMaxThreshold || 0) > 0) &&
     !isRangeOverlapping(flags.viewsHideThreshold, flags.viewsHideMaxThreshold) &&
     ['viewsHideHomeEnabled', 'viewsHideSearchEnabled', 'viewsHideSubsEnabled', 'viewsHideChannelEnabled', 'viewsHideCorrEnabled'].some(k => flags[k]);
-  const shortsActive = flags.hideShortsEnabled || flags.hideShortsSearchEnabled;
+  const shortsActive = !!flags.hideShortsEnabled;
   const mixesPlaylistsActive = flags.hideMixesEnabled || flags.hidePlaylistsEnabled || flags.hideLivesEnabled;
   const dateOn =
     ((flags.dateFilterNewerThreshold || 0) > 0 ||
