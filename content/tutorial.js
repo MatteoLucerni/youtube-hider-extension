@@ -10,6 +10,12 @@ const TOUR_EDGE = 16;
 const TOUR_GAP = 12;
 const TOUR_CARD_WIDTH = 320;
 const TOUR_WIDE_MIN = 720;
+const TOUR_MOVE_MS = 320;
+const TOUR_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+
+function prefersReducedTourMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 function getTutorialCSS() {
   return `
@@ -39,9 +45,9 @@ function getTutorialCSS() {
       line-height: 1.5;
       overflow-wrap: break-word;
       hyphens: auto;
-      animation: yh-card-in 160ms ease-out;
     }
     .yh-welcome {
+      animation: yh-card-in 160ms ease-out;
       width: 100%; max-width: 400px;
       padding: 24px;
       align-items: center; gap: 12px;
@@ -89,7 +95,7 @@ function getTutorialCSS() {
     .yh-sheet { position: fixed; z-index: 2147483647; left: 8px; right: 8px; width: auto; }
     .yh-sheet.is-bottom { bottom: 8px; }
     .yh-sheet.is-top { top: 8px; }
-    .yh-center { position: fixed; z-index: 2147483647; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(100vw - 32px); max-width: 400px; }
+    .yh-center { position: fixed; z-index: 2147483647; width: calc(100vw - 32px); max-width: 400px; }
     .yh-arrow {
       position: fixed; z-index: 2147483647;
       width: 12px; height: 12px;
@@ -103,13 +109,15 @@ function getTutorialCSS() {
     .yh-arrow[hidden] { display: none; }
     .yh-highlight {
       position: fixed; z-index: 2147483646;
+      border: 2px solid transparent;
       border-radius: 8px;
       box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.62);
       pointer-events: none;
-      transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
+      transition-property: top, left, width, height, border-radius, border-color;
+      transition-duration: ${TOUR_MOVE_MS}ms;
+      transition-timing-function: ${TOUR_EASING};
     }
-    .yh-highlight.has-ring { border: 2px solid #10b981; }
-    .yh-highlight.is-full { inset: 0; border-radius: 0; box-shadow: none; background: rgba(0, 0, 0, 0.62); }
+    .yh-highlight.has-ring { border-color: #10b981; }
     .yh-target-hit {
       position: fixed; z-index: 2147483647;
       pointer-events: auto;
@@ -143,10 +151,8 @@ function getTutorialCSS() {
       .yh-lines { display: none; }
     }
     @keyframes yh-card-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-    .yh-center { animation-name: yh-center-in; }
-    @keyframes yh-center-in { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
-      .yh-card, .yh-center { animation: none; }
+      .yh-welcome { animation: none; }
       .yh-highlight { transition: none; }
     }
   `;
@@ -318,8 +324,13 @@ function placeTourCard(card, arrow, targetRect, avoidRect) {
   arrow.hidden = true;
 
   if (!targetRect) {
-    card.classList.add(vw >= TOUR_WIDE_MIN ? 'yh-center' : 'yh-sheet');
-    if (vw < TOUR_WIDE_MIN) card.classList.add('is-bottom');
+    if (vw >= TOUR_WIDE_MIN) {
+      card.classList.add('yh-center');
+      card.style.left = Math.round((vw - card.offsetWidth) / 2) + 'px';
+      card.style.top = Math.max(TOUR_EDGE, Math.round((vh - card.offsetHeight) / 2)) + 'px';
+    } else {
+      card.classList.add('yh-sheet', 'is-bottom');
+    }
     return;
   }
 
@@ -535,24 +546,24 @@ function startSpotlightTour() {
     return next;
   }
 
-  function layout() {
+  let cardPlaced = false;
+
+  function layout(mode) {
     const step = steps[currentStep];
     const rect = targetRectFor(step);
-    highlight.className = 'yh-highlight';
-    highlight.style.cssText = '';
+    const animate = mode && cardPlaced && !prefersReducedTourMotion();
+    const before = animate ? card.getBoundingClientRect() : null;
+    card.getAnimations().forEach(animation => animation.cancel());
+    placeTourCard(card, arrow, rect, step.target === 'dropdown' ? getHeaderDropdownRect() : null);
     hit.hidden = true;
+    highlight.classList.toggle('has-ring', step.target === 'gear');
+    let hole;
     if (!rect) {
-      highlight.classList.add('is-full');
+      const cardRect = card.getBoundingClientRect();
+      hole = { top: cardRect.top + cardRect.height / 2, left: cardRect.left + cardRect.width / 2, width: 0, height: 0, radius: '8px' };
     } else if (step.target === 'gear') {
       const pad = 4;
-      highlight.classList.add('has-ring');
-      highlight.style.borderRadius = '50%';
-      Object.assign(highlight.style, {
-        top: rect.top - pad + 'px',
-        left: rect.left - pad + 'px',
-        width: rect.width + pad * 2 + 'px',
-        height: rect.height + pad * 2 + 'px',
-      });
+      hole = { top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, radius: '50%' };
       Object.assign(hit.style, {
         top: rect.top + 'px',
         left: rect.left + 'px',
@@ -561,19 +572,37 @@ function startSpotlightTour() {
       });
       hit.hidden = false;
     } else {
-      const dropdown = getHeaderDropdownRect();
-      if (dropdown) {
-        Object.assign(highlight.style, {
-          top: dropdown.top + 'px',
-          left: dropdown.left + 'px',
-          width: dropdown.width + 'px',
-          height: dropdown.height + 'px',
-          boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.62)',
-          background: 'transparent',
-        });
-      }
+      const dropdown = getHeaderDropdownRect() || rect;
+      hole = { top: dropdown.top, left: dropdown.left, width: dropdown.width, height: dropdown.height, radius: '8px' };
     }
-    placeTourCard(card, arrow, rect, step.target === 'dropdown' ? getHeaderDropdownRect() : null);
+    Object.assign(highlight.style, {
+      top: hole.top + 'px',
+      left: hole.left + 'px',
+      width: hole.width + 'px',
+      height: hole.height + 'px',
+      borderRadius: hole.radius,
+    });
+
+    if (!cardPlaced) {
+      cardPlaced = true;
+      if (!prefersReducedTourMotion()) {
+        card.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'ease-out' });
+      }
+      return;
+    }
+    if (!animate) return;
+    const after = card.getBoundingClientRect();
+    const dx = before.left + before.width / 2 - (after.left + after.width / 2);
+    const dy = before.top + before.height / 2 - (after.top + after.height / 2);
+    if (dx || dy) {
+      card.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: TOUR_MOVE_MS, easing: TOUR_EASING });
+      arrow.animate([{ opacity: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: TOUR_MOVE_MS + 120, easing: 'linear' });
+    }
+    if (mode === 'step') {
+      Array.from(card.children).forEach(child => {
+        child.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 80, easing: 'ease-out', fill: 'backwards' });
+      });
+    }
   }
 
   async function goTo(index) {
@@ -595,7 +624,7 @@ function startSpotlightTour() {
     const next = buildCard(step);
     requestAnimationFrame(() => {
       if (!tutorialActive) return;
-      layout();
+      layout('step');
       next.focus({ preventScroll: true });
     });
   }
@@ -636,7 +665,7 @@ function startSpotlightTour() {
     const step = steps[currentStep];
     if (step.section !== data.section) return;
     sectionRect = data.rect;
-    layout();
+    layout('adjust');
   };
   window.addEventListener('message', tourMessageHandler);
 
