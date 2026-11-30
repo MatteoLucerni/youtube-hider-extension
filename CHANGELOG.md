@@ -16,6 +16,7 @@
 
 **Fixed**
 
+- After the extension was reloaded or updated, a YouTube tab left open could log "Unsafe attempt to load URL" when it tried to show the welcome card; that tab now skips the welcome card, the tour and the settings menu until it is reloaded
 - The toolbar badge said a filter was active when only Shorts in Search results was on, even though that switch does nothing while Shorts itself is off
 
 **Removed**

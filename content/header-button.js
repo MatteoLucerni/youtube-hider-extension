@@ -225,6 +225,7 @@ function onHeaderDocumentKeydown(e) {
 
 function openHeaderDropdown() {
   if (headerDropdownOpen || !headerButtonElement) return;
+  if (!isExtensionContextValid()) return;
   headerDropdownOpen = true;
 
   headerDropdownHost = document.createElement('div');

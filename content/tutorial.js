@@ -214,6 +214,7 @@ function markTutorialAnswered() {
 function showTutorialWelcomeCard() {
   if (tutorialOverlay) return;
   if (prefs.tutorialCompleted) return;
+  if (!isExtensionContextValid()) return;
 
   tutorialOverlay = document.createElement('div');
   tutorialOverlay.id = 'yh-tutorial-host';
@@ -382,6 +383,7 @@ function centerY(rect) {
 }
 
 function startSpotlightTour() {
+  if (!isExtensionContextValid()) return;
   if (!headerButtonHost || !headerButtonElement) {
     markTutorialAnswered();
     return;
