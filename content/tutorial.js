@@ -607,27 +607,50 @@ function startSpotlightTour() {
     }
   }
 
+  let stepToken = 0;
+  let pendingStepLayout = null;
+
+  function closeTourDropdown() {
+    if (!headerDropdownOpen) return;
+    sendMessageToHeaderDropdown({ type: 'YH_TOUR_CLEAR' });
+    setHeaderDropdownInteractive(true);
+    closeHeaderDropdown();
+  }
+
+  function runStepLayout(token, next) {
+    if (!tutorialActive || token !== stepToken) return;
+    pendingStepLayout = null;
+    layout('step');
+    next.focus({ preventScroll: true });
+  }
+
   async function goTo(index) {
+    const token = ++stepToken;
     currentStep = index;
     sectionRect = null;
+    pendingStepLayout = null;
     const step = steps[currentStep];
     if (step.target === 'dropdown') {
       const wasOpen = headerDropdownOpen;
       if (!wasOpen) openHeaderDropdown();
       setHeaderDropdownInteractive(false);
       if (!wasOpen) await waitForHeaderDropdownReady();
-      if (!tutorialActive) return;
+      if (!tutorialActive || token !== stepToken) return;
+      const next = buildCard(step);
+      pendingStepLayout = () => runStepLayout(token, next);
       sendMessageToHeaderDropdown({ type: 'YH_TOUR_HIGHLIGHT', section: step.section });
-    } else if (headerDropdownOpen) {
-      sendMessageToHeaderDropdown({ type: 'YH_TOUR_CLEAR' });
-      setHeaderDropdownInteractive(true);
-      closeHeaderDropdown();
+      setTimeout(() => {
+        if (pendingStepLayout && token === stepToken) pendingStepLayout();
+      }, 400);
+      return;
     }
     const next = buildCard(step);
     requestAnimationFrame(() => {
-      if (!tutorialActive) return;
-      layout('step');
-      next.focus({ preventScroll: true });
+      runStepLayout(token, next);
+      if (!headerDropdownOpen) return;
+      setTimeout(() => {
+        if (token === stepToken && tutorialActive && steps[currentStep].target !== 'dropdown') closeTourDropdown();
+      }, prefersReducedTourMotion() ? 0 : TOUR_MOVE_MS);
     });
   }
 
@@ -667,7 +690,8 @@ function startSpotlightTour() {
     const step = steps[currentStep];
     if (step.section !== data.section) return;
     sectionRect = data.rect;
-    layout('adjust');
+    if (pendingStepLayout) pendingStepLayout();
+    else layout('adjust');
   };
   window.addEventListener('message', tourMessageHandler);
 
