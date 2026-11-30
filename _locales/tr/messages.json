@@ -1673,5 +1673,8 @@
   },
   "manageCurrentChannelBadge": {
     "message": "Sekmenizde açık"
+  },
+  "tutorialRestartScheduled": {
+    "message": "Planlandı"
   }
 }

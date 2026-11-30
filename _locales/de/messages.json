@@ -1673,5 +1673,8 @@
   },
   "manageCurrentChannelBadge": {
     "message": "In deinem Tab geöffnet"
+  },
+  "tutorialRestartScheduled": {
+    "message": "Geplant"
   }
 }

@@ -2351,5 +2351,8 @@
   },
   "manageCurrentChannelBadge": {
     "message": "Открыт во вкладке"
+  },
+  "tutorialRestartScheduled": {
+    "message": "Запланирован"
   }
 }

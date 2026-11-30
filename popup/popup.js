@@ -914,8 +914,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('restart-tutorial').addEventListener('click', () => {
     chrome.storage.sync.set({ tutorialCompleted: false });
-    $('restart-tutorial').disabled = true;
-    $('restart-tutorial-hint').textContent = getText('tutorialRestartConfirm');
+    const button = $('restart-tutorial');
+    button.disabled = true;
+    button.classList.add('is-done');
+    $('restart-tutorial-label').textContent = getText('tutorialRestartScheduled');
+    const hint = $('restart-tutorial-hint');
+    hint.textContent = getText('tutorialRestartConfirm');
+    hint.classList.add('is-success');
   });
 
   $('footer-version').textContent = getText('footerVersion', chrome.runtime.getManifest().version);

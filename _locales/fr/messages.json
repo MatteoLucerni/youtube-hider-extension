@@ -2012,5 +2012,8 @@
   },
   "manageCurrentChannelBadge": {
     "message": "Ouverte dans votre onglet"
+  },
+  "tutorialRestartScheduled": {
+    "message": "Programmée"
   }
 }

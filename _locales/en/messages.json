@@ -2154,5 +2154,9 @@
   "manageCurrentChannelBadge": {
     "message": "Open in your tab",
     "description": "Badge on the row of the channel open in the tab you came from."
+  },
+  "tutorialRestartScheduled": {
+    "message": "Scheduled",
+    "description": "Label of the Restart button once pressed: the tour is set to start on the next YouTube visit."
   }
 }

@@ -2012,5 +2012,8 @@
   },
   "manageCurrentChannelBadge": {
     "message": "Aberto na sua aba"
+  },
+  "tutorialRestartScheduled": {
+    "message": "Agendado"
   }
 }

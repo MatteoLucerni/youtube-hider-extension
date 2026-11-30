@@ -362,11 +362,12 @@
               <div class="setting-row">
                 <span class="setting-text">
                   <span class="setting-title" data-i18n="tourLabel">First-run tour</span>
-                  <span class="hint" id="restart-tutorial-hint" data-i18n="tourRestartHint">Shows again on your next YouTube visit</span>
+                  <span class="hint" id="restart-tutorial-hint" role="status" data-i18n="tourRestartHint">Shows again on your next YouTube visit</span>
                 </span>
                 <button type="button" class="btn-quiet btn-icon-text" id="restart-tutorial">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>
-                  <span data-i18n="tutorialRestart">Restart</span>
+                  <svg class="restart-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" /></svg>
+                  <svg class="restart-done-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+                  <span id="restart-tutorial-label" data-i18n="tutorialRestart">Restart</span>
                 </button>
               </div>
             </section>

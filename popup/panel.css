@@ -1100,3 +1100,30 @@ body.is-off .tab-panel {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.btn-icon-text .restart-done-icon {
+    display: none;
+}
+
+.btn-icon-text.is-done,
+.btn-icon-text.is-done:disabled {
+    color: #8fe3ac;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.35);
+    opacity: 1;
+    cursor: default;
+}
+
+.btn-icon-text.is-done .restart-icon {
+    display: none;
+}
+
+.btn-icon-text.is-done .restart-done-icon {
+    display: block;
+}
+
+.hint.is-success {
+    font-weight: 500;
+    color: #8fe3ac;
+}

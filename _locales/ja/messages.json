@@ -1334,5 +1334,8 @@
   },
   "manageCurrentChannelBadge": {
     "message": "開いているタブのチャンネル"
+  },
+  "tutorialRestartScheduled": {
+    "message": "予約済み"
   }
 }

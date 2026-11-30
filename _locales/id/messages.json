@@ -1334,5 +1334,8 @@
   },
   "manageCurrentChannelBadge": {
     "message": "Terbuka di tab Anda"
+  },
+  "tutorialRestartScheduled": {
+    "message": "Dijadwalkan"
   }
 }

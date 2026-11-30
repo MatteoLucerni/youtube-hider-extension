@@ -1334,5 +1334,8 @@
   },
   "manageCurrentChannelBadge": {
     "message": "열린 탭의 채널"
+  },
+  "tutorialRestartScheduled": {
+    "message": "예약됨"
   }
 }
