@@ -24,6 +24,7 @@ function getTutorialCSS() {
     }
     .yh-card {
       position: relative;
+      pointer-events: auto;
       display: flex; flex-direction: column; gap: 10px;
       padding: 16px;
       max-height: calc(100vh - 32px);
@@ -111,6 +112,7 @@ function getTutorialCSS() {
     .yh-highlight.is-full { inset: 0; border-radius: 0; box-shadow: none; background: rgba(0, 0, 0, 0.62); }
     .yh-target-hit {
       position: fixed; z-index: 2147483647;
+      pointer-events: auto;
       border-radius: 50%;
       background: transparent;
       border: none;
