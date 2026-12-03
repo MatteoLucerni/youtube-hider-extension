@@ -13,6 +13,7 @@ const MARQUEE = { width: 1400, height: 560 };
 const POPUP_PANEL_VIEWPORT = { width: 400, height: 720 };
 const PROFILE_DIR = path.join(process.env.LOCALAPPDATA || os.homedir(), 'yt-hider-screenshot-profile');
 const VIEWPORT = { width: 1280, height: 800 };
+const MARK_WATCHED_MANAGER_VIEWPORT = { width: 800, height: 800 };
 const BEFORE_AFTER_VIEWPORT = { width: 840, height: 800 };
 const UI_LOCALE = 'en-US';
 const YOUTUBE_HOME_URL = 'https://www.youtube.com/?hl=en';
@@ -851,10 +852,24 @@ async function extractBadgeTemplate(page) {
   return template;
 }
 
-async function capturePopupPanel(context, serviceWorker, extensionId) {
+async function capturePopupPanel(context, youtubePage, serviceWorker, extensionId) {
   await applySettings(serviceWorker, { hideThreshold: 20, dimMode: true });
+  await waitForYouTubeHome(youtubePage);
   const page = await context.newPage();
   try {
+    await page.addInitScript(() => {
+      const queryTabs = chrome.tabs.query.bind(chrome.tabs);
+      Object.defineProperty(chrome.tabs, 'query', {
+        configurable: true,
+        value: (query, callback) => {
+          const result = queryTabs({ url: 'https://www.youtube.com/*' }).then(tabs =>
+            tabs.filter(tab => new URL(tab.url).pathname === '/').slice(0, 1)
+          );
+          if (callback) result.then(callback);
+          return result;
+        },
+      });
+    });
     await page.setViewportSize(POPUP_PANEL_VIEWPORT);
     await page.goto(`chrome-extension://${extensionId}/popup/popup.html?standalone=true`);
     await page.waitForSelector('.filter-card');
@@ -1263,24 +1278,20 @@ async function captureChannelsSlide(context, page, serviceWorker, extensionId, h
 }
 
 async function captureMarkWatchedSlide(context, serviceWorker, extensionId, hover) {
-  await applySettings(serviceWorker, null, await buildManagerSample());
+  await applySettings(serviceWorker, null, { ...buildListsSample(), ...(await buildManagerSample()) });
   const managerPage = await context.newPage();
   let manager;
   try {
-    await managerPage.setViewportSize(VIEWPORT);
+    await managerPage.setViewportSize(MARK_WATCHED_MANAGER_VIEWPORT);
     await managerPage.goto(`chrome-extension://${extensionId}/popup/manage.html#marked-watched`);
     await managerPage.waitForSelector('#panel-marked-watched .item-row');
     await managerPage.waitForFunction(() =>
       Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)
     );
+    await managerPage.addStyleTag({ content: 'html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }' });
     await managerPage.waitForTimeout(300);
-    const main = await getElementRect(managerPage, '.manage-main');
     const rightArea = { x: 600, y: STAGE.y, width: STAGE.x + STAGE.width - 600, height: STAGE.height };
-    const region = regionForArea(
-      rightArea,
-      { x: 0, y: 0, width: main.width + 48, height: VIEWPORT.height },
-      { x: main.x - 24, y: 0 }
-    );
+    const region = regionForArea(rightArea, { x: 0, y: 0, ...MARK_WATCHED_MANAGER_VIEWPORT });
     manager = await captureRegion(managerPage, region);
     manager.area = rightArea;
   } finally {
@@ -1381,7 +1392,7 @@ async function main() {
       await renderSlide(context, slide);
     }
 
-    const popupPanel = await capturePopupPanel(context, serviceWorker, extensionId);
+    const popupPanel = await capturePopupPanel(context, page, serviceWorker, extensionId);
     await renderImage(context, buildSmallTileHtml(popupPanel), SMALL_TILE, path.join(PROMO_DIR, 'small-tile.png'));
     await renderImage(
       context,
