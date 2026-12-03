@@ -1300,7 +1300,8 @@ async function captureMarkWatchedSlide(context, serviceWorker, extensionId, hove
       Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)
     );
     await managerPage.addStyleTag({ content: 'html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }' });
-    await managerPage.waitForTimeout(300);
+    await managerPage.mouse.move(4, 4);
+    await managerPage.waitForTimeout(400);
     const rightArea = { x: 600, y: STAGE.y, width: STAGE.x + STAGE.width - 600, height: STAGE.height };
     const region = regionForArea(rightArea, { x: 0, y: 0, ...MARK_WATCHED_MANAGER_VIEWPORT });
     manager = await captureRegion(managerPage, region);
