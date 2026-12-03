@@ -105,7 +105,7 @@ const WHITELIST_KEYS = { listKey: 'channelWhitelist', enabledKey: 'channelWhitel
 const BLACKLIST_KEYS = { listKey: 'channelBlacklist', enabledKey: 'channelBlacklistEnabled' };
 const CHANNEL_LIST_SYNC_STATE_KEY = 'channelListsSyncState';
 const MARKED_WATCHED_SYNC_STATE_KEY = 'markedWatchedSyncState';
-const PLACEHOLDER_MARK = '\u0000';
+const PLACEHOLDER_MARK = '\uE000';
 
 const CONTEXT_ICONS = {
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
