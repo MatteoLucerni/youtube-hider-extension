@@ -516,7 +516,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (updateHash && location.hash !== '#' + def.id) history.replaceState(null, '', '#' + def.id);
     document.title = getText('managePageTitleList', listName(def));
     renderPanel(def);
-    tabs[def.id].button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    revealActiveTab();
+  }
+
+  function revealActiveTab() {
+    if (activeId) tabs[activeId].button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   function readHash() {
@@ -1321,6 +1325,9 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', () => activate(readHash(), { updateHash: false }));
 
   buildTabs();
+  const tabResizeObserver = new ResizeObserver(revealActiveTab);
+  MANAGE_LISTS.forEach(def => tabResizeObserver.observe(tabs[def.id].button));
+  tabResizeObserver.observe(tabs[MANAGE_LISTS[0].id].button.parentElement);
   MANAGE_LISTS.forEach(buildPanel);
   activate(readHash());
 
