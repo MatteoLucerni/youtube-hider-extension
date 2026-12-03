@@ -14,6 +14,7 @@ const POPUP_PANEL_VIEWPORT = { width: 400, height: 720 };
 const PROFILE_DIR = path.join(process.env.LOCALAPPDATA || os.homedir(), 'yt-hider-screenshot-profile');
 const VIEWPORT = { width: 1280, height: 800 };
 const MARK_WATCHED_MANAGER_VIEWPORT = { width: 800, height: 800 };
+const RENDER_READY_TIMEOUT_MS = 45000;
 const BEFORE_AFTER_VIEWPORT = { width: 840, height: 800 };
 const UI_LOCALE = 'en-US';
 const YOUTUBE_HOME_URL = 'https://www.youtube.com/?hl=en';
@@ -686,6 +687,8 @@ function layoutCallouts(callouts) {
       svg.appendChild(dot);
     });
     document.body.dataset.ready = '1';
+  }).catch(error => {
+    document.body.dataset.error = (error && error.message) || String(error);
   });
 }
 
@@ -728,7 +731,15 @@ async function renderImage(context, html, size, filePath) {
   try {
     await page.setViewportSize(size);
     await page.setContent(html, { waitUntil: 'load' });
-    await page.waitForSelector('body[data-ready="1"]', { timeout: 15000 });
+    try {
+      await page.waitForSelector('body[data-ready="1"], body[data-error]', { timeout: RENDER_READY_TIMEOUT_MS });
+    } catch {
+      throw new Error(
+        `${path.basename(filePath)} did not finish rendering in ${RENDER_READY_TIMEOUT_MS / 1000} s: the Poppins font from Google Fonts or one of the images never loaded`
+      );
+    }
+    const renderError = await page.evaluate(() => document.body.dataset.error || '');
+    if (renderError) throw new Error(`${path.basename(filePath)} failed to render: ${renderError}`);
     await page.waitForTimeout(200);
     await saveImage(page, filePath, size);
   } finally {
@@ -767,7 +778,7 @@ function buildTileHtml(size, content, extraCss = '') {
 </head>
 <body>
 <div class="tile" style="width:${size.width}px;height:${size.height}px">${content}</div>
-<script>Promise.all([document.fonts.ready, ...Array.from(document.images).map(img => img.decode())]).then(() => { document.body.dataset.ready = '1'; });</script>
+<script>Promise.all([document.fonts.ready, ...Array.from(document.images).map(img => img.decode())]).then(() => { document.body.dataset.ready = '1'; }).catch(error => { document.body.dataset.error = (error && error.message) || String(error); });</script>
 </body>
 </html>`;
 }
