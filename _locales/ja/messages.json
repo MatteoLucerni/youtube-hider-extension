@@ -6,7 +6,7 @@
     "message": "YouTube Hider: 視聴済み動画・ショート・再生回数の少ない動画を非表示"
   },
   "extDescription": {
-    "message": "YouTube で視聴済みの動画、再生回数の少ない動画、ショート動画を非表示にします。"
+    "message": "YouTube で視聴済みの動画、再生回数の少ない動画、ショート動画を非表示にします"
   },
   "popupPageTitle": {
     "message": "YouTube Hider 拡張機能"
@@ -14,80 +14,26 @@
   "headerSupport": {
     "message": "支援する"
   },
-  "headerExtensionToggle": {
-    "message": "拡張機能"
-  },
-  "sectionYouTubeVideos": {
-    "message": "YouTube の動画"
-  },
-  "filterModeTitle": {
-    "message": "フィルタモード"
-  },
-  "filterModeTooltip": {
-    "message": "「非表示」はフィルタされた動画を完全に取り除きます。「暗くする」は理由を示すラベル付きの暗いオーバーレイの下に動画を残し、クリックもできます。ショートはこの設定に関係なく常に非表示になります"
-  },
-  "filterModeDescription": {
-    "message": "フィルタされた動画の扱い方を選びます。ショートは常に非表示になります"
-  },
-  "filterModeHide": {
-    "message": "非表示"
-  },
-  "filterModeDim": {
-    "message": "暗くする"
-  },
-  "hideWatchedTitle": {
-    "message": "視聴済み動画を非表示"
-  },
-  "hideWatchedDescription": {
-    "message": "視聴した割合に応じて動画を非表示にします"
-  },
-  "watchPercentageLabel": {
-    "message": "視聴した割合"
-  },
-  "watchPercentageTooltip": {
-    "message": "再生時間のうちこの割合より多く視聴した動画を非表示にします。左端までドラッグするとオフになります"
-  },
   "pageHome": {
     "message": "ホーム"
-  },
-  "hideWatchedHomeTooltip": {
-    "message": "ホームの視聴済み動画を非表示にします"
   },
   "pageChannel": {
     "message": "チャンネル"
   },
-  "hideWatchedChannelTooltip": {
-    "message": "チャンネルページの視聴済み動画を非表示にします"
-  },
   "pageSubs": {
     "message": "登録"
-  },
-  "hideWatchedSubsTooltip": {
-    "message": "登録チャンネルのフィードの視聴済み動画を非表示にします"
   },
   "pageSearch": {
     "message": "検索"
   },
-  "hideWatchedSearchTooltip": {
-    "message": "検索結果の視聴済み動画を非表示にします"
-  },
   "pageRelated": {
     "message": "関連動画"
-  },
-  "hideWatchedRelatedTooltip": {
-    "message": "関連動画のサイドバーにある視聴済み動画を非表示にします"
   },
   "keepMusicLabel": {
     "message": "音楽は表示したままにする"
   },
-  "keepMusicTooltip": {
-    "message": "すでに聴いた曲は表示されたままになり、もう一度再生できます。YouTube 自体が音楽として分類している動画を曲とみなします。視聴済みにした動画は非表示のままです"
-  },
   "markedWatchedLabel": {
     "message": "視聴済みにした動画"
-  },
-  "markedWatchedTooltip": {
-    "message": "動画にカーソルを合わせて「視聴済み」をクリックすると、YouTube に再生バーが表示されていなくても視聴済みとして扱います。視聴済みにした動画はこのカードのスライダーとページ別スイッチに従い、Whitelist にあるチャンネルでも非表示のままです。同じ Chrome プロフィールでログインしているすべてのデバイスに自動で同期されるので、エクスポートは不要です。保存できるのは 3,000 本までで、超えると最も古い印から削除されます"
   },
   "markedCountNone": {
     "message": "視聴済みにした動画はまだありません"
@@ -103,15 +49,6 @@
       }
     }
   },
-  "markedWatchedSyncPaused": {
-    "message": "同期を一時停止中: チャンネルリストがデバイス間で共有される容量を使っています。視聴済みにした動画はこのブラウザに保存されており、容量に収まれば同期が再開されます"
-  },
-  "contentTypesTitle": {
-    "message": "ショート・ミックス・再生リスト・ライブを非表示"
-  },
-  "contentTypesDescription": {
-    "message": "YouTube からショート、ミックス、再生リスト、ライブを取り除きます"
-  },
   "contentShorts": {
     "message": "ショート"
   },
@@ -124,191 +61,56 @@
   "contentLives": {
     "message": "ライブ"
   },
-  "hideShortsLabel": {
-    "message": "ショートを非表示"
-  },
-  "hideShortsTooltip": {
-    "message": "ショートの棚とショートタブを取り除きます"
-  },
-  "hideShortsSearchLabel": {
-    "message": "検索のショートを非表示"
-  },
-  "hideShortsSearchTooltip": {
-    "message": "検索結果からショート動画を取り除きます"
-  },
-  "hideMixesLabel": {
-    "message": "ミックスを非表示"
-  },
-  "hideMixesTooltip": {
-    "message": "YouTube のフィードからミックスリストを取り除きます"
-  },
-  "hidePlaylistsLabel": {
-    "message": "再生リストを非表示"
-  },
-  "hidePlaylistsTooltip": {
-    "message": "YouTube のフィードから再生リストを取り除きます"
-  },
-  "hideLivesLabel": {
-    "message": "ライブを非表示"
-  },
-  "hideLivesTooltip": {
-    "message": "YouTube のフィードからライブ配信を取り除きます"
-  },
-  "viewsFilterTitle": {
-    "message": "再生回数フィルタ"
-  },
-  "viewsFilterDescription": {
-    "message": "再生回数で動画を非表示にします"
-  },
-  "minViewsLabel": {
-    "message": "最小再生回数"
-  },
-  "minViewsTooltip": {
-    "message": "再生回数がこの数より少ない動画を非表示にします。左端までドラッグするとオフになります"
-  },
-  "maxViewsLabel": {
-    "message": "最大再生回数"
-  },
-  "maxViewsTooltip": {
-    "message": "再生回数がこの数より多い動画を非表示にします。左端までドラッグするとオフになります"
-  },
   "sliderOff": {
     "message": "オフ"
-  },
-  "rangeOverlapWarning": {
-    "message": "フィルタ無効: 範囲が重なっています"
-  },
-  "viewsHomeTooltip": {
-    "message": "ホームで再生回数により動画を非表示にします"
-  },
-  "viewsChannelTooltip": {
-    "message": "チャンネルで再生回数により動画を非表示にします"
-  },
-  "viewsSubsTooltip": {
-    "message": "登録チャンネルで再生回数により動画を非表示にします"
-  },
-  "viewsSearchTooltip": {
-    "message": "検索で再生回数により動画を非表示にします"
-  },
-  "viewsRelatedTooltip": {
-    "message": "関連動画で再生回数により動画を非表示にします"
-  },
-  "dateFilterTitle": {
-    "message": "投稿日フィルタ"
-  },
-  "dateFilterDescription": {
-    "message": "投稿日で動画を非表示にします"
   },
   "dateNewerLabel": {
     "message": "これより新しい動画を非表示"
   },
-  "dateNewerTooltip": {
-    "message": "これより最近に投稿された動画を非表示にします。左端までドラッグするとオフになります"
-  },
   "dateOlderLabel": {
     "message": "これより古い動画を非表示"
-  },
-  "dateOlderTooltip": {
-    "message": "これより前に投稿された動画を非表示にします。左端までドラッグするとオフになります"
-  },
-  "dateHomeTooltip": {
-    "message": "ホームで投稿日により動画を非表示にします"
-  },
-  "dateChannelTooltip": {
-    "message": "チャンネルで投稿日により動画を非表示にします"
-  },
-  "dateSubsTooltip": {
-    "message": "登録チャンネルで投稿日により動画を非表示にします"
-  },
-  "dateSearchTooltip": {
-    "message": "検索で投稿日により動画を非表示にします"
-  },
-  "dateRelatedTooltip": {
-    "message": "関連動画で投稿日により動画を非表示にします"
   },
   "channelWhitelistTitle": {
     "message": "Channel Whitelist"
   },
-  "channelWhitelistTooltip": {
-    "message": "Whitelist にあるチャンネルは有効なすべてのフィルタの対象外になります。チャンネルページや動画を開いているときに、下のボタンかヘッダーのボタンから追加できます。リスト全体は専用のページで開き、チャンネルの検索、削除、移動ができます。ショートは常にフィルタされます"
-  },
   "channelWhitelistDescription": {
     "message": "このリストのチャンネルはフィルタされません。ショートは常にフィルタされます"
   },
-  "channelWhitelistEmpty": {
-    "message": "Whitelist にチャンネルはまだありません"
-  },
-  "addCurrentChannel": {
-    "message": "+ 現在のチャンネルを追加"
-  },
   "channelListsSyncPaused": {
-    "message": "同期を一時停止中: リストが大きすぎて他のデバイスと同期できません。何も失われません。このブラウザではすべて引き続き動作し、リストが収まれば同期が再開されます"
+    "message": "同期を一時停止中: リストが大きすぎます。何も失われず、このブラウザではすべて動作し続けます"
   },
   "channelBlacklistTitle": {
     "message": "Channel Blacklist"
   },
-  "channelBlacklistTooltip": {
-    "message": "Blacklist にあるチャンネルは、ほかのフィルタに関係なく常に非表示になります。チャンネルページや動画を開いているときに、下のボタンかヘッダーのボタンから追加できます。リスト全体は専用のページで開き、チャンネルの検索、削除、移動ができます。ショートは常にフィルタされます"
-  },
   "channelBlacklistDescription": {
     "message": "このリストのチャンネルはどこでも常に非表示になります。ショートは常にフィルタされます"
-  },
-  "channelBlacklistEmpty": {
-    "message": "Blacklist にチャンネルはまだありません"
   },
   "titleWhitelistTitle": {
     "message": "Title Whitelist"
   },
-  "titleWhitelistTooltip": {
-    "message": "タイトルにこれらの語のいずれかを含む動画は、有効なすべてのフィルタの対象外になります。大文字と小文字は区別されません。英語などの単語は語の先頭と一致する必要があり、「AI」は「AI-generated」には一致しますが「said」には一致しません。日本語の語はタイトルのどこにあっても一致します。Blacklist のチャンネルと語は非表示のままで、ショートは常にフィルタされます"
-  },
   "titleWhitelistDescription": {
     "message": "タイトルにこれらの語のいずれかを含む動画はフィルタされません"
-  },
-  "titleWhitelistEmpty": {
-    "message": "Title Whitelist に語はまだありません"
-  },
-  "addTitleWord": {
-    "message": "+ 追加"
   },
   "titleBlacklistTitle": {
     "message": "Title Blacklist"
   },
-  "titleBlacklistTooltip": {
-    "message": "タイトルにこれらの語のいずれかを含む動画は、ショート、ミックス、再生リストも含めてどこでも常に非表示になります。Whitelist のチャンネルの動画や、タイトルに Whitelist の語も含まれる場合も同じです。大文字と小文字は区別されません。英語などの単語は語の先頭と一致する必要があり、「AI」は「AI-generated」には一致しますが「said」には一致しません。日本語の語はタイトルのどこにあっても一致します"
-  },
   "titleBlacklistDescription": {
     "message": "タイトルにこれらの語のいずれかを含む動画は常に非表示になります"
-  },
-  "titleBlacklistEmpty": {
-    "message": "Title Blacklist に語はまだありません"
-  },
-  "advancedControlsLabel": {
-    "message": "詳細コントロール"
-  },
-  "advancedControlsDescription": {
-    "message": "簡易スイッチの代わりに、各フィルタのページ別の詳細設定を表示します"
   },
   "hideOnPageControlsLabel": {
     "message": "ページ上のコントロールを非表示"
   },
   "hideOnPageControlsDescription": {
-    "message": "画面上の YouTube Hider の要素をすべて隠して、すっきり目立たない見た目にします。フィルタはバックグラウンドで動作し続けます"
-  },
-  "tutorialLabel": {
-    "message": "チュートリアル"
-  },
-  "tutorialDescription": {
-    "message": "ヘッダーボタンのガイドツアーをもう一度始めます"
+    "message": "歯車と Whitelist、Blacklist、視聴済みボタンを消します。フィルタは動作し続けます"
   },
   "tutorialRestart": {
     "message": "やり直す"
   },
   "tutorialRestartConfirm": {
-    "message": "次に YouTube を開いたときにチュートリアルが表示されます"
+    "message": "完了: 次に YouTube を開いたときに始まります"
   },
   "footerFeedback": {
-    "message": "機能の要望・不具合報告"
+    "message": "フィードバック"
   },
   "footerChangelog": {
     "message": "更新履歴"
@@ -320,81 +122,31 @@
     "message": "YouTube Hider を支援する"
   },
   "supportLead": {
-    "message": "YouTube Hider は無料のオープンソースで、広告もトラッキングもありません。ただし相手は動く標的です。YouTube は予告なくページの構造を変え、誰も告知しない変更が昨日まで動いていたフィルタを黙って壊すことがあります。"
+    "message": "YouTube Hider は無料のオープンソースで、広告もトラッキングもありません。ただし相手は動く標的です。YouTube は予告なくページの構造を変え、誰も告知しない変更が昨日まで動いていたフィルタを黙って壊すことがあります"
   },
   "supportText": {
-    "message": "動かし続けるには、そうした変更をセレクタ一つずつ、誰かの空き時間に探し出す必要があります。次の 3 つのどれもが助けになります。"
+    "message": "動かし続けるには、そうした変更をセレクタ一つずつ、誰かの空き時間に探し出す必要があります。次の 3 つのどれもが助けになります"
   },
   "supportKofiTitle": {
     "message": "コーヒーをおごる"
   },
   "supportKofiDescription": {
-    "message": "Ko-fi での 1 回限りの支援です。アカウントも定期購入も不要です。"
+    "message": "Ko-fi での 1 回限りの支援です。アカウントも定期購入も不要です"
   },
   "supportGithubTitle": {
     "message": "GitHub で貢献する"
   },
   "supportGithubDescription": {
-    "message": "プルリクエストを送るか、壊れたフィルタを発生したページと一緒に報告してください。"
+    "message": "プルリクエストを送るか、壊れたフィルタを発生したページと一緒に報告してください"
   },
   "supportReviewTitle": {
     "message": "レビューを書く"
   },
   "supportReviewDescription": {
-    "message": "Chrome ウェブストアでの評価は無料で、ほかの人がこの拡張機能を見つける助けになります。"
-  },
-  "titleWhitelistPlaceholder": {
-    "message": "語句、例: 解説"
-  },
-  "titleWhitelistInputLabel": {
-    "message": "Whitelist に追加する語句"
-  },
-  "titleBlacklistPlaceholder": {
-    "message": "語句、例: 切り抜き"
-  },
-  "titleBlacklistInputLabel": {
-    "message": "Blacklist に追加する語句"
-  },
-  "logoAlt": {
-    "message": "YouTube Hider 拡張機能のロゴ"
+    "message": "Chrome ウェブストアでの評価は無料で、ほかの人がこの拡張機能を見つける助けになります"
   },
   "closeLabel": {
     "message": "閉じる"
-  },
-  "channelAddHintNoChannel": {
-    "message": "追加するにはチャンネルページを開いてください"
-  },
-  "channelAlreadyWhitelisted": {
-    "message": "$channel$ はすでに Whitelist にあります",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
-  "channelAlreadyBlacklisted": {
-    "message": "$channel$ はすでに Blacklist にあります",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
-  "titleWhitelistAlreadyListed": {
-    "message": "「$word$」はすでに Whitelist にあります",
-    "placeholders": {
-      "word": {
-        "content": "$1"
-      }
-    }
-  },
-  "titleBlacklistAlreadyListed": {
-    "message": "「$word$」はすでに Blacklist にあります",
-    "placeholders": {
-      "word": {
-        "content": "$1"
-      }
-    }
   },
   "markedCount_other": {
     "message": "$count$ / $limit$ 本",
@@ -450,7 +202,7 @@
     "message": "インポート"
   },
   "manageSyncHeadlineOk": {
-    "message": "すべてのデバイスで同期済み"
+    "message": "お使いのデバイス間で自動的に同期されます"
   },
   "manageSyncHeadlineSyncing": {
     "message": "最新の変更を同期しています"
@@ -479,16 +231,16 @@
     }
   },
   "manageSyncMessageListsPaused": {
-    "message": "リストが Chrome の拡張機能向け同期容量を超えたため、リストの同期を一時停止しています。すべてこのブラウザに保存され、正常に動作しています。他のデバイスには容量に収まった最後のバージョンが残ります。リストが再び収まると同期は自動的に再開されます。"
+    "message": "リストが Chrome の拡張機能向け同期容量を超えたため、リストの同期を一時停止しています。すべてこのブラウザに保存され、正常に動作しています。他のデバイスには容量に収まった最後のバージョンが残ります。リストが再び収まると同期は自動的に再開されます"
   },
   "manageSyncMessageMarkedPaused": {
-    "message": "視聴済みにした動画は現在同期されていません。共有容量ではリストが優先されます。動画はこのブラウザに保存され、正常に動作しています。空きができると同期が再開されます。"
+    "message": "共有の同期領域ではリストが優先されます。視聴済みにした動画は保存され、このブラウザでは引き続き動作します。空きができると同期が再開されます"
   },
   "manageSyncMessageOutdated": {
-    "message": "別のデバイスで新しいバージョンの YouTube Hider が使われています。同期を続けるには、このブラウザの拡張機能を更新してください。"
+    "message": "別のデバイスで新しいバージョンの YouTube Hider が使われています。同期を続けるには、このブラウザの拡張機能を更新してください"
   },
   "manageSyncMessageNearFull": {
-    "message": "リストが容量を超えると同期は一時停止しますが、何も失われません。このブラウザではすべて引き続き動作します。"
+    "message": "リストが容量を超えると同期は一時停止しますが、何も失われません。このブラウザではすべて引き続き動作します"
   },
   "manageSyncMeterText": {
     "message": "同期容量の $percent$% を使用中",
@@ -514,16 +266,16 @@
     "message": "リストをインポート"
   },
   "manageImportIntro": {
-    "message": "項目は追加されるだけです。リストにすでにあるものが削除されたり変更されたりすることはありません。"
+    "message": "項目は追加されるだけです。リストにすでにあるものが削除されたり変更されたりすることはありません"
   },
   "manageImportNothing": {
-    "message": "インポートする新しい項目はありません。このファイルの内容はすべてリストにあります。"
+    "message": "インポートする新しい項目はありません。このファイルの内容はすべてリストにあります"
   },
   "manageImportError": {
-    "message": "このファイルは YouTube Hider のエクスポートとして読み込めませんでした。"
+    "message": "このファイルは YouTube Hider のエクスポートとして読み込めませんでした"
   },
   "manageImportListFull": {
-    "message": "リストがいっぱいのため、最も古い印が削除されました。"
+    "message": "リストがいっぱいのため、最も古い印が削除されました"
   },
   "manageImportConfirm_other": {
     "message": "$count$ 件をインポート",
@@ -545,7 +297,7 @@
     }
   },
   "manageImported_other": {
-    "message": "新しい項目を $count$ 件インポートしました。",
+    "message": "新しい項目を $count$ 件インポートしました",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -553,7 +305,7 @@
     }
   },
   "manageExported_other": {
-    "message": "$count$ 件をエクスポートしました。",
+    "message": "$count$ 件をエクスポートしました",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -561,10 +313,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "YouTube の「視聴済み」ボタンで印を付けた動画です。「視聴済み動画を非表示」の設定に従って、視聴済みの動画と同じように非表示になります。削除すると再び表示されます。保存できるのは 3,000 本までで、超えると最も古い印から削除されます。"
+    "message": "YouTube の「視聴済み」ボタンで印を付けた動画です。視聴済みの動画と同じように非表示になります。削除すると再び表示されます。保存できるのは 3,000 本までで、超えると最も古い印から削除されます"
   },
   "manageMarkedNote": {
-    "message": "「$setting$」に従います。視聴済みにした動画は、その設定が有効な場所でのみ非表示になります。",
+    "message": "「$setting$」に従います。視聴済みにした動画は、このフィルタが有効なページでのみ非表示になります",
     "placeholders": {
       "setting": {
         "content": "$1"
@@ -633,19 +385,8 @@
       }
     }
   },
-  "manageAddInvalid_other": {
-    "message": "$count$ 件を認識できません: $items$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "items": {
-        "content": "$2"
-      }
-    }
-  },
   "manageAdded_other": {
-    "message": "$list$ に $count$ 件追加しました。",
+    "message": "$list$ に $count$ 件追加しました",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -656,7 +397,7 @@
     }
   },
   "manageRemoved_other": {
-    "message": "$list$ から $count$ 件削除しました。",
+    "message": "$list$ から $count$ 件削除しました",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -667,7 +408,7 @@
     }
   },
   "manageMoved_other": {
-    "message": "$count$ 件を $list$ に移動しました。",
+    "message": "$count$ 件を $list$ に移動しました",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -678,7 +419,7 @@
     }
   },
   "manageRestored_other": {
-    "message": "$count$ 件を元に戻しました。",
+    "message": "$count$ 件を元に戻しました",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -686,7 +427,7 @@
     }
   },
   "manageMarkedRemoved_other": {
-    "message": "$count$ 本の動画を削除しました。YouTube で再び表示されます。",
+    "message": "$count$ 本の動画を削除しました。YouTube で再び表示されます",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -823,7 +564,7 @@
     }
   },
   "manageClearText_other": {
-    "message": "$list$ の $count$ 件をすべて削除します。直後に元に戻すことも、先にバックアップをエクスポートすることもできます。",
+    "message": "$list$ の $count$ 件をすべて削除します。直後に元に戻すことも、先にバックアップをエクスポートすることもできます",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -845,19 +586,19 @@
     "message": "まだ何もありません"
   },
   "manageEmptyMarked": {
-    "message": "視聴済みにした動画はまだありません。YouTube で動画にカーソルを合わせ、「視聴済み」をクリックするとここに追加されます。"
+    "message": "視聴済みにした動画はまだありません。YouTube で動画にカーソルを合わせ、「視聴済み」をクリックするとここに追加されます"
   },
   "manageEmptyChannelWhitelist": {
-    "message": "チャンネルや動画のページで「登録」の横にある Whitelist ボタンを使うか、上の欄にチャンネルを貼り付けてください。"
+    "message": "チャンネルや動画のページで「登録」の横にある Whitelist ボタンを使うか、上の欄にチャンネルを貼り付けてください"
   },
   "manageEmptyChannelBlacklist": {
-    "message": "YouTube で動画にカーソルを合わせて Blacklist をクリックするか、チャンネルページで「登録」の横にある Blacklist ボタンを使うか、上の欄にチャンネルを貼り付けてください。"
+    "message": "YouTube で動画にカーソルを合わせて Blacklist をクリックするか、チャンネルページで「登録」の横にある Blacklist ボタンを使うか、上の欄にチャンネルを貼り付けてください"
   },
   "manageEmptyTitleWhitelist": {
-    "message": "上の欄に語句を入力してください。タイトルにその語句を含む動画はフィルタされません。"
+    "message": "上の欄に語句を入力してください。タイトルにその語句を含む動画はフィルタされません"
   },
   "manageEmptyTitleBlacklist": {
-    "message": "上の欄に語句を入力してください。タイトルにその語句を含む動画は常に非表示になります。"
+    "message": "上の欄に語句を入力してください。タイトルにその語句を含む動画は常に非表示になります"
   },
   "manageNoMatchTitle": {
     "message": "「$query$」に一致する結果はありません",
@@ -868,7 +609,7 @@
     }
   },
   "manageNoMatchText": {
-    "message": "綴りを確認するか、名前の一部だけで検索してください。"
+    "message": "綴りを確認するか、名前の一部だけで検索してください"
   },
   "manageChannelIdLabel": {
     "message": "チャンネル ID"
@@ -924,7 +665,7 @@
     "message": "この動画の視聴済みの印を外す"
   },
   "tooltipOnPageControls": {
-    "message": "このボタンは拡張機能の設定の「$setting$」で非表示にできます。",
+    "message": "このボタンは拡張機能の設定の「$setting$」で非表示にできます",
     "placeholders": {
       "setting": {
         "content": "$1"
@@ -932,31 +673,31 @@
     }
   },
   "tooltipWhitelistAddOne": {
-    "message": "このチャンネルを YouTube Hider の Whitelist に追加します。動画はフィルタされなくなります (ショートは常にフィルタされます)。"
+    "message": "このチャンネルを YouTube Hider の Whitelist に追加します。動画はフィルタされなくなります (ショートは常にフィルタされます)"
   },
   "tooltipWhitelistAddMany": {
-    "message": "これらのチャンネルを YouTube Hider の Whitelist に追加します。動画はフィルタされなくなります (ショートは常にフィルタされます)。"
+    "message": "これらのチャンネルを YouTube Hider の Whitelist に追加します。動画はフィルタされなくなります (ショートは常にフィルタされます)"
   },
   "tooltipWhitelistRemoveOne": {
-    "message": "このチャンネルを YouTube Hider の Whitelist から削除します。"
+    "message": "このチャンネルを YouTube Hider の Whitelist から削除します"
   },
   "tooltipWhitelistRemoveMany": {
-    "message": "これらのチャンネルを YouTube Hider の Whitelist から削除します。"
+    "message": "これらのチャンネルを YouTube Hider の Whitelist から削除します"
   },
   "tooltipWhitelistPaused": {
-    "message": "このチャンネルは Whitelist にありますが、Channel Whitelist は現在オフです。クリックするとオンに戻ります。"
+    "message": "このチャンネルは Whitelist にありますが、Channel Whitelist は現在オフです。クリックするとオンに戻ります"
   },
   "tooltipBlacklistAddOne": {
-    "message": "このチャンネルを YouTube Hider の Blacklist に追加します。動画は常に非表示になります (ショートは常にフィルタされます)。"
+    "message": "このチャンネルを YouTube Hider の Blacklist に追加します。動画は常に非表示になります (ショートは常にフィルタされます)"
   },
   "tooltipBlacklistAddMany": {
-    "message": "これらのチャンネルを YouTube Hider の Blacklist に追加します。動画は常に非表示になります (ショートは常にフィルタされます)。"
+    "message": "これらのチャンネルを YouTube Hider の Blacklist に追加します。動画は常に非表示になります (ショートは常にフィルタされます)"
   },
   "tooltipBlacklistRemoveOne": {
-    "message": "このチャンネルを YouTube Hider の Blacklist から削除します。"
+    "message": "このチャンネルを YouTube Hider の Blacklist から削除します"
   },
   "tooltipBlacklistRemoveMany": {
-    "message": "これらのチャンネルを YouTube Hider の Blacklist から削除します。"
+    "message": "これらのチャンネルを YouTube Hider の Blacklist から削除します"
   },
   "reasonAlreadyWatched": {
     "message": "視聴済み"
@@ -997,24 +738,18 @@
     }
   },
   "tourWelcomeTitle": {
-    "message": "YouTube Hider へようこそ！"
+    "message": "YouTube Hider へようこそ"
   },
   "tourWelcomeDescription": {
-    "message": "簡単なツアーで、YouTube のヘッダーに組み込まれた YouTube Hider のボタン、設定、拡張機能を使いこなすコツを紹介します。"
-  },
-  "tourStart": {
-    "message": "チュートリアルを始める"
-  },
-  "tourSkip": {
-    "message": "スキップ"
-  },
-  "tourSkipCountdown": {
-    "message": "スキップ ($seconds$秒)",
+    "message": "設定の場所と使い方を $count$ ステップで紹介します。1 分ほどで終わります",
     "placeholders": {
-      "seconds": {
+      "count": {
         "content": "$1"
       }
     }
+  },
+  "tourStart": {
+    "message": "ツアーを始める"
   },
   "tourBack": {
     "message": "戻る"
@@ -1036,89 +771,571 @@
       }
     }
   },
-  "tourSettingsButtonTitle": {
-    "message": "設定ボタン"
-  },
-  "tourSettingsButtonDescription": {
-    "message": "これが YouTube のヘッダーに組み込まれた YouTube Hider の歯車ボタンです。再生ページを含むすべてのページに表示され、すぐに開きます。"
-  },
-  "tourFullSettingsTitle": {
-    "message": "すべての設定がここに"
-  },
-  "tourFullSettingsDescription": {
-    "message": "クリックすると YouTube Hider のすべての設定が 1 か所に開きます。中身を順に見ていきましょう。"
-  },
-  "tourFilterModeDescription": {
-    "message": "フィルタされた動画の扱い方を選びます。「$hide$」は画面から完全に取り除き、「$dim$」はクリックできる暗いオーバーレイで覆います。下のすべてのフィルタに適用されます。",
+  "sentenceJoin": {
+    "message": "$first$。$second$",
     "placeholders": {
-      "hide": {
+      "first": {
         "content": "$1"
       },
-      "dim": {
+      "second": {
         "content": "$2"
       }
     }
   },
-  "tourHideWatchedDescription": {
-    "message": "どれだけ視聴したかに応じて動画を非表示にします。スライダーを左端までドラッグするとオフになり、詳細モードのページ別スイッチでさらに細かく調整できます。YouTube が見落とした動画は、カーソルを合わせて「$watched$」をクリックすれば非表示にでき、「$manage$」から元に戻せます。",
+  "stateOn": {
+    "message": "オン"
+  },
+  "stateOff": {
+    "message": "オフ"
+  },
+  "extensionSwitchLabel": {
+    "message": "YouTube Hider をオン"
+  },
+  "offTitle": {
+    "message": "YouTube Hider はオフです"
+  },
+  "offText": {
+    "message": "何もフィルタされません。設定とリストは保持されます"
+  },
+  "offTurnOn": {
+    "message": "オンにする"
+  },
+  "offNote": {
+    "message": "ここでの変更はオンにすると適用されます"
+  },
+  "tabsLabel": {
+    "message": "セクション"
+  },
+  "tabFilters": {
+    "message": "フィルタ"
+  },
+  "tabLists": {
+    "message": "リスト"
+  },
+  "tabSettings": {
+    "message": "設定"
+  },
+  "contextYouAreOn": {
+    "message": "現在のページ: $page$",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextPageHome": {
+    "message": "ホーム"
+  },
+  "contextPageSubs": {
+    "message": "登録チャンネル"
+  },
+  "contextPageSearch": {
+    "message": "検索結果"
+  },
+  "contextPageVideo": {
+    "message": "動画"
+  },
+  "contextPageChannel": {
+    "message": "チャンネル"
+  },
+  "contextNotYouTube": {
+    "message": "YouTube を開くと適用されるフィルタが表示されます"
+  },
+  "contextOtherPage": {
+    "message": "このページにはフィルタは適用されません"
+  },
+  "contextFiltersHere_other": {
+    "message": "ここでは $count$ 件のフィルタが有効",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersSidebar_other": {
+    "message": "サイドバーで $count$ 件のフィルタが有効",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextNoFiltersHere": {
+    "message": "ここで有効なフィルタはありません"
+  },
+  "filterModeGroupLabel": {
+    "message": "フィルタモード"
+  },
+  "filterModeLead": {
+    "message": "フィルタされた動画は"
+  },
+  "filterModeHint": {
+    "message": "暗く表示は暗くして残します"
+  },
+  "filterModeHidden": {
+    "message": "非表示"
+  },
+  "filterModeDimmed": {
+    "message": "暗く表示"
+  },
+  "filterWatchedTitle": {
+    "message": "視聴済みの動画"
+  },
+  "filterViewsTitle": {
+    "message": "再生回数"
+  },
+  "filterDateTitle": {
+    "message": "アップロード日"
+  },
+  "watchedSliderLabel": {
+    "message": "この割合を視聴したら非表示"
+  },
+  "viewsMinLabel": {
+    "message": "これ未満を非表示"
+  },
+  "viewsMaxLabel": {
+    "message": "これ超を非表示"
+  },
+  "viewsHint": {
+    "message": "2 つの上限の間の動画を残します。片方をオフにすると無視されます"
+  },
+  "dateHint": {
+    "message": "片方だけ使うか、両方使って特定の期間の動画だけを残します"
+  },
+  "viewsOverlapWarning": {
+    "message": "「$over$」は「$under$」より大きくしてください。直すまで停止中です",
+    "placeholders": {
+      "over": {
+        "content": "$1"
+      },
+      "under": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateOverlapWarning": {
+    "message": "「$older$」は「$newer$」より長くしてください。直すまで停止中です",
+    "placeholders": {
+      "older": {
+        "content": "$1"
+      },
+      "newer": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryWatched": {
+    "message": "$percent$ 以上視聴",
+    "placeholders": {
+      "percent": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsUnder": {
+    "message": "再生回数 $views$ 未満",
+    "placeholders": {
+      "views": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsOver": {
+    "message": "再生回数 $views$ 超",
+    "placeholders": {
+      "views": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsBetween": {
+    "message": "再生回数 $min$〜$max$ を表示",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryDateNewer": {
+    "message": "$age$ より新しい動画",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryDateOlder": {
+    "message": "$age$ より古い動画",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryDateWindow": {
+    "message": "$newer$〜$older$ 前の動画を表示",
+    "placeholders": {
+      "newer": {
+        "content": "$1"
+      },
+      "older": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryAllPages": {
+    "message": "すべてのページ"
+  },
+  "summaryPages": {
+    "message": "$total$ ページ中 $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryOverlap": {
+    "message": "停止中: 上限が重なっています"
+  },
+  "summaryNoPages": {
+    "message": "停止中: ページが選ばれていません"
+  },
+  "applyOnLabel": {
+    "message": "適用するページ"
+  },
+  "chipAllPages": {
+    "message": "すべて"
+  },
+  "relatedHint": {
+    "message": "関連動画は再生中の動画の横にあるサイドバーです"
+  },
+  "keepMusicHint": {
+    "message": "聴いたことのある曲はフィードに残ります"
+  },
+  "formatsTitle": {
+    "message": "これらの形式を非表示"
+  },
+  "shortsInSearchLabel": {
+    "message": "検索結果の Shorts"
+  },
+  "channelCardLabel": {
+    "message": "チャンネル"
+  },
+  "channelsOnVideo_other": {
+    "message": "この動画のチャンネル: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCardEmpty": {
+    "message": "チャンネルか動画を開くと、ここからそのチャンネルを Whitelist または Blacklist に追加できます"
+  },
+  "statusNotInList": {
+    "message": "どのリストにもありません"
+  },
+  "statusInWhitelist": {
+    "message": "Channel Whitelist に登録済み"
+  },
+  "statusInWhitelistPaused": {
+    "message": "Channel Whitelist に登録済み (一時停止中)"
+  },
+  "statusInBlacklist": {
+    "message": "Channel Blacklist に登録済み"
+  },
+  "statusInBlacklistPaused": {
+    "message": "Channel Blacklist に登録済み (一時停止中)"
+  },
+  "actionWhitelistChannel": {
+    "message": "Whitelist に追加"
+  },
+  "actionBlacklistChannel": {
+    "message": "Blacklist に追加"
+  },
+  "actionRemove": {
+    "message": "削除"
+  },
+  "actionRemoveFromList": {
+    "message": "$channel$ を $list$ から削除",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "actionMoveToList": {
+    "message": "$channel$ を $list$ に移動",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "actionWhitelistNamed": {
+    "message": "$channel$ を Whitelist に追加",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "actionBlacklistNamed": {
+    "message": "$channel$ を Blacklist に追加",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "wordBoxLabel": {
+    "message": "動画タイトルの単語で判定"
+  },
+  "wordPlaceholder": {
+    "message": "例: tutorial"
+  },
+  "wordAlreadyInList": {
+    "message": "「$word$」は既に $list$ にあります",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "wordAdded": {
+    "message": "「$word$」を $list$ に追加しました",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "yourListsLabel": {
+    "message": "リスト"
+  },
+  "countChannelsNeverFiltered_other": {
+    "message": "$count$ チャンネルはフィルタしません",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsAlwaysHidden_other": {
+    "message": "$count$ チャンネルを常に非表示",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsNeverFiltered_other": {
+    "message": "$count$ 語はフィルタしません",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsAlwaysHidden_other": {
+    "message": "$count$ 語を常に非表示",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedChannels_other": {
+    "message": "一時停止中 · $count$ チャンネル",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedWords_other": {
+    "message": "一時停止中 · $count$ 語",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listNoChannels": {
+    "message": "まだチャンネルはありません"
+  },
+  "listNoWords": {
+    "message": "まだ単語はありません"
+  },
+  "markedFollowsWatched_other": {
+    "message": "$count$ 本、「視聴済みの動画」に従います",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "markedNoneFollowsWatched": {
+    "message": "まだ動画はありません。「視聴済みの動画」に従います"
+  },
+  "markedNearLimit": {
+    "message": "$count$ / $limit$: 超えると古いものから削除されます",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "limit": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedSyncPausedShort": {
+    "message": "同期を一時停止中: このブラウザに保存されています"
+  },
+  "settingsOnYouTube": {
+    "message": "YouTube 上"
+  },
+  "settingsSync": {
+    "message": "同期"
+  },
+  "settingsHelp": {
+    "message": "ヘルプ"
+  },
+  "syncOk": {
+    "message": "お使いのデバイス間で自動的に同期されます"
+  },
+  "tourLabel": {
+    "message": "初回ツアー"
+  },
+  "tourRestartHint": {
+    "message": "次に YouTube を開いたときにもう一度表示されます"
+  },
+  "footerVersion": {
+    "message": "バージョン $version$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourNotNow": {
+    "message": "今はしない"
+  },
+  "tourSkipLabel": {
+    "message": "ツアーをスキップ"
+  },
+  "tourRestartNote": {
+    "message": "$settings$ からいつでもやり直せます",
+    "placeholders": {
+      "settings": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourGearTitle": {
+    "message": "設定はここにあります"
+  },
+  "tourGearBody": {
+    "message": "この歯車は YouTube のヘッダーにあり、どのページにも表示されます。クリックすると YouTube Hider が開きます"
+  },
+  "tourFiltersTitle": {
+    "message": "非表示にするものを選ぶ"
+  },
+  "tourFiltersBody": {
+    "message": "フィルタをオンにし、開いて対象のページを選びます。最初はすべてのページで有効なので、例外を作るときだけ開けば十分です"
+  },
+  "tourListsTitle": {
+    "message": "チャンネルを残すかブロック"
+  },
+  "tourListsBody": {
+    "message": "チャンネルや動画を開くと、$lists$ にそのチャンネルが表示されます。Whitelist に入れると動画がフィルタされず、Blacklist に入れるとどこでも非表示になります。$manage$ でリスト全体を開けます",
+    "placeholders": {
+      "lists": {
+        "content": "$1"
+      },
+      "manage": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourVideoTitle": {
+    "message": "1 本の動画に対して操作する"
+  },
+  "tourVideoBody": {
+    "message": "動画にカーソルを合わせると、サムネイルに 2 つのボタンが出ます。$watched$ はその動画を、$blacklist$ はそのチャンネルをどこでも非表示にします。不要なら $settings$ で $setting$ をオンにしてください",
     "placeholders": {
       "watched": {
         "content": "$1"
       },
-      "manage": {
-        "content": "$2"
-      }
-    }
-  },
-  "tourContentTypesTitle": {
-    "message": "ショート・ミックス・再生リスト・ライブ"
-  },
-  "tourContentTypesDescription": {
-    "message": "フィードと検索結果から、ショート、ミックスリスト、通常の再生リスト、ライブ配信をそれぞれ個別に取り除けます。"
-  },
-  "tourViewsDescription": {
-    "message": "再生回数が最小値より少ない動画、最大値より多い動画、またはその両方を非表示にして、一定の人気の範囲の動画だけを残せます。"
-  },
-  "tourDateDescription": {
-    "message": "設定した期間より新しい動画や古い動画を非表示にします。両方を組み合わせると、特定の期間の動画だけを残せます。"
-  },
-  "tourChannelWhitelistDescription": {
-    "message": "お気に入りのチャンネルをすべてのフィルタの対象外にします。現在のチャンネルはワンクリックで追加でき、「$manage$」から専用のページでチャンネルを検索、削除、移動できます。",
-    "placeholders": {
-      "manage": {
-        "content": "$1"
-      }
-    }
-  },
-  "tourChannelBlacklistDescription": {
-    "message": "Whitelist の逆です。チャンネルをショート、ミックス、再生リスト、ライブも含めてどこでも常に非表示にします。現在のチャンネルはワンクリックで追加でき、「$manage$」から専用のページでリスト全体を確認できます。",
-    "placeholders": {
-      "manage": {
-        "content": "$1"
-      }
-    }
-  },
-  "tourTitleWhitelistDescription": {
-    "message": "チャンネルではなくタイトルの語で動画を対象外にします。タイトルに登録した語を含む動画は、どのフィルタにもかかりません。"
-  },
-  "tourTitleBlacklistDescription": {
-    "message": "Title Whitelist の逆です。タイトルに登録した語を含む動画を、Whitelist のチャンネルのものでも、どこでも常に非表示にします。"
-  },
-  "tourExtraSettingsTitle": {
-    "message": "その他の設定"
-  },
-  "tourExtraSettingsDescription": {
-    "message": "「$advanced$」をオンにすると詳細画面に切り替わります。「$hidecontrols$」をオンにすれば、フィルタをバックグラウンドで動かしたまま、いつでもこのボタン (とページ上の Whitelist、Blacklist、$watched$ ボタン) を消せます。",
-    "placeholders": {
-      "advanced": {
-        "content": "$1"
-      },
-      "hidecontrols": {
+      "blacklist": {
         "content": "$2"
       },
-      "watched": {
+      "setting": {
         "content": "$3"
+      },
+      "settings": {
+        "content": "$4"
       }
     }
+  },
+  "manageAddInvalid_other": {
+    "message": "$count$ 件を認識できません",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidShow_other": {
+    "message": "認識できなかった $count$ 件を表示",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidBareWord": {
+    "message": "チャンネルではありません。ハンドルなら @ を付けてください"
+  },
+  "manageInvalidNotYouTube": {
+    "message": "YouTube のリンクではありません"
+  },
+  "manageInvalidVideoLink": {
+    "message": "チャンネルではなく動画のリンクです"
+  },
+  "manageInvalidNotChannel": {
+    "message": "チャンネルではありません"
+  },
+  "manageInvalidNote": {
+    "message": "追加後もここに残るので修正できます。単語は $list$ に追加してください",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageCurrentChannelBadge": {
+    "message": "開いているタブのチャンネル"
+  },
+  "tutorialRestartScheduled": {
+    "message": "予約済み"
   }
 }

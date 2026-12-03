@@ -8,7 +8,7 @@
     "description": "Extension name shown in the Chrome Web Store and in chrome://extensions. Max 75 characters. Keep 'YouTube Hider' untranslated and use the words people search for in this language."
   },
   "extDescription": {
-    "message": "Hides already watched videos from YouTube, as well as low views videos and remove Shorts.",
+    "message": "Hides already watched videos from YouTube, as well as low views videos and remove Shorts",
     "description": "Short description shown in the Chrome Web Store. Max 132 characters."
   },
   "popupPageTitle": {
@@ -19,105 +19,33 @@
     "message": "Support",
     "description": "Header button that opens the panel about supporting the project. About 10 characters max."
   },
-  "headerExtensionToggle": {
-    "message": "Extension",
-    "description": "Small uppercase label next to the master on/off switch of the whole extension. One short word."
-  },
-  "sectionYouTubeVideos": {
-    "message": "YouTube Videos",
-    "description": "Section heading above all the video filter cards."
-  },
-  "filterModeTitle": {
-    "message": "Filter Mode",
-    "description": "Card title. The setting chooses whether filtered videos are hidden or dimmed."
-  },
-  "filterModeTooltip": {
-    "message": "Hide removes filtered videos completely. Dim keeps them visible under a dark overlay with a label explaining why, and they stay clickable. Shorts are always hidden regardless of this setting",
-    "description": "Tooltip of the Filter Mode card. 'Hide' and 'Dim' are the two option labels and must match filterModeHide and filterModeDim."
-  },
-  "filterModeDescription": {
-    "message": "Choose how filtered videos are treated. Shorts are always hidden regardless",
-    "description": "Subtitle of the Filter Mode card."
-  },
-  "filterModeHide": {
-    "message": "Hide",
-    "description": "Filter Mode option: filtered videos are removed completely. One short word, shown on a half-width button."
-  },
-  "filterModeDim": {
-    "message": "Dim",
-    "description": "Filter Mode option: filtered videos stay visible under a dark overlay. One short word, shown on a half-width button."
-  },
-  "hideWatchedTitle": {
-    "message": "Hide Watched Videos",
-    "description": "Card title of the filter that hides videos you already watched."
-  },
-  "hideWatchedDescription": {
-    "message": "Hide videos based on watch percentage threshold",
-    "description": "Subtitle of the Hide Watched Videos card."
-  },
-  "watchPercentageLabel": {
-    "message": "Watch Percentage",
-    "description": "Label of the slider that sets how much of a video must be watched before it is hidden."
-  },
-  "watchPercentageTooltip": {
-    "message": "Hides videos if you have watched more than this % of the total duration. Drag all the way left to turn off",
-    "description": "Tooltip of the Watch Percentage slider."
-  },
   "pageHome": {
     "message": "Home",
     "description": "Per-page toggle for YouTube's Home feed. Use the name YouTube itself shows in this language. Very short: the toggle is about 70px wide."
-  },
-  "hideWatchedHomeTooltip": {
-    "message": "Hides watched videos on the Home feed",
-    "description": "Tooltip of the Home toggle in the Hide Watched Videos card."
   },
   "pageChannel": {
     "message": "Channel",
     "description": "Per-page toggle for channel pages. Very short: the toggle is about 70px wide."
   },
-  "hideWatchedChannelTooltip": {
-    "message": "Hides watched videos on Channel pages",
-    "description": "Tooltip of the Channel toggle in the Hide Watched Videos card."
-  },
   "pageSubs": {
     "message": "Subs",
     "description": "Per-page toggle for the Subscriptions feed, abbreviated. Very short: the toggle is about 70px wide."
-  },
-  "hideWatchedSubsTooltip": {
-    "message": "Hides watched videos in the Subscriptions feed",
-    "description": "Tooltip of the Subs toggle in the Hide Watched Videos card."
   },
   "pageSearch": {
     "message": "Search",
     "description": "Per-page toggle for search results. Very short: the toggle is about 70px wide."
   },
-  "hideWatchedSearchTooltip": {
-    "message": "Hides watched videos in Search results",
-    "description": "Tooltip of the Search toggle in the Hide Watched Videos card."
-  },
   "pageRelated": {
     "message": "Related",
     "description": "Per-page toggle for the related videos sidebar next to the video being played. Very short: the toggle is about 70px wide."
-  },
-  "hideWatchedRelatedTooltip": {
-    "message": "Hides watched videos in the 'Related Videos' sidebar",
-    "description": "Tooltip of the Related toggle in the Hide Watched Videos card."
   },
   "keepMusicLabel": {
     "message": "Keep music visible",
     "description": "Label of the toggle in the Hide Watched Videos card that exempts videos YouTube labels as music."
   },
-  "keepMusicTooltip": {
-    "message": "Songs you have already listened to stay visible, so you can play them again. A video counts as a song when YouTube itself labels it as music. Videos you marked as watched stay hidden",
-    "description": "Tooltip of the Keep music visible toggle in the Hide Watched Videos card."
-  },
   "markedWatchedLabel": {
     "message": "Marked as watched",
     "description": "Label of the row that shows how many videos were marked as watched by hand."
-  },
-  "markedWatchedTooltip": {
-    "message": "Hover a video and click Watched to treat it as already watched, even when YouTube shows no progress bar. Marked videos follow this card's slider and page toggles, and stay hidden even from whitelisted channels. They sync automatically to every device signed into the same Chrome profile, no export needed. Up to 3,000 videos are kept: past that, the oldest mark is dropped",
-    "description": "Tooltip of the Marked as watched row. 'Watched' is the on-page button label (buttonWatched) and must match it."
   },
   "markedCountNone": {
     "message": "No videos marked yet",
@@ -137,18 +65,6 @@
       }
     }
   },
-  "markedWatchedSyncPaused": {
-    "message": "Sync paused: the channel lists need the space shared across devices. Your marked videos are saved in this browser, and syncing resumes once they fit again",
-    "description": "Notice shown when the marked videos stop syncing because the channel lists use all the sync space."
-  },
-  "contentTypesTitle": {
-    "message": "Hide Shorts, Mixes, Playlists & Lives",
-    "description": "Card title. Use YouTube's own names for Shorts, Mixes, Playlists and live streams in this language."
-  },
-  "contentTypesDescription": {
-    "message": "Remove Shorts, Mixes, Playlists and Lives from YouTube",
-    "description": "Subtitle of the Shorts, Mixes, Playlists and Lives card."
-  },
   "contentShorts": {
     "message": "Shorts",
     "description": "Toggle label for hiding Shorts. Use YouTube's own name in this language. Very short."
@@ -165,252 +81,72 @@
     "message": "Lives",
     "description": "Toggle label for hiding live streams. Very short."
   },
-  "hideShortsLabel": {
-    "message": "Hide Shorts",
-    "description": "Advanced toggle label."
-  },
-  "hideShortsTooltip": {
-    "message": "Removes the Shorts shelf and Shorts tab",
-    "description": "Tooltip of the Hide Shorts toggle."
-  },
-  "hideShortsSearchLabel": {
-    "message": "Hide Shorts in Search",
-    "description": "Advanced toggle label."
-  },
-  "hideShortsSearchTooltip": {
-    "message": "Removes Shorts videos from Search results",
-    "description": "Tooltip of the Hide Shorts in Search toggle."
-  },
-  "hideMixesLabel": {
-    "message": "Hide Mixes",
-    "description": "Advanced toggle label."
-  },
-  "hideMixesTooltip": {
-    "message": "Removes Mix playlists from your YouTube feed",
-    "description": "Tooltip of the Hide Mixes toggle."
-  },
-  "hidePlaylistsLabel": {
-    "message": "Hide Playlists",
-    "description": "Advanced toggle label."
-  },
-  "hidePlaylistsTooltip": {
-    "message": "Removes Playlists from your YouTube feed",
-    "description": "Tooltip of the Hide Playlists toggle."
-  },
-  "hideLivesLabel": {
-    "message": "Hide Lives",
-    "description": "Advanced toggle label."
-  },
-  "hideLivesTooltip": {
-    "message": "Removes live streams from your YouTube feed",
-    "description": "Tooltip of the Hide Lives toggle."
-  },
-  "viewsFilterTitle": {
-    "message": "Views Filter",
-    "description": "Card title of the filter based on a video's view count."
-  },
-  "viewsFilterDescription": {
-    "message": "Hide videos by their view count",
-    "description": "Subtitle of the Views Filter card."
-  },
-  "minViewsLabel": {
-    "message": "Minimum Views",
-    "description": "Label of the slider for the lower view count bound."
-  },
-  "minViewsTooltip": {
-    "message": "Videos with fewer views than this number will be hidden. Drag all the way left to turn off",
-    "description": "Tooltip of the Minimum Views slider."
-  },
-  "maxViewsLabel": {
-    "message": "Maximum Views",
-    "description": "Label of the slider for the upper view count bound."
-  },
-  "maxViewsTooltip": {
-    "message": "Videos with more views than this number will be hidden. Drag all the way left to turn off",
-    "description": "Tooltip of the Maximum Views slider."
-  },
   "sliderOff": {
     "message": "Off",
     "description": "Value shown by a slider when it is turned off. One short word."
-  },
-  "rangeOverlapWarning": {
-    "message": "Filter not active: ranges overlap",
-    "description": "Warning shown when the lower bound slider is at or above the upper bound one, which turns the filter off."
-  },
-  "viewsHomeTooltip": {
-    "message": "Hides videos by view count on Home",
-    "description": "Tooltip of the Home toggle in the Views Filter card."
-  },
-  "viewsChannelTooltip": {
-    "message": "Hides videos by view count on Channels",
-    "description": "Tooltip of the Channel toggle in the Views Filter card."
-  },
-  "viewsSubsTooltip": {
-    "message": "Hides videos by view count in Subs",
-    "description": "Tooltip of the Subs toggle in the Views Filter card."
-  },
-  "viewsSearchTooltip": {
-    "message": "Hides videos by view count in Search",
-    "description": "Tooltip of the Search toggle in the Views Filter card."
-  },
-  "viewsRelatedTooltip": {
-    "message": "Hides videos by view count in Related",
-    "description": "Tooltip of the Related toggle in the Views Filter card."
-  },
-  "dateFilterTitle": {
-    "message": "Upload Date Filter",
-    "description": "Card title of the filter based on how long ago a video was uploaded."
-  },
-  "dateFilterDescription": {
-    "message": "Hide videos by their upload date",
-    "description": "Subtitle of the Upload Date Filter card."
   },
   "dateNewerLabel": {
     "message": "Hide newer than",
     "description": "Label of the slider: videos uploaded more recently than the chosen time are hidden."
   },
-  "dateNewerTooltip": {
-    "message": "Hide videos uploaded more recently than this. Drag all the way left to turn off",
-    "description": "Tooltip of the Hide newer than slider."
-  },
   "dateOlderLabel": {
     "message": "Hide older than",
     "description": "Label of the slider: videos uploaded longer ago than the chosen time are hidden."
-  },
-  "dateOlderTooltip": {
-    "message": "Hide videos uploaded longer ago than this. Drag all the way left to turn off",
-    "description": "Tooltip of the Hide older than slider."
-  },
-  "dateHomeTooltip": {
-    "message": "Hides videos by date on Home",
-    "description": "Tooltip of the Home toggle in the Upload Date Filter card."
-  },
-  "dateChannelTooltip": {
-    "message": "Hides videos by date on Channels",
-    "description": "Tooltip of the Channel toggle in the Upload Date Filter card."
-  },
-  "dateSubsTooltip": {
-    "message": "Hides videos by date in Subs",
-    "description": "Tooltip of the Subs toggle in the Upload Date Filter card."
-  },
-  "dateSearchTooltip": {
-    "message": "Hides videos by date in Search",
-    "description": "Tooltip of the Search toggle in the Upload Date Filter card."
-  },
-  "dateRelatedTooltip": {
-    "message": "Hides videos by date in Related",
-    "description": "Tooltip of the Related toggle in the Upload Date Filter card."
   },
   "channelWhitelistTitle": {
     "message": "Channel Whitelist",
     "description": "Card title. Keep 'Whitelist' in English."
   },
-  "channelWhitelistTooltip": {
-    "message": "Whitelisted channels bypass all active filters. Add a channel from the button below or from the header button while on a channel page or video. The full list opens on its own page, where you can search, remove and move channels. Shorts are always filtered regardless",
-    "description": "Tooltip of the Channel Whitelist card."
-  },
   "channelWhitelistDescription": {
     "message": "Channels listed here will not be filtered. Shorts are always filtered regardless",
     "description": "Subtitle of the Channel Whitelist card."
   },
-  "channelWhitelistEmpty": {
-    "message": "No channels whitelisted yet",
-    "description": "Shown in the Channel Whitelist card when the list is empty."
-  },
-  "addCurrentChannel": {
-    "message": "+ Add current channel",
-    "description": "Button that adds the channel of the open YouTube tab to the list. Keep the leading '+'."
-  },
   "channelListsSyncPaused": {
-    "message": "Sync paused: your lists are too large to sync to your other devices. Nothing is lost: everything keeps working in this browser, and syncing resumes once they fit again",
-    "description": "Notice in the list cards when the lists are too large to sync across devices. It must make clear that nothing is lost."
+    "message": "Sync paused: your lists are too large to sync. Nothing is lost, everything keeps working in this browser",
+    "description": "Amber notice in the Lists tab and in Settings when the lists no longer fit in the sync quota."
   },
   "channelBlacklistTitle": {
     "message": "Channel Blacklist",
     "description": "Card title. Keep 'Blacklist' in English."
   },
-  "channelBlacklistTooltip": {
-    "message": "Blacklisted channels are always hidden, regardless of any other filter. Add a channel from the button below or from the header button while on a channel page or video. The full list opens on its own page, where you can search, remove and move channels. Shorts are always filtered regardless",
-    "description": "Tooltip of the Channel Blacklist card."
-  },
   "channelBlacklistDescription": {
     "message": "Channels listed here are always hidden, everywhere. Shorts are always filtered regardless",
     "description": "Subtitle of the Channel Blacklist card."
-  },
-  "channelBlacklistEmpty": {
-    "message": "No channels blacklisted yet",
-    "description": "Shown in the Channel Blacklist card when the list is empty."
   },
   "titleWhitelistTitle": {
     "message": "Title Whitelist",
     "description": "Card title. Keep 'Title Whitelist' in English."
   },
-  "titleWhitelistTooltip": {
-    "message": "Videos whose title contains one of these words bypass all active filters. Matching ignores upper and lower case and matches the start of a word, so \"AI\" matches \"AI-generated\" but not \"said\". Blacklisted channels and words stay hidden, and Shorts are always filtered regardless",
-    "description": "Tooltip of the Title Whitelist card. Replace the \"AI\" / \"AI-generated\" / \"said\" example with an equivalent one that works in this language: a short word, a longer word starting with it, and a word that only contains it in the middle."
-  },
   "titleWhitelistDescription": {
     "message": "Videos with one of these words in their title will not be filtered",
     "description": "Subtitle of the Title Whitelist card."
-  },
-  "titleWhitelistEmpty": {
-    "message": "No title words whitelisted yet",
-    "description": "Shown in the Title Whitelist card when the list is empty."
-  },
-  "addTitleWord": {
-    "message": "+ Add",
-    "description": "Button that adds the typed word to the list. Keep the leading '+'. Very short."
   },
   "titleBlacklistTitle": {
     "message": "Title Blacklist",
     "description": "Card title. Keep 'Title Blacklist' in English."
   },
-  "titleBlacklistTooltip": {
-    "message": "Videos whose title contains one of these words are always hidden, everywhere, including Shorts, Mixes and Playlists, even from whitelisted channels or when the title also contains a whitelisted word. Matching ignores upper and lower case and matches the start of a word, so \"AI\" matches \"AI-generated\" but not \"said\"",
-    "description": "Tooltip of the Title Blacklist card. Replace the \"AI\" / \"AI-generated\" / \"said\" example the same way as in titleWhitelistTooltip."
-  },
   "titleBlacklistDescription": {
     "message": "Videos with one of these words in their title are always hidden",
     "description": "Subtitle of the Title Blacklist card."
-  },
-  "titleBlacklistEmpty": {
-    "message": "No title words blacklisted yet",
-    "description": "Shown in the Title Blacklist card when the list is empty."
-  },
-  "advancedControlsLabel": {
-    "message": "Advanced Controls",
-    "description": "Toggle label. The tutorial quotes it, so keep the tutorial text in step."
-  },
-  "advancedControlsDescription": {
-    "message": "Show advanced per-page controls for every filter instead of the simplified toggles",
-    "description": "Description of the Advanced Controls toggle."
   },
   "hideOnPageControlsLabel": {
     "message": "Hide on-page controls",
     "description": "Toggle label. On-page tooltips and the tutorial quote it, so keep them in step."
   },
   "hideOnPageControlsDescription": {
-    "message": "Hides all of YouTube Hider's on-screen elements for a cleaner, more discreet look. Filtering keeps working in the background",
-    "description": "Description of the Hide on-page controls toggle."
-  },
-  "tutorialLabel": {
-    "message": "Tutorial",
-    "description": "Label of the row that restarts the first-run tutorial."
-  },
-  "tutorialDescription": {
-    "message": "Restart the guided walkthrough of the header button",
-    "description": "Description of the Tutorial row."
+    "message": "Removes the gear, Whitelist, Blacklist and Watched buttons. Filters keep working",
+    "description": "Explanation under Hide on-page controls."
   },
   "tutorialRestart": {
     "message": "Restart",
     "description": "Button that restarts the tutorial. One short word."
   },
   "tutorialRestartConfirm": {
-    "message": "Tutorial will appear on your next YouTube visit",
-    "description": "Confirmation shown after pressing Restart."
+    "message": "Done: it starts on your next YouTube visit",
+    "description": "Shown after Restart was pressed."
   },
   "footerFeedback": {
-    "message": "Feature or Bug feedback",
+    "message": "Feedback",
     "description": "Footer link to the feedback form."
   },
   "footerChangelog": {
@@ -426,11 +162,11 @@
     "description": "Title of the support panel. Keep 'YouTube Hider' untranslated."
   },
   "supportLead": {
-    "message": "YouTube Hider is free, open source, and has no ads and no tracking. It also aims at a moving target: YouTube reshapes its page markup without warning, and a change nobody announces can quietly break a filter that worked yesterday.",
+    "message": "YouTube Hider is free, open source, and has no ads and no tracking. It also aims at a moving target: YouTube reshapes its page markup without warning, and a change nobody announces can quietly break a filter that worked yesterday",
     "description": "First paragraph of the support panel."
   },
   "supportText": {
-    "message": "Keeping it working means hunting those changes down one selector at a time, in someone's spare time. Any of these three helps.",
+    "message": "Keeping it working means hunting those changes down one selector at a time, in someone's spare time. Any of these three helps",
     "description": "Second paragraph of the support panel. 'these three' are the three options listed below it."
   },
   "supportKofiTitle": {
@@ -438,7 +174,7 @@
     "description": "Support option: donate on Ko-fi."
   },
   "supportKofiDescription": {
-    "message": "A one-off contribution on Ko-fi. No account and no subscription needed.",
+    "message": "A one-off contribution on Ko-fi. No account and no subscription needed",
     "description": "Description of the Ko-fi option."
   },
   "supportGithubTitle": {
@@ -446,7 +182,7 @@
     "description": "Support option: contribute on GitHub."
   },
   "supportGithubDescription": {
-    "message": "Send a pull request, or report a broken filter with the page it happened on.",
+    "message": "Send a pull request, or report a broken filter with the page it happened on",
     "description": "Description of the GitHub option."
   },
   "supportReviewTitle": {
@@ -454,76 +190,12 @@
     "description": "Support option: rate the extension on the Chrome Web Store."
   },
   "supportReviewDescription": {
-    "message": "A rating on the Chrome Web Store costs nothing and helps other people find the extension.",
+    "message": "A rating on the Chrome Web Store costs nothing and helps other people find the extension",
     "description": "Description of the review option."
-  },
-  "titleWhitelistPlaceholder": {
-    "message": "Word or phrase, e.g. tutorial",
-    "description": "Placeholder of the Title Whitelist text box. Replace 'tutorial' with a natural example word in this language."
-  },
-  "titleWhitelistInputLabel": {
-    "message": "Word or phrase to whitelist",
-    "description": "Accessible label of the Title Whitelist text box."
-  },
-  "titleBlacklistPlaceholder": {
-    "message": "Word or phrase, e.g. reaction",
-    "description": "Placeholder of the Title Blacklist text box. Replace 'reaction' with a natural example word in this language."
-  },
-  "titleBlacklistInputLabel": {
-    "message": "Word or phrase to blacklist",
-    "description": "Accessible label of the Title Blacklist text box."
-  },
-  "logoAlt": {
-    "message": "YouTube Hider Extension Logo",
-    "description": "Alternative text of the extension logo in the footer."
   },
   "closeLabel": {
     "message": "Close",
     "description": "Accessible label of a close button."
-  },
-  "channelAddHintNoChannel": {
-    "message": "Navigate to a channel page to add it",
-    "description": "Hint under the '+ Add current channel' button when the open tab is not a channel page or video."
-  },
-  "channelAlreadyWhitelisted": {
-    "message": "$channel$ is already whitelisted",
-    "description": "Hint under the '+ Add current channel' button of the Channel Whitelist. Keep 'whitelisted' close to the English word.",
-    "placeholders": {
-      "channel": {
-        "content": "$1",
-        "example": "@veritasium"
-      }
-    }
-  },
-  "channelAlreadyBlacklisted": {
-    "message": "$channel$ is already blacklisted",
-    "description": "Hint under the '+ Add current channel' button of the Channel Blacklist. Keep 'blacklisted' close to the English word.",
-    "placeholders": {
-      "channel": {
-        "content": "$1",
-        "example": "@veritasium"
-      }
-    }
-  },
-  "titleWhitelistAlreadyListed": {
-    "message": "\"$word$\" is already whitelisted",
-    "description": "Hint under the Title Whitelist text box when the typed word is already in the list.",
-    "placeholders": {
-      "word": {
-        "content": "$1",
-        "example": "tutorial"
-      }
-    }
-  },
-  "titleBlacklistAlreadyListed": {
-    "message": "\"$word$\" is already blacklisted",
-    "description": "Hint under the Title Blacklist text box when the typed word is already in the list.",
-    "placeholders": {
-      "word": {
-        "content": "$1",
-        "example": "reaction"
-      }
-    }
   },
   "markedCount_one": {
     "message": "$count$ video of $limit$",
@@ -636,8 +308,8 @@
     "description": "Button that adds entries from an exported JSON file."
   },
   "manageSyncHeadlineOk": {
-    "message": "Synced across your devices",
-    "description": "Sync status line at the top of the lists page when everything is synced."
+    "message": "Synced automatically across your devices",
+    "description": "Sync status on the Manage page when everything syncs."
   },
   "manageSyncHeadlineSyncing": {
     "message": "Syncing your latest changes",
@@ -684,19 +356,19 @@
     }
   },
   "manageSyncMessageListsPaused": {
-    "message": "Your lists have outgrown the space Chrome gives extensions to sync, so syncing them is paused. Everything is saved and working in this browser, and your other devices keep the last version that fit. Sync resumes by itself once the lists fit again.",
+    "message": "Your lists have outgrown the space Chrome gives extensions to sync, so syncing them is paused. Everything is saved and working in this browser, and your other devices keep the last version that fit. Sync resumes by itself once the lists fit again",
     "description": "Explanation shown when the lists are too large to sync. It must make clear that nothing is lost."
   },
   "manageSyncMessageMarkedPaused": {
-    "message": "Marked videos are not syncing right now: your lists come first in the shared space. They are saved and working in this browser, and sync resumes once there is room again.",
-    "description": "Explanation shown when the marked videos do not sync because the lists need the shared space."
+    "message": "Your lists come first in the shared sync space. Marked videos are saved and keep working in this browser, and sync resumes once there is room again",
+    "description": "Explanation under \"Marked videos are not syncing\"."
   },
   "manageSyncMessageOutdated": {
-    "message": "Another device uses a newer version of YouTube Hider. Update the extension in this browser to keep syncing.",
+    "message": "Another device uses a newer version of YouTube Hider. Update the extension in this browser to keep syncing",
     "description": "Explanation shown when another device wrote a newer sync format. Keep 'YouTube Hider' untranslated."
   },
   "manageSyncMessageNearFull": {
-    "message": "If your lists outgrow it, syncing pauses but nothing is lost: everything keeps working in this browser.",
+    "message": "If your lists outgrow it, syncing pauses but nothing is lost: everything keeps working in this browser",
     "description": "Explanation under the almost-full sync status. It must make clear that nothing is lost."
   },
   "manageSyncMeterText": {
@@ -730,19 +402,19 @@
     "description": "Title of the dialog that previews an import."
   },
   "manageImportIntro": {
-    "message": "Entries are only added: nothing already in your lists is removed or changed.",
+    "message": "Entries are only added: nothing already in your lists is removed or changed",
     "description": "Text of the import preview dialog, before the per-list summary."
   },
   "manageImportNothing": {
-    "message": "Nothing new to import: everything in that file is already in your lists.",
+    "message": "Nothing new to import: everything in that file is already in your lists",
     "description": "Message when an imported file has nothing that is not already in the lists."
   },
   "manageImportError": {
-    "message": "That file could not be read as a YouTube Hider export.",
+    "message": "That file could not be read as a YouTube Hider export",
     "description": "Message when the chosen file is not a YouTube Hider export."
   },
   "manageImportListFull": {
-    "message": "The list is full, so the oldest marks were dropped.",
+    "message": "The list is full, so the oldest marks were dropped",
     "description": "Added after the import message when the marked videos hit their limit."
   },
   "manageImportConfirm_one": {
@@ -794,7 +466,7 @@
     }
   },
   "manageImported_one": {
-    "message": "Imported $count$ new entry.",
+    "message": "Imported $count$ new entry",
     "description": "Confirmation after an import.",
     "placeholders": {
       "count": {
@@ -804,7 +476,7 @@
     }
   },
   "manageImported_other": {
-    "message": "Imported $count$ new entries.",
+    "message": "Imported $count$ new entries",
     "description": "Confirmation after an import.",
     "placeholders": {
       "count": {
@@ -814,7 +486,7 @@
     }
   },
   "manageExported_one": {
-    "message": "Exported $count$ entry.",
+    "message": "Exported $count$ entry",
     "description": "Confirmation after an export.",
     "placeholders": {
       "count": {
@@ -824,7 +496,7 @@
     }
   },
   "manageExported_other": {
-    "message": "Exported $count$ entries.",
+    "message": "Exported $count$ entries",
     "description": "Confirmation after an export.",
     "placeholders": {
       "count": {
@@ -834,16 +506,16 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Videos you marked with the Watched button on YouTube. They are hidden like watched videos, following the Hide Watched Videos settings. Remove one to bring it back. Up to 3,000 videos are kept: past that, the oldest mark is dropped.",
+    "message": "Videos you marked with the Watched button on YouTube. They are hidden like watched videos. Remove one to bring it back. Up to 3,000 videos are kept: past that, the oldest mark is dropped",
     "description": "Intro paragraph of the Marked as watched tab. 'Watched' is the on-page button label (buttonWatched) and 'Hide Watched Videos' the card title (hideWatchedTitle): keep them identical to those translations."
   },
   "manageMarkedNote": {
-    "message": "Follows $setting$: marked videos are hidden only where that setting is active.",
-    "description": "Note in place of an on/off switch on the Marked as watched tab. The placeholder is the Hide Watched Videos card title.",
+    "message": "Follows $setting$: marked videos are hidden only on the pages where that filter is on",
+    "description": "Note on the Marked as watched tab. $setting$ is the Watched videos filter name.",
     "placeholders": {
       "setting": {
         "content": "$1",
-        "example": "Hide Watched Videos"
+        "example": "Watched videos"
       }
     }
   },
@@ -971,36 +643,8 @@
       }
     }
   },
-  "manageAddInvalid_one": {
-    "message": "$count$ not recognized: $items$",
-    "description": "Preview chip: lines that are not a channel handle or link, followed by the first few of them.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "2"
-      },
-      "items": {
-        "content": "$2",
-        "example": "bbc, news"
-      }
-    }
-  },
-  "manageAddInvalid_other": {
-    "message": "$count$ not recognized: $items$",
-    "description": "Preview chip: lines that are not a channel handle or link, followed by the first few of them.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "2"
-      },
-      "items": {
-        "content": "$2",
-        "example": "bbc, news"
-      }
-    }
-  },
   "manageAdded_one": {
-    "message": "Added $count$ entry to $list$.",
+    "message": "Added $count$ entry to $list$",
     "description": "Confirmation after adding entries to a list. The second placeholder is the list name.",
     "placeholders": {
       "count": {
@@ -1014,7 +658,7 @@
     }
   },
   "manageAdded_other": {
-    "message": "Added $count$ entries to $list$.",
+    "message": "Added $count$ entries to $list$",
     "description": "Confirmation after adding entries to a list. The second placeholder is the list name.",
     "placeholders": {
       "count": {
@@ -1028,7 +672,7 @@
     }
   },
   "manageRemoved_one": {
-    "message": "Removed $count$ entry from $list$.",
+    "message": "Removed $count$ entry from $list$",
     "description": "Confirmation after removing entries from a list. The second placeholder is the list name.",
     "placeholders": {
       "count": {
@@ -1042,7 +686,7 @@
     }
   },
   "manageRemoved_other": {
-    "message": "Removed $count$ entries from $list$.",
+    "message": "Removed $count$ entries from $list$",
     "description": "Confirmation after removing entries from a list. The second placeholder is the list name.",
     "placeholders": {
       "count": {
@@ -1056,7 +700,7 @@
     }
   },
   "manageMoved_one": {
-    "message": "Moved $count$ entry to $list$.",
+    "message": "Moved $count$ entry to $list$",
     "description": "Confirmation after moving entries to the opposite list. The second placeholder is the target list name.",
     "placeholders": {
       "count": {
@@ -1070,7 +714,7 @@
     }
   },
   "manageMoved_other": {
-    "message": "Moved $count$ entries to $list$.",
+    "message": "Moved $count$ entries to $list$",
     "description": "Confirmation after moving entries to the opposite list. The second placeholder is the target list name.",
     "placeholders": {
       "count": {
@@ -1084,7 +728,7 @@
     }
   },
   "manageRestored_one": {
-    "message": "Restored $count$ entry.",
+    "message": "Restored $count$ entry",
     "description": "Confirmation after Undo restored entries.",
     "placeholders": {
       "count": {
@@ -1094,7 +738,7 @@
     }
   },
   "manageRestored_other": {
-    "message": "Restored $count$ entries.",
+    "message": "Restored $count$ entries",
     "description": "Confirmation after Undo restored entries.",
     "placeholders": {
       "count": {
@@ -1104,7 +748,7 @@
     }
   },
   "manageMarkedRemoved_one": {
-    "message": "Removed $count$ video. It shows up on YouTube again.",
+    "message": "Removed $count$ video. It shows up on YouTube again",
     "description": "Confirmation after removing marked videos; they show up on YouTube again.",
     "placeholders": {
       "count": {
@@ -1114,7 +758,7 @@
     }
   },
   "manageMarkedRemoved_other": {
-    "message": "Removed $count$ videos. They show up on YouTube again.",
+    "message": "Removed $count$ videos. They show up on YouTube again",
     "description": "Confirmation after removing marked videos; they show up on YouTube again.",
     "placeholders": {
       "count": {
@@ -1368,7 +1012,7 @@
     }
   },
   "manageClearText_one": {
-    "message": "This removes $count$ entry from $list$. You can undo it right after, or export a backup first.",
+    "message": "This removes $count$ entry from $list$. You can undo it right after, or export a backup first",
     "description": "Text of the dialog confirming Clear all.",
     "placeholders": {
       "count": {
@@ -1382,7 +1026,7 @@
     }
   },
   "manageClearText_other": {
-    "message": "This removes all $count$ entries from $list$. You can undo it right after, or export a backup first.",
+    "message": "This removes all $count$ entries from $list$. You can undo it right after, or export a backup first",
     "description": "Text of the dialog confirming Clear all.",
     "placeholders": {
       "count": {
@@ -1420,23 +1064,23 @@
     "description": "Title of the empty state of a list with no entries."
   },
   "manageEmptyMarked": {
-    "message": "No videos marked yet. On YouTube, hover a video and click Watched to add it here.",
+    "message": "No videos marked yet. On YouTube, hover a video and click Watched to add it here",
     "description": "Empty state of the Marked as watched tab. 'Watched' is the on-page button label (buttonWatched)."
   },
   "manageEmptyChannelWhitelist": {
-    "message": "Use the Whitelist button next to Subscribe on a channel or video page, or paste channels in the box above.",
+    "message": "Use the Whitelist button next to Subscribe on a channel or video page, or paste channels in the box above",
     "description": "Empty state of the Channel Whitelist tab: the ways to add a channel. 'Whitelist' is the on-page button label and 'Subscribe' YouTube's own button: use YouTube's word for it."
   },
   "manageEmptyChannelBlacklist": {
-    "message": "Hover a video on YouTube and click Blacklist, use the Blacklist button next to Subscribe on a channel page, or paste channels in the box above.",
+    "message": "Hover a video on YouTube and click Blacklist, use the Blacklist button next to Subscribe on a channel page, or paste channels in the box above",
     "description": "Empty state of the Channel Blacklist tab: the ways to add a channel. 'Blacklist' is the on-page button label and 'Subscribe' YouTube's own button: use YouTube's word for it."
   },
   "manageEmptyTitleWhitelist": {
-    "message": "Type a word or phrase in the box above. Videos whose title contains it are never filtered.",
+    "message": "Type a word or phrase in the box above. Videos whose title contains it are never filtered",
     "description": "Empty state of the Title Whitelist tab."
   },
   "manageEmptyTitleBlacklist": {
-    "message": "Type a word or phrase in the box above. Videos whose title contains it are always hidden.",
+    "message": "Type a word or phrase in the box above. Videos whose title contains it are always hidden",
     "description": "Empty state of the Title Blacklist tab."
   },
   "manageNoMatchTitle": {
@@ -1450,7 +1094,7 @@
     }
   },
   "manageNoMatchText": {
-    "message": "Check the spelling, or search for just part of the name.",
+    "message": "Check the spelling, or search for just part of the name",
     "description": "Text of the empty state when a search finds nothing."
   },
   "manageChannelIdLabel": {
@@ -1524,7 +1168,7 @@
     "description": "Hover title of the Unmark button."
   },
   "tooltipOnPageControls": {
-    "message": "You can hide this button from the extension settings, under \"$setting$\".",
+    "message": "You can hide this button from the extension settings, under \"$setting$\"",
     "description": "Last sentence of the on-page Whitelist and Blacklist button tooltips.",
     "placeholders": {
       "setting": {
@@ -1534,39 +1178,39 @@
     }
   },
   "tooltipWhitelistAddOne": {
-    "message": "Adds this channel to your YouTube Hider whitelist: its videos won't be filtered (Shorts are always filtered).",
+    "message": "Adds this channel to your YouTube Hider whitelist: its videos won't be filtered (Shorts are always filtered)",
     "description": "Tooltip of the Whitelist button next to Subscribe, for one channel."
   },
   "tooltipWhitelistAddMany": {
-    "message": "Adds these channels to your YouTube Hider whitelist: their videos won't be filtered (Shorts are always filtered).",
+    "message": "Adds these channels to your YouTube Hider whitelist: their videos won't be filtered (Shorts are always filtered)",
     "description": "Tooltip of the Whitelist button next to Subscribe, for a video made by several channels together."
   },
   "tooltipWhitelistRemoveOne": {
-    "message": "Removes this channel from your YouTube Hider whitelist.",
+    "message": "Removes this channel from your YouTube Hider whitelist",
     "description": "Tooltip of the Whitelisted button, for one channel."
   },
   "tooltipWhitelistRemoveMany": {
-    "message": "Removes these channels from your YouTube Hider whitelist.",
+    "message": "Removes these channels from your YouTube Hider whitelist",
     "description": "Tooltip of the Whitelisted button, for a video made by several channels together."
   },
   "tooltipWhitelistPaused": {
-    "message": "This whitelist entry exists, but Channel Whitelist is currently turned off. Click to turn it back on.",
+    "message": "This whitelist entry exists, but Channel Whitelist is currently turned off. Click to turn it back on",
     "description": "Tooltip of the Resume Whitelist button. Keep 'Channel Whitelist' in English."
   },
   "tooltipBlacklistAddOne": {
-    "message": "Adds this channel to your YouTube Hider blacklist: its videos will always be hidden (Shorts are always filtered).",
+    "message": "Adds this channel to your YouTube Hider blacklist: its videos will always be hidden (Shorts are always filtered)",
     "description": "Tooltip of the Blacklist button next to Subscribe, for one channel."
   },
   "tooltipBlacklistAddMany": {
-    "message": "Adds these channels to your YouTube Hider blacklist: their videos will always be hidden (Shorts are always filtered).",
+    "message": "Adds these channels to your YouTube Hider blacklist: their videos will always be hidden (Shorts are always filtered)",
     "description": "Tooltip of the Blacklist button next to Subscribe, for a video made by several channels together."
   },
   "tooltipBlacklistRemoveOne": {
-    "message": "Removes this channel from your YouTube Hider blacklist.",
+    "message": "Removes this channel from your YouTube Hider blacklist",
     "description": "Tooltip of the Blacklisted button, for one channel."
   },
   "tooltipBlacklistRemoveMany": {
-    "message": "Removes these channels from your YouTube Hider blacklist.",
+    "message": "Removes these channels from your YouTube Hider blacklist",
     "description": "Tooltip of the Blacklisted button, for a video made by several channels together."
   },
   "reasonAlreadyWatched": {
@@ -1620,30 +1264,22 @@
     }
   },
   "tourWelcomeTitle": {
-    "message": "Welcome to YouTube Hider!",
-    "description": "Title of the first-run welcome card shown on YouTube."
+    "message": "Welcome to YouTube Hider",
+    "description": "Title of the first-run welcome card. Keep YouTube Hider untranslated."
   },
   "tourWelcomeDescription": {
-    "message": "Take a quick tour to discover the YouTube Hider button built into YouTube's own header, your settings, and how to get the most out of the extension.",
-    "description": "Text of the first-run welcome card."
-  },
-  "tourStart": {
-    "message": "Start Tutorial",
-    "description": "Button of the welcome card that starts the guided tour."
-  },
-  "tourSkip": {
-    "message": "Skip",
-    "description": "Button of the welcome card that dismisses it."
-  },
-  "tourSkipCountdown": {
-    "message": "Skip ($seconds$s)",
-    "description": "Skip button while it is still disabled, with the seconds left. 's' is the abbreviation for seconds.",
+    "message": "A $count$-step tour of where your settings are and how to use them. It takes about a minute",
+    "description": "Text of the welcome card. $count$ is the number of tour steps.",
     "placeholders": {
-      "seconds": {
+      "count": {
         "content": "$1",
-        "example": "5"
+        "example": "4"
       }
     }
+  },
+  "tourStart": {
+    "message": "Start the tour",
+    "description": "Button on the welcome card that starts the tour."
   },
   "tourBack": {
     "message": "Back",
@@ -1671,114 +1307,856 @@
       }
     }
   },
-  "tourSettingsButtonTitle": {
-    "message": "Your Settings Button",
-    "description": "Tour step title, pointing at the gear button in YouTube's header."
-  },
-  "tourSettingsButtonDescription": {
-    "message": "This is the YouTube Hider gear button, built right into YouTube's own header. It appears on every page, including Watch, and opens instantly.",
-    "description": "Tour step text. 'Watch' is YouTube's video page."
-  },
-  "tourFullSettingsTitle": {
-    "message": "Your Full Settings, Right Here",
-    "description": "Tour step title, pointing at the open settings menu."
-  },
-  "tourFullSettingsDescription": {
-    "message": "Clicking it opens your complete YouTube Hider settings, all in one place. Let's walk through what you'll find inside.",
-    "description": "Tour step text."
-  },
-  "tourFilterModeDescription": {
-    "message": "Choose how filtered videos are treated: $hide$ removes them from view entirely, $dim$ fades them under a dark overlay you can still click through. This applies to every filter below.",
-    "description": "Tour step text for the Filter Mode card.",
+  "sentenceJoin": {
+    "message": "$first$. $second$",
+    "description": "Joins two complete sentences into one text, as in the on-page button tooltips. UI sentences never end with a period, so this is the only place the separator between two sentences comes from. Use the sentence separator of this language.",
     "placeholders": {
-      "hide": {
+      "first": {
         "content": "$1",
-        "example": "Hide"
+        "example": "Adds this channel to your YouTube Hider whitelist"
       },
-      "dim": {
+      "second": {
         "content": "$2",
-        "example": "Dim"
+        "example": "You can hide this button from the extension settings"
       }
     }
   },
-  "tourHideWatchedDescription": {
-    "message": "Hide videos based on how much of them you've already watched. Drag the slider all the way left to turn it off, and use the per-page toggles in Advanced mode for finer control. YouTube missed one? Hover the video and click $watched$ to hide it too, and use $manage$ to bring it back.",
-    "description": "Tour step text for the Hide Watched Videos card.",
+  "stateOn": {
+    "message": "On",
+    "description": "Label next to the master switch in the popup header when the extension is on."
+  },
+  "stateOff": {
+    "message": "Off",
+    "description": "Label next to the master switch in the popup header when the extension is off."
+  },
+  "extensionSwitchLabel": {
+    "message": "YouTube Hider on",
+    "description": "Accessible name of the master switch that turns the whole extension on or off."
+  },
+  "offTitle": {
+    "message": "YouTube Hider is off",
+    "description": "Title of the banner shown at the top of the popup while the extension is switched off. Keep YouTube Hider untranslated."
+  },
+  "offText": {
+    "message": "Nothing is filtered. Your settings and lists are kept",
+    "description": "Second line of the banner shown while the extension is switched off."
+  },
+  "offTurnOn": {
+    "message": "Turn on",
+    "description": "Button in the off banner that switches the extension back on."
+  },
+  "offNote": {
+    "message": "Changes you make here apply once it is on",
+    "description": "Note above the settings while the extension is switched off."
+  },
+  "tabsLabel": {
+    "message": "Sections",
+    "description": "Accessible name of the row of tabs at the top of the popup."
+  },
+  "tabFilters": {
+    "message": "Filters",
+    "description": "Popup tab with the filters."
+  },
+  "tabLists": {
+    "message": "Lists",
+    "description": "Popup tab with the Whitelist and Blacklist lists."
+  },
+  "tabSettings": {
+    "message": "Settings",
+    "description": "Popup tab with the remaining settings."
+  },
+  "contextYouAreOn": {
+    "message": "You are on $page$",
+    "description": "Context bar at the top of the popup. $page$ is shown in bold: a page name such as \"Home\", a channel handle such as \"@veritasium\", or \"a video\".",
+    "placeholders": {
+      "page": {
+        "content": "$1",
+        "example": "Home"
+      }
+    }
+  },
+  "contextPageHome": {
+    "message": "Home",
+    "description": "Page name used in \"You are on $page$\" for the YouTube home feed. Use the name YouTube shows."
+  },
+  "contextPageSubs": {
+    "message": "Subscriptions",
+    "description": "Page name used in \"You are on $page$\" for the Subscriptions feed. Use the name YouTube shows."
+  },
+  "contextPageSearch": {
+    "message": "Search results",
+    "description": "Page name used in \"You are on $page$\" for YouTube search results."
+  },
+  "contextPageVideo": {
+    "message": "a video",
+    "description": "Page name used in \"You are on $page$\" while a video is playing."
+  },
+  "contextPageChannel": {
+    "message": "a channel",
+    "description": "Page name used in \"You are on $page$\" on a channel page whose handle is not known."
+  },
+  "contextNotYouTube": {
+    "message": "Open YouTube to see which filters apply",
+    "description": "Context bar text when the current tab is not a YouTube page."
+  },
+  "contextOtherPage": {
+    "message": "Filters do not apply on this page",
+    "description": "Context bar text on a YouTube page that no filter applies to, such as the history."
+  },
+  "contextFiltersHere_one": {
+    "message": "$count$ filter applies here",
+    "description": "Right side of the context bar: how many filters are active on the current page.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "contextFiltersHere_other": {
+    "message": "$count$ filters apply here",
+    "description": "Right side of the context bar: how many filters are active on the current page.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "contextFiltersSidebar_one": {
+    "message": "$count$ filter applies to the sidebar",
+    "description": "Right side of the context bar on a video page, where filters only apply to the related videos next to the player.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "contextFiltersSidebar_other": {
+    "message": "$count$ filters apply to the sidebar",
+    "description": "Right side of the context bar on a video page, where filters only apply to the related videos next to the player.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "contextNoFiltersHere": {
+    "message": "No filters apply here",
+    "description": "Right side of the context bar when no filter is active on the current page."
+  },
+  "filterModeGroupLabel": {
+    "message": "Filter mode",
+    "description": "Accessible name of the Hidden / Dimmed choice."
+  },
+  "filterModeLead": {
+    "message": "Filtered videos are",
+    "description": "Text before the Hidden / Dimmed choice. The choice completes the sentence: \"Filtered videos are Hidden\"."
+  },
+  "filterModeHint": {
+    "message": "Dimmed shows them darkened",
+    "description": "Short explanation under \"Filtered videos are\"."
+  },
+  "filterModeHidden": {
+    "message": "Hidden",
+    "description": "Option of the filter mode choice: filtered videos are removed from the page."
+  },
+  "filterModeDimmed": {
+    "message": "Dimmed",
+    "description": "Option of the filter mode choice: filtered videos stay on the page under a dark overlay."
+  },
+  "filterWatchedTitle": {
+    "message": "Watched videos",
+    "description": "Title of the filter that hides videos you already watched."
+  },
+  "filterViewsTitle": {
+    "message": "View count",
+    "description": "Title of the filter that hides videos by their view count."
+  },
+  "filterDateTitle": {
+    "message": "Upload date",
+    "description": "Title of the filter that hides videos by their upload date."
+  },
+  "watchedSliderLabel": {
+    "message": "Hide after watching",
+    "description": "Label of the watch percentage slider."
+  },
+  "viewsMinLabel": {
+    "message": "Hide under",
+    "description": "Label of the slider that hides videos with fewer views than the value."
+  },
+  "viewsMaxLabel": {
+    "message": "Hide over",
+    "description": "Label of the slider that hides videos with more views than the value."
+  },
+  "viewsHint": {
+    "message": "Keeps videos between the two limits. Set one to Off to skip it",
+    "description": "Explanation at the top of the open View count filter."
+  },
+  "dateHint": {
+    "message": "Use one limit, or both to keep only videos from a time window",
+    "description": "Explanation at the top of the open Upload date filter."
+  },
+  "viewsOverlapWarning": {
+    "message": "$over$ must be higher than $under$. Paused until you fix it",
+    "description": "Warning when the View count limits overlap. $over$ and $under$ are the two slider labels.",
+    "placeholders": {
+      "over": {
+        "content": "$1",
+        "example": "Hide over"
+      },
+      "under": {
+        "content": "$2",
+        "example": "Hide under"
+      }
+    }
+  },
+  "dateOverlapWarning": {
+    "message": "$older$ must be longer than $newer$. Paused until you fix it",
+    "description": "Warning when the Upload date limits overlap. $older$ and $newer$ are the two slider labels.",
+    "placeholders": {
+      "older": {
+        "content": "$1",
+        "example": "Hide older than"
+      },
+      "newer": {
+        "content": "$2",
+        "example": "Hide newer than"
+      }
+    }
+  },
+  "summaryWatched": {
+    "message": "Over $percent$ watched",
+    "description": "Summary under the Watched videos title. $percent$ is a formatted percentage.",
+    "placeholders": {
+      "percent": {
+        "content": "$1",
+        "example": "20%"
+      }
+    }
+  },
+  "summaryViewsUnder": {
+    "message": "Under $views$ views",
+    "description": "Summary under the View count title. $views$ is a compact number such as 1K.",
+    "placeholders": {
+      "views": {
+        "content": "$1",
+        "example": "1K"
+      }
+    }
+  },
+  "summaryViewsOver": {
+    "message": "Over $views$ views",
+    "description": "Summary under the View count title when only the upper limit is set.",
+    "placeholders": {
+      "views": {
+        "content": "$1",
+        "example": "1M"
+      }
+    }
+  },
+  "summaryViewsBetween": {
+    "message": "Keeps $min$ to $max$ views",
+    "description": "Summary under the View count title when both limits are set: videos outside the range are hidden.",
+    "placeholders": {
+      "min": {
+        "content": "$1",
+        "example": "1K"
+      },
+      "max": {
+        "content": "$2",
+        "example": "1M"
+      }
+    }
+  },
+  "summaryDateNewer": {
+    "message": "Newer than $age$",
+    "description": "Summary under the Upload date title when only \"Hide newer than\" is set. $age$ is a duration such as \"1 week\".",
+    "placeholders": {
+      "age": {
+        "content": "$1",
+        "example": "1 week"
+      }
+    }
+  },
+  "summaryDateOlder": {
+    "message": "Older than $age$",
+    "description": "Summary under the Upload date title when only \"Hide older than\" is set. $age$ is a duration such as \"1 year\".",
+    "placeholders": {
+      "age": {
+        "content": "$1",
+        "example": "1 year"
+      }
+    }
+  },
+  "summaryDateWindow": {
+    "message": "Keeps $newer$ to $older$ old",
+    "description": "Summary under the Upload date title when both limits are set: only videos uploaded between the two ages stay.",
+    "placeholders": {
+      "newer": {
+        "content": "$1",
+        "example": "1 week"
+      },
+      "older": {
+        "content": "$2",
+        "example": "1 year"
+      }
+    }
+  },
+  "summaryAllPages": {
+    "message": "All pages",
+    "description": "Summary part when a filter applies on every page."
+  },
+  "summaryPages": {
+    "message": "$count$ of $total$ pages",
+    "description": "Summary part: on how many of the pages a filter applies.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "4"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "summaryOverlap": {
+    "message": "Not filtering: limits overlap",
+    "description": "Summary shown in red when the two limits of a filter overlap and the filter does nothing."
+  },
+  "summaryNoPages": {
+    "message": "Not filtering: no page selected",
+    "description": "Summary shown in red when a filter is on but no page is selected."
+  },
+  "applyOnLabel": {
+    "message": "Apply on",
+    "description": "Label above the page chips of a filter."
+  },
+  "chipAllPages": {
+    "message": "All pages",
+    "description": "Chip that selects or clears every page at once."
+  },
+  "relatedHint": {
+    "message": "Related is the sidebar next to the video you are watching",
+    "description": "Explains the Related chip."
+  },
+  "keepMusicHint": {
+    "message": "Songs you already heard stay in the feed",
+    "description": "Explanation under Keep music visible."
+  },
+  "formatsTitle": {
+    "message": "Hide these formats",
+    "description": "Title of the card with the Shorts, Mixes, Playlists and Lives switches."
+  },
+  "shortsInSearchLabel": {
+    "message": "Shorts in Search results",
+    "description": "Switch that also hides Shorts in search results."
+  },
+  "channelCardLabel": {
+    "message": "Channel",
+    "description": "Small label above the channel handle in the Lists tab."
+  },
+  "channelsOnVideo_one": {
+    "message": "$count$ channel on this video",
+    "description": "Small label above the list of channels of a video made by several channels together.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "channelsOnVideo_other": {
+    "message": "$count$ channels on this video",
+    "description": "Small label above the list of channels of a video made by several channels together.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "channelCardEmpty": {
+    "message": "Open a channel or a video to whitelist or blacklist its channel from here",
+    "description": "Lists tab, when the current page has no channel."
+  },
+  "statusNotInList": {
+    "message": "Not in any list",
+    "description": "Status of the current channel when it is in neither list."
+  },
+  "statusInWhitelist": {
+    "message": "In Channel Whitelist",
+    "description": "Status of the current channel when it is in the Channel Whitelist."
+  },
+  "statusInWhitelistPaused": {
+    "message": "In Channel Whitelist, paused",
+    "description": "Status of the current channel when it is in the Channel Whitelist and the list is paused."
+  },
+  "statusInBlacklist": {
+    "message": "In Channel Blacklist",
+    "description": "Status of the current channel when it is in the Channel Blacklist."
+  },
+  "statusInBlacklistPaused": {
+    "message": "In Channel Blacklist, paused",
+    "description": "Status of the current channel when it is in the Channel Blacklist and the list is paused."
+  },
+  "actionWhitelistChannel": {
+    "message": "Whitelist channel",
+    "description": "Button that adds the current channel to the Channel Whitelist."
+  },
+  "actionBlacklistChannel": {
+    "message": "Blacklist channel",
+    "description": "Button that adds the current channel to the Channel Blacklist."
+  },
+  "actionRemove": {
+    "message": "Remove",
+    "description": "Button that removes the channel from the list it is in."
+  },
+  "actionRemoveFromList": {
+    "message": "Remove $channel$ from $list$",
+    "description": "Accessible name of the Remove button for a channel.",
+    "placeholders": {
+      "channel": {
+        "content": "$1",
+        "example": "@veritasium"
+      },
+      "list": {
+        "content": "$2",
+        "example": "Channel Whitelist"
+      }
+    }
+  },
+  "actionMoveToList": {
+    "message": "Move $channel$ to $list$",
+    "description": "Accessible name of the button that moves a channel to the other list.",
+    "placeholders": {
+      "channel": {
+        "content": "$1",
+        "example": "@veritasium"
+      },
+      "list": {
+        "content": "$2",
+        "example": "Channel Blacklist"
+      }
+    }
+  },
+  "actionWhitelistNamed": {
+    "message": "Whitelist $channel$",
+    "description": "Accessible name of the Whitelist button for one channel of a video.",
+    "placeholders": {
+      "channel": {
+        "content": "$1",
+        "example": "@veritasium"
+      }
+    }
+  },
+  "actionBlacklistNamed": {
+    "message": "Blacklist $channel$",
+    "description": "Accessible name of the Blacklist button for one channel of a video.",
+    "placeholders": {
+      "channel": {
+        "content": "$1",
+        "example": "@veritasium"
+      }
+    }
+  },
+  "wordBoxLabel": {
+    "message": "Match a word in video titles",
+    "description": "Label of the box that adds a word to the Title Whitelist or the Title Blacklist."
+  },
+  "wordPlaceholder": {
+    "message": "e.g. tutorial",
+    "description": "Placeholder of the word box."
+  },
+  "wordAlreadyInList": {
+    "message": "\"$word$\" is already in the $list$",
+    "description": "Shown under the word box when the typed word is already listed. $word$ may be shortened with an ellipsis.",
+    "placeholders": {
+      "word": {
+        "content": "$1",
+        "example": "reaction"
+      },
+      "list": {
+        "content": "$2",
+        "example": "Title Blacklist"
+      }
+    }
+  },
+  "wordAdded": {
+    "message": "Added \"$word$\" to the $list$",
+    "description": "Shown under the word box after a word was added.",
+    "placeholders": {
+      "word": {
+        "content": "$1",
+        "example": "tutorial"
+      },
+      "list": {
+        "content": "$2",
+        "example": "Title Whitelist"
+      }
+    }
+  },
+  "yourListsLabel": {
+    "message": "Your lists",
+    "description": "Accessible name of the card with the five list rows."
+  },
+  "countChannelsNeverFiltered_one": {
+    "message": "$count$ channel never filtered",
+    "description": "Status of the Channel Whitelist row.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "countChannelsNeverFiltered_other": {
+    "message": "$count$ channels never filtered",
+    "description": "Status of the Channel Whitelist row.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "countChannelsAlwaysHidden_one": {
+    "message": "$count$ channel always hidden",
+    "description": "Status of the Channel Blacklist row.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2,431"
+      }
+    }
+  },
+  "countChannelsAlwaysHidden_other": {
+    "message": "$count$ channels always hidden",
+    "description": "Status of the Channel Blacklist row.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2,431"
+      }
+    }
+  },
+  "countWordsNeverFiltered_one": {
+    "message": "$count$ word never filtered",
+    "description": "Status of the Title Whitelist row.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "countWordsNeverFiltered_other": {
+    "message": "$count$ words never filtered",
+    "description": "Status of the Title Whitelist row.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "countWordsAlwaysHidden_one": {
+    "message": "$count$ word always hidden",
+    "description": "Status of the Title Blacklist row.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "18"
+      }
+    }
+  },
+  "countWordsAlwaysHidden_other": {
+    "message": "$count$ words always hidden",
+    "description": "Status of the Title Blacklist row.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "18"
+      }
+    }
+  },
+  "listPausedChannels_one": {
+    "message": "Paused · $count$ channel",
+    "description": "Status of a channel list row while the list is paused.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "listPausedChannels_other": {
+    "message": "Paused · $count$ channels",
+    "description": "Status of a channel list row while the list is paused.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "listPausedWords_one": {
+    "message": "Paused · $count$ word",
+    "description": "Status of a title list row while the list is paused.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "18"
+      }
+    }
+  },
+  "listPausedWords_other": {
+    "message": "Paused · $count$ words",
+    "description": "Status of a title list row while the list is paused.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "18"
+      }
+    }
+  },
+  "listNoChannels": {
+    "message": "No channels yet",
+    "description": "Status of an empty channel list row."
+  },
+  "listNoWords": {
+    "message": "No words yet",
+    "description": "Status of an empty title list row."
+  },
+  "markedFollowsWatched_one": {
+    "message": "$count$ video, follows Watched videos",
+    "description": "Status of the Marked as watched row. \"Watched videos\" is the name of the filter these marks follow.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "markedFollowsWatched_other": {
+    "message": "$count$ videos, follow Watched videos",
+    "description": "Status of the Marked as watched row. \"Watched videos\" is the name of the filter these marks follow.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "37"
+      }
+    }
+  },
+  "markedNoneFollowsWatched": {
+    "message": "No videos yet, follows Watched videos",
+    "description": "Status of the Marked as watched row when no video is marked."
+  },
+  "markedNearLimit": {
+    "message": "$count$ of $limit$: the oldest drop off past that",
+    "description": "Amber status of the Marked as watched row near the 3,000 limit.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "2,812"
+      },
+      "limit": {
+        "content": "$2",
+        "example": "3,000"
+      }
+    }
+  },
+  "markedSyncPausedShort": {
+    "message": "Sync paused: saved in this browser",
+    "description": "Amber status of the Marked as watched row when its sync is paused."
+  },
+  "settingsOnYouTube": {
+    "message": "On YouTube",
+    "description": "Group title in the Settings tab."
+  },
+  "settingsSync": {
+    "message": "Sync",
+    "description": "Group title in the Settings tab."
+  },
+  "settingsHelp": {
+    "message": "Help",
+    "description": "Group title in the Settings tab."
+  },
+  "syncOk": {
+    "message": "Synced automatically across your devices",
+    "description": "Sync status in the Settings tab when everything syncs."
+  },
+  "tourLabel": {
+    "message": "First-run tour",
+    "description": "Settings row that restarts the first-run tour."
+  },
+  "tourRestartHint": {
+    "message": "Shows again on your next YouTube visit",
+    "description": "Explanation under First-run tour."
+  },
+  "footerVersion": {
+    "message": "Version $version$",
+    "description": "Footer of the Settings tab.",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "4.0.0"
+      }
+    }
+  },
+  "tourNotNow": {
+    "message": "Not now",
+    "description": "Button on the welcome card that skips the tour."
+  },
+  "tourSkipLabel": {
+    "message": "Skip the tour",
+    "description": "Accessible name and tooltip of the close button of the tour."
+  },
+  "tourRestartNote": {
+    "message": "You can restart it anytime from $settings$",
+    "description": "Small note at the bottom of the welcome card. $settings$ is the name of the Settings tab.",
+    "placeholders": {
+      "settings": {
+        "content": "$1",
+        "example": "Settings"
+      }
+    }
+  },
+  "tourGearTitle": {
+    "message": "Your settings live here",
+    "description": "Tour step 1 title, pointing at the gear button in the YouTube header."
+  },
+  "tourGearBody": {
+    "message": "This gear sits in YouTube's own header, on every page. Click it to open YouTube Hider",
+    "description": "Tour step 1 text. Keep YouTube Hider untranslated."
+  },
+  "tourFiltersTitle": {
+    "message": "Pick what to hide",
+    "description": "Tour step 2 title, pointing at the filter rows."
+  },
+  "tourFiltersBody": {
+    "message": "Switch a filter on, then open it to choose the pages it works on. Filters start on every page, so you only open one to make an exception",
+    "description": "Tour step 2 text."
+  },
+  "tourListsTitle": {
+    "message": "Keep or block a channel",
+    "description": "Tour step 3 title, pointing at the channel card in the Lists tab."
+  },
+  "tourListsBody": {
+    "message": "On a channel or a video, $lists$ shows its channel. Whitelist it to never filter its videos, or Blacklist it to hide them everywhere. $manage$ opens the full lists",
+    "description": "Tour step 3 text. $lists$ is the Lists tab name, $manage$ the Manage button label.",
+    "placeholders": {
+      "lists": {
+        "content": "$1",
+        "example": "Lists"
+      },
+      "manage": {
+        "content": "$2",
+        "example": "Manage"
+      }
+    }
+  },
+  "tourVideoTitle": {
+    "message": "Act on a single video",
+    "description": "Tour step 4 title, about the buttons on a video thumbnail."
+  },
+  "tourVideoBody": {
+    "message": "When you hover a video, two buttons appear on its thumbnail: $watched$ hides that video, $blacklist$ hides its channel everywhere. Want them gone? Turn on $setting$ in $settings$",
+    "description": "Tour step 4 text. $watched$ and $blacklist$ are the button labels, $setting$ the Hide on-page controls label, $settings$ the Settings tab name.",
     "placeholders": {
       "watched": {
         "content": "$1",
         "example": "Watched"
       },
-      "manage": {
+      "blacklist": {
         "content": "$2",
-        "example": "Manage"
-      }
-    }
-  },
-  "tourContentTypesTitle": {
-    "message": "Shorts, Mixes, Playlists & Lives",
-    "description": "Tour step title. Use YouTube's own names in this language."
-  },
-  "tourContentTypesDescription": {
-    "message": "Independently remove Shorts, Mix playlists, regular Playlists, and Live streams from your feed and search results.",
-    "description": "Tour step text for the Shorts, Mixes, Playlists and Lives card."
-  },
-  "tourViewsDescription": {
-    "message": "Hide videos below a minimum view count, above a maximum one, or both together to keep only videos inside a popularity range.",
-    "description": "Tour step text for the Views Filter card."
-  },
-  "tourDateDescription": {
-    "message": "Hide videos newer or older than a configurable threshold. Use both together to keep only videos from a specific time window.",
-    "description": "Tour step text for the Upload Date Filter card."
-  },
-  "tourChannelWhitelistDescription": {
-    "message": "Exempt your favorite channels from every filter. Add the current channel with one click, and use $manage$ to search, remove or move channels on a page of their own.",
-    "description": "Tour step text for the Channel Whitelist card. The placeholder is the Manage button label (markedWatchedManage).",
-    "placeholders": {
-      "manage": {
-        "content": "$1",
-        "example": "Manage"
-      }
-    }
-  },
-  "tourChannelBlacklistDescription": {
-    "message": "The opposite of Whitelist: always hide a channel everywhere, including Shorts, Mixes, Playlists and Lives. Add the current channel with one click, and use $manage$ to see the full list on a page of its own.",
-    "description": "Tour step text for the Channel Blacklist card. Keep 'Whitelist' in English. The placeholder is the Manage button label (markedWatchedManage).",
-    "placeholders": {
-      "manage": {
-        "content": "$1",
-        "example": "Manage"
-      }
-    }
-  },
-  "tourTitleWhitelistDescription": {
-    "message": "Exempt videos by a word in their title instead of by channel. Every video whose title contains one of your words is left alone by every filter.",
-    "description": "Tour step text for the Title Whitelist card."
-  },
-  "tourTitleBlacklistDescription": {
-    "message": "The opposite of Title Whitelist: always hide every video whose title contains one of your words, everywhere, even from a whitelisted channel.",
-    "description": "Tour step text for the Title Blacklist card. Keep 'Title Whitelist' in English."
-  },
-  "tourExtraSettingsTitle": {
-    "message": "Extra Settings",
-    "description": "Tour step title for the last group of settings."
-  },
-  "tourExtraSettingsDescription": {
-    "message": "Turn on \"$advanced$\" to switch to the Advanced interface, and turn on \"$hidecontrols$\" anytime to remove this button (and the Whitelist, Blacklist and $watched$ buttons on the page) while filtering keeps working in the background.",
-    "description": "Tour step text for the extra settings. Keep 'Whitelist' and 'Blacklist' in English.",
-    "placeholders": {
-      "advanced": {
-        "content": "$1",
-        "example": "Advanced Controls"
+        "example": "Blacklist"
       },
-      "hidecontrols": {
-        "content": "$2",
+      "setting": {
+        "content": "$3",
         "example": "Hide on-page controls"
       },
-      "watched": {
-        "content": "$3",
-        "example": "Watched"
+      "settings": {
+        "content": "$4",
+        "example": "Settings"
       }
     }
+  },
+  "manageAddInvalid_one": {
+    "message": "$count$ not recognized",
+    "description": "Red chip under the add box: how many entries could not be read as a channel.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "manageAddInvalid_other": {
+    "message": "$count$ not recognized",
+    "description": "Red chip under the add box: how many entries could not be read as a channel.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "manageInvalidShow_one": {
+    "message": "Show the entry that was not recognized",
+    "description": "Expandable line under the add box that lists the entries that could not be read.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "manageInvalidShow_other": {
+    "message": "Show the $count$ entries that were not recognized",
+    "description": "Expandable line under the add box that lists the entries that could not be read.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "manageInvalidBareWord": {
+    "message": "Not a channel. Add @ for a handle",
+    "description": "Reason next to an entry that is a single word without @."
+  },
+  "manageInvalidNotYouTube": {
+    "message": "Not a YouTube link",
+    "description": "Reason next to an entry that links to a site other than YouTube."
+  },
+  "manageInvalidVideoLink": {
+    "message": "Video link, not a channel",
+    "description": "Reason next to an entry that links to a video instead of a channel."
+  },
+  "manageInvalidNotChannel": {
+    "message": "Not a channel",
+    "description": "Reason next to any other entry that could not be read as a channel."
+  },
+  "manageInvalidNote": {
+    "message": "After you add, these stay in the box so you can fix them. Words go in the $list$ instead",
+    "description": "Note under the list of unrecognized entries. $list$ is the Title Whitelist or the Title Blacklist.",
+    "placeholders": {
+      "list": {
+        "content": "$1",
+        "example": "Title Whitelist"
+      }
+    }
+  },
+  "manageCurrentChannelBadge": {
+    "message": "Open in your tab",
+    "description": "Badge on the row of the channel open in the tab you came from."
+  },
+  "tutorialRestartScheduled": {
+    "message": "Scheduled",
+    "description": "Label of the Restart button once pressed: the tour is set to start on the next YouTube visit."
   }
 }

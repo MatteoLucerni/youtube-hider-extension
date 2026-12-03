@@ -1,24 +1,7 @@
-function getBadgeText(hideEnabled) {
-  if (hideEnabled) return '';
-  return 'OFF';
-}
-
-function isAnyTrue(flags) {
-  return Object.values(flags).some(Boolean);
-}
-
 function isRangeOverlapping(lowerBound, upperBound) {
   const lower = lowerBound || 0;
   const upper = upperBound || 0;
   return lower > 0 && upper > 0 && lower >= upper;
-}
-
-function updateSliderBackground(slider) {
-  const min = slider.min || 0;
-  const max = slider.max || 100;
-  const value = slider.value;
-  const percentage = ((value - min) / (max - min)) * 100;
-  slider.style.background = `linear-gradient(to right, #ebebeb ${percentage}%, #4a4a4a ${percentage}%)`;
 }
 
 const viewsSteps = [
@@ -198,13 +181,4 @@ function findClosestDateIndex(value) {
     }
   }
   return closestIndex;
-}
-
-function setEasyModeClass(isEasy) {
-  document.body.classList.toggle('easy-mode-on', isEasy);
-  document.body.classList.toggle('easy-mode-off', !isEasy);
-}
-
-function updateEasyModeUI(isEasyMode) {
-  setEasyModeClass(isEasyMode);
 }
