@@ -1355,12 +1355,6 @@ async function main() {
       return;
     }
 
-    for (const dir of [OUTPUT_DIR, PROMO_DIR]) {
-      fs.mkdirSync(dir, { recursive: true });
-      fs.readdirSync(dir)
-        .filter(name => name.endsWith('.png'))
-        .forEach(name => fs.rmSync(path.join(dir, name)));
-    }
     await applyBaseSettings(serviceWorker);
     await forceYouTubeLanguage(context);
     const ladders = await loadLadders(context, extensionId);
@@ -1368,6 +1362,12 @@ async function main() {
     await page.bringToFront();
 
     await waitForYouTubeHome(page);
+    for (const dir of [OUTPUT_DIR, PROMO_DIR]) {
+      fs.mkdirSync(dir, { recursive: true });
+      fs.readdirSync(dir)
+        .filter(name => name.endsWith('.png'))
+        .forEach(name => fs.rmSync(path.join(dir, name)));
+    }
     const homeCards = await applyDimmingPlan(page, serviceWorker, extensionId, ladders, 'Home');
     const homeSlide = await captureHomeSlide(page, extensionId, homeCards);
     const badgeTemplate = await extractBadgeTemplate(page);

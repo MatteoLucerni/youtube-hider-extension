@@ -7,6 +7,7 @@ const { buildManagerSample, buildListsSample, LIST_SAMPLE_PASTE } = require('./s
 const EXTENSION_PATH = path.resolve(__dirname, '..');
 const OUTPUT_DIR = path.join(EXTENSION_PATH, 'docs', 'assets', 'images');
 const PROFILE_DIR = path.join(os.tmpdir(), `yt-hider-screenshot-${Date.now()}`);
+const POPUP_SAMPLE_CONTEXT = { page: 'channel', channel: '/@harborlightsound', activeFilters: 8 };
 
 async function main() {
   const context = await chromium.launchPersistentContext(PROFILE_DIR, {
@@ -26,13 +27,34 @@ async function main() {
       (await context.waitForEvent('serviceworker'));
     const extensionId = new URL(serviceWorker.url()).hostname;
     await serviceWorker.evaluate(data => chrome.storage.local.set(data), buildListsSample());
+    const managerSample = await buildManagerSample();
+    await serviceWorker.evaluate(data => chrome.storage.local.set(data), managerSample);
 
     const page = await context.newPage();
+    await page.addInitScript(sampleContext => {
+      const tab = { id: 4242, url: 'https://www.youtube.com/' + sampleContext.channel.slice(1) };
+      Object.defineProperty(chrome.tabs, 'query', {
+        configurable: true,
+        value: (query, callback) => {
+          if (callback) callback([tab]);
+          return Promise.resolve([tab]);
+        },
+      });
+      Object.defineProperty(chrome.tabs, 'sendMessage', {
+        configurable: true,
+        value: (tabId, message, callback) => {
+          const response = message && message.type === 'GET_PAGE_CONTEXT' ? sampleContext : undefined;
+          if (callback) callback(response);
+          return Promise.resolve(response);
+        },
+      });
+    }, POPUP_SAMPLE_CONTEXT);
     await page.setViewportSize({ width: 400, height: 600 });
     await page.goto(
       `chrome-extension://${extensionId}/popup/popup.html?standalone=true`
     );
     await page.waitForSelector('.filter-card');
+    await page.addStyleTag({ content: '* { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }' });
     await page.waitForTimeout(300);
 
     for (const tab of ['filters', 'lists', 'settings']) {
@@ -42,9 +64,6 @@ async function main() {
         path: path.join(OUTPUT_DIR, `popup-${tab}.png`),
       });
     }
-
-    const managerSample = await buildManagerSample();
-    await serviceWorker.evaluate(data => chrome.storage.local.set(data), managerSample);
 
     const managerPage = await context.newPage();
     await managerPage.setViewportSize({ width: 900, height: 600 });
