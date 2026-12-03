@@ -6,7 +6,7 @@
     "message": "YouTube Hider: oculta videos vistos, Shorts y videos con pocas vistas"
   },
   "extDescription": {
-    "message": "Oculta en YouTube los videos que ya viste, los que tienen pocas visualizaciones y los Shorts."
+    "message": "Oculta en YouTube los videos que ya viste, los que tienen pocas visualizaciones y los Shorts"
   },
   "popupPageTitle": {
     "message": "Extensión YouTube Hider"
@@ -14,80 +14,26 @@
   "headerSupport": {
     "message": "Apoyar"
   },
-  "headerExtensionToggle": {
-    "message": "Extensión"
-  },
-  "sectionYouTubeVideos": {
-    "message": "Videos de YouTube"
-  },
-  "filterModeTitle": {
-    "message": "Modo de filtro"
-  },
-  "filterModeTooltip": {
-    "message": "Ocultar quita por completo los videos filtrados. Atenuar los deja visibles bajo una capa oscura con una etiqueta que explica el motivo, y siguen siendo clicables. Los Shorts siempre se ocultan, sin importar esta opción"
-  },
-  "filterModeDescription": {
-    "message": "Elige qué hacer con los videos filtrados. Los Shorts siempre se ocultan"
-  },
-  "filterModeHide": {
-    "message": "Ocultar"
-  },
-  "filterModeDim": {
-    "message": "Atenuar"
-  },
-  "hideWatchedTitle": {
-    "message": "Ocultar videos vistos"
-  },
-  "hideWatchedDescription": {
-    "message": "Oculta videos según el porcentaje que ya viste"
-  },
-  "watchPercentageLabel": {
-    "message": "Porcentaje visto"
-  },
-  "watchPercentageTooltip": {
-    "message": "Oculta los videos de los que viste más de este porcentaje de la duración. Arrastra todo a la izquierda para desactivarlo"
-  },
   "pageHome": {
     "message": "Inicio"
-  },
-  "hideWatchedHomeTooltip": {
-    "message": "Oculta los videos vistos en Inicio"
   },
   "pageChannel": {
     "message": "Canal"
   },
-  "hideWatchedChannelTooltip": {
-    "message": "Oculta los videos vistos en las páginas de canales"
-  },
   "pageSubs": {
     "message": "Suscripciones"
-  },
-  "hideWatchedSubsTooltip": {
-    "message": "Oculta los videos vistos en Suscripciones"
   },
   "pageSearch": {
     "message": "Búsqueda"
   },
-  "hideWatchedSearchTooltip": {
-    "message": "Oculta los videos vistos en los resultados de búsqueda"
-  },
   "pageRelated": {
     "message": "Relacionados"
-  },
-  "hideWatchedRelatedTooltip": {
-    "message": "Oculta los videos vistos en la barra lateral de videos relacionados"
   },
   "keepMusicLabel": {
     "message": "Mantener visible la música"
   },
-  "keepMusicTooltip": {
-    "message": "Las canciones que ya escuchaste siguen visibles, para que puedas volver a reproducirlas. Un video cuenta como canción cuando el propio YouTube lo etiqueta como música. Los videos que marcaste como vistos siguen ocultos"
-  },
   "markedWatchedLabel": {
     "message": "Marcados como vistos"
-  },
-  "markedWatchedTooltip": {
-    "message": "Pasa el cursor sobre un video y haz clic en Visto para tratarlo como ya visto, aunque YouTube no muestre la barra de progreso. Los videos marcados siguen el control deslizante y los interruptores por página de esta tarjeta, y se ocultan incluso si el canal está en la Whitelist. Se sincronizan solos en todos los dispositivos con el mismo perfil de Chrome, sin necesidad de exportarlos. Se guardan hasta 3000: a partir de ahí, se elimina la marca más antigua"
   },
   "markedCountNone": {
     "message": "Aún no hay videos marcados"
@@ -103,15 +49,6 @@
       }
     }
   },
-  "markedWatchedSyncPaused": {
-    "message": "Sincronización en pausa: las listas de canales ocupan el espacio compartido entre dispositivos. Tus videos marcados se guardan en este navegador y la sincronización se reanuda cuando vuelvan a caber"
-  },
-  "contentTypesTitle": {
-    "message": "Ocultar Shorts, Mixes, listas y videos en vivo"
-  },
-  "contentTypesDescription": {
-    "message": "Quita Shorts, Mixes, listas de reproducción y videos en vivo de YouTube"
-  },
   "contentShorts": {
     "message": "Shorts"
   },
@@ -124,191 +61,56 @@
   "contentLives": {
     "message": "En vivo"
   },
-  "hideShortsLabel": {
-    "message": "Ocultar Shorts"
-  },
-  "hideShortsTooltip": {
-    "message": "Quita la sección de Shorts y la pestaña Shorts"
-  },
-  "hideShortsSearchLabel": {
-    "message": "Shorts en búsqueda"
-  },
-  "hideShortsSearchTooltip": {
-    "message": "Quita los Shorts de los resultados de búsqueda"
-  },
-  "hideMixesLabel": {
-    "message": "Ocultar Mixes"
-  },
-  "hideMixesTooltip": {
-    "message": "Quita las listas Mix de tu feed de YouTube"
-  },
-  "hidePlaylistsLabel": {
-    "message": "Ocultar listas"
-  },
-  "hidePlaylistsTooltip": {
-    "message": "Quita las listas de reproducción de tu feed de YouTube"
-  },
-  "hideLivesLabel": {
-    "message": "Ocultar en vivo"
-  },
-  "hideLivesTooltip": {
-    "message": "Quita las transmisiones en vivo de tu feed de YouTube"
-  },
-  "viewsFilterTitle": {
-    "message": "Filtro de vistas"
-  },
-  "viewsFilterDescription": {
-    "message": "Oculta videos según sus visualizaciones"
-  },
-  "minViewsLabel": {
-    "message": "Vistas mínimas"
-  },
-  "minViewsTooltip": {
-    "message": "Se ocultarán los videos con menos visualizaciones que este número. Arrastra todo a la izquierda para desactivarlo"
-  },
-  "maxViewsLabel": {
-    "message": "Vistas máximas"
-  },
-  "maxViewsTooltip": {
-    "message": "Se ocultarán los videos con más visualizaciones que este número. Arrastra todo a la izquierda para desactivarlo"
-  },
   "sliderOff": {
     "message": "Desactivado"
-  },
-  "rangeOverlapWarning": {
-    "message": "Filtro inactivo: los rangos se superponen"
-  },
-  "viewsHomeTooltip": {
-    "message": "Oculta videos según sus vistas en Inicio"
-  },
-  "viewsChannelTooltip": {
-    "message": "Oculta videos según sus vistas en los canales"
-  },
-  "viewsSubsTooltip": {
-    "message": "Oculta videos según sus vistas en Suscripciones"
-  },
-  "viewsSearchTooltip": {
-    "message": "Oculta videos según sus vistas en la búsqueda"
-  },
-  "viewsRelatedTooltip": {
-    "message": "Oculta videos según sus vistas en Relacionados"
-  },
-  "dateFilterTitle": {
-    "message": "Filtro por fecha de subida"
-  },
-  "dateFilterDescription": {
-    "message": "Oculta videos según su fecha de subida"
   },
   "dateNewerLabel": {
     "message": "Ocultar más recientes que"
   },
-  "dateNewerTooltip": {
-    "message": "Oculta los videos subidos hace menos de este tiempo. Arrastra todo a la izquierda para desactivarlo"
-  },
   "dateOlderLabel": {
     "message": "Ocultar más antiguos que"
-  },
-  "dateOlderTooltip": {
-    "message": "Oculta los videos subidos hace más de este tiempo. Arrastra todo a la izquierda para desactivarlo"
-  },
-  "dateHomeTooltip": {
-    "message": "Oculta videos según su fecha en Inicio"
-  },
-  "dateChannelTooltip": {
-    "message": "Oculta videos según su fecha en los canales"
-  },
-  "dateSubsTooltip": {
-    "message": "Oculta videos según su fecha en Suscripciones"
-  },
-  "dateSearchTooltip": {
-    "message": "Oculta videos según su fecha en la búsqueda"
-  },
-  "dateRelatedTooltip": {
-    "message": "Oculta videos según su fecha en Relacionados"
   },
   "channelWhitelistTitle": {
     "message": "Channel Whitelist"
   },
-  "channelWhitelistTooltip": {
-    "message": "Los canales en la Whitelist se saltan todos los filtros activos. Agrega un canal con el botón de abajo o con el botón del encabezado mientras estás en la página de un canal o en un video. La lista completa se abre en su propia página, donde puedes buscar, quitar y mover canales. Los Shorts siempre se filtran"
-  },
   "channelWhitelistDescription": {
     "message": "Los canales de esta lista no se filtran. Los Shorts siempre se filtran"
   },
-  "channelWhitelistEmpty": {
-    "message": "Aún no hay canales en la Whitelist"
-  },
-  "addCurrentChannel": {
-    "message": "+ Agregar canal actual"
-  },
   "channelListsSyncPaused": {
-    "message": "Sincronización en pausa: tus listas son demasiado grandes para sincronizarse con tus otros dispositivos. No se pierde nada: todo sigue funcionando en este navegador y la sincronización se reanuda cuando vuelvan a caber"
+    "message": "Sincronización en pausa: tus listas son demasiado grandes. No se pierde nada, todo sigue funcionando en este navegador"
   },
   "channelBlacklistTitle": {
     "message": "Channel Blacklist"
   },
-  "channelBlacklistTooltip": {
-    "message": "Los canales en la Blacklist siempre se ocultan, sin importar los demás filtros. Agrega un canal con el botón de abajo o con el botón del encabezado mientras estás en la página de un canal o en un video. La lista completa se abre en su propia página, donde puedes buscar, quitar y mover canales. Los Shorts siempre se filtran"
-  },
   "channelBlacklistDescription": {
     "message": "Los canales de esta lista siempre se ocultan, en todas partes. Los Shorts siempre se filtran"
-  },
-  "channelBlacklistEmpty": {
-    "message": "Aún no hay canales en la Blacklist"
   },
   "titleWhitelistTitle": {
     "message": "Title Whitelist"
   },
-  "titleWhitelistTooltip": {
-    "message": "Los videos cuyo título contiene una de estas palabras se saltan todos los filtros activos. No distingue mayúsculas de minúsculas y busca el comienzo de una palabra, así que \"sol\" coincide con \"soleado\" pero no con \"girasol\". Los canales y palabras en la Blacklist siguen ocultos, y los Shorts siempre se filtran"
-  },
   "titleWhitelistDescription": {
     "message": "Los videos con una de estas palabras en el título no se filtran"
-  },
-  "titleWhitelistEmpty": {
-    "message": "Aún no hay palabras en la Title Whitelist"
-  },
-  "addTitleWord": {
-    "message": "+ Agregar"
   },
   "titleBlacklistTitle": {
     "message": "Title Blacklist"
   },
-  "titleBlacklistTooltip": {
-    "message": "Los videos cuyo título contiene una de estas palabras siempre se ocultan, en todas partes, incluidos Shorts, Mixes y listas, incluso de canales en la Whitelist o si el título también contiene una palabra de la Whitelist. No distingue mayúsculas de minúsculas y busca el comienzo de una palabra, así que \"sol\" coincide con \"soleado\" pero no con \"girasol\""
-  },
   "titleBlacklistDescription": {
     "message": "Los videos con una de estas palabras en el título siempre se ocultan"
-  },
-  "titleBlacklistEmpty": {
-    "message": "Aún no hay palabras en la Title Blacklist"
-  },
-  "advancedControlsLabel": {
-    "message": "Controles avanzados"
-  },
-  "advancedControlsDescription": {
-    "message": "Muestra controles avanzados por página para cada filtro en lugar de los interruptores simplificados"
   },
   "hideOnPageControlsLabel": {
     "message": "Ocultar controles en la página"
   },
   "hideOnPageControlsDescription": {
-    "message": "Oculta todos los elementos de YouTube Hider en pantalla para un aspecto más limpio y discreto. Los filtros siguen funcionando en segundo plano"
-  },
-  "tutorialLabel": {
-    "message": "Tutorial"
-  },
-  "tutorialDescription": {
-    "message": "Reinicia el recorrido guiado del botón del encabezado"
+    "message": "Quita el engranaje y los botones Whitelist, Blacklist y Visto. Los filtros siguen funcionando"
   },
   "tutorialRestart": {
     "message": "Reiniciar"
   },
   "tutorialRestartConfirm": {
-    "message": "El tutorial aparecerá en tu próxima visita a YouTube"
+    "message": "Listo: empieza en tu próxima visita a YouTube"
   },
   "footerFeedback": {
-    "message": "Ideas o errores"
+    "message": "Comentarios"
   },
   "footerChangelog": {
     "message": "Novedades"
@@ -320,81 +122,31 @@
     "message": "Apoya a YouTube Hider"
   },
   "supportLead": {
-    "message": "YouTube Hider es gratis, de código abierto y no tiene anuncios ni rastreo. Pero persigue un objetivo en movimiento: YouTube cambia la estructura de sus páginas sin avisar, y un cambio que nadie anuncia puede romper en silencio un filtro que ayer funcionaba."
+    "message": "YouTube Hider es gratis, de código abierto y no tiene anuncios ni rastreo. Pero persigue un objetivo en movimiento: YouTube cambia la estructura de sus páginas sin avisar, y un cambio que nadie anuncia puede romper en silencio un filtro que ayer funcionaba"
   },
   "supportText": {
-    "message": "Mantenerlo funcionando significa rastrear esos cambios selector a selector, en el tiempo libre de alguien. Cualquiera de estas tres cosas ayuda."
+    "message": "Mantenerlo funcionando significa rastrear esos cambios selector a selector, en el tiempo libre de alguien. Cualquiera de estas tres cosas ayuda"
   },
   "supportKofiTitle": {
     "message": "Invítame a un café"
   },
   "supportKofiDescription": {
-    "message": "Una aportación única en Ko-fi. Sin cuenta ni suscripción."
+    "message": "Una aportación única en Ko-fi. Sin cuenta ni suscripción"
   },
   "supportGithubTitle": {
     "message": "Contribuye en GitHub"
   },
   "supportGithubDescription": {
-    "message": "Envía una pull request o informa de un filtro roto indicando la página donde ocurrió."
+    "message": "Envía una pull request o informa de un filtro roto indicando la página donde ocurrió"
   },
   "supportReviewTitle": {
     "message": "Deja una reseña"
   },
   "supportReviewDescription": {
-    "message": "Una valoración en Chrome Web Store no cuesta nada y ayuda a otras personas a encontrar la extensión."
-  },
-  "titleWhitelistPlaceholder": {
-    "message": "Palabra o frase, p. ej. tutorial"
-  },
-  "titleWhitelistInputLabel": {
-    "message": "Palabra o frase para la Whitelist"
-  },
-  "titleBlacklistPlaceholder": {
-    "message": "Palabra o frase, p. ej. reacción"
-  },
-  "titleBlacklistInputLabel": {
-    "message": "Palabra o frase para la Blacklist"
-  },
-  "logoAlt": {
-    "message": "Logotipo de la extensión YouTube Hider"
+    "message": "Una valoración en Chrome Web Store no cuesta nada y ayuda a otras personas a encontrar la extensión"
   },
   "closeLabel": {
     "message": "Cerrar"
-  },
-  "channelAddHintNoChannel": {
-    "message": "Abre la página de un canal para agregarlo"
-  },
-  "channelAlreadyWhitelisted": {
-    "message": "$channel$ ya está en la Whitelist",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
-  "channelAlreadyBlacklisted": {
-    "message": "$channel$ ya está en la Blacklist",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
-  "titleWhitelistAlreadyListed": {
-    "message": "\"$word$\" ya está en la Whitelist",
-    "placeholders": {
-      "word": {
-        "content": "$1"
-      }
-    }
-  },
-  "titleBlacklistAlreadyListed": {
-    "message": "\"$word$\" ya está en la Blacklist",
-    "placeholders": {
-      "word": {
-        "content": "$1"
-      }
-    }
   },
   "markedCount_one": {
     "message": "$count$ video de $limit$",
@@ -516,7 +268,7 @@
     "message": "Importar"
   },
   "manageSyncHeadlineOk": {
-    "message": "Sincronizado en todos tus dispositivos"
+    "message": "Se sincroniza solo en tus dispositivos"
   },
   "manageSyncHeadlineSyncing": {
     "message": "Sincronizando tus últimos cambios"
@@ -561,16 +313,16 @@
     }
   },
   "manageSyncMessageListsPaused": {
-    "message": "Tus listas superan el espacio que Chrome da a las extensiones para sincronizar, así que su sincronización está en pausa. Todo sigue guardado y funcionando en este navegador, y tus otros dispositivos conservan la última versión que cupo. La sincronización se reanuda sola cuando las listas vuelvan a caber."
+    "message": "Tus listas superan el espacio que Chrome da a las extensiones para sincronizar, así que su sincronización está en pausa. Todo sigue guardado y funcionando en este navegador, y tus otros dispositivos conservan la última versión que cupo. La sincronización se reanuda sola cuando las listas vuelvan a caber"
   },
   "manageSyncMessageMarkedPaused": {
-    "message": "Los videos marcados no se están sincronizando ahora: tus listas tienen prioridad en el espacio compartido. Siguen guardados y funcionando en este navegador, y la sincronización se reanuda cuando vuelva a haber espacio."
+    "message": "Tus listas tienen prioridad en el espacio de sincronización compartido. Los videos marcados se guardan y siguen funcionando en este navegador, y la sincronización se reanuda cuando vuelva a haber espacio"
   },
   "manageSyncMessageOutdated": {
-    "message": "Otro dispositivo usa una versión más reciente de YouTube Hider. Actualiza la extensión en este navegador para seguir sincronizando."
+    "message": "Otro dispositivo usa una versión más reciente de YouTube Hider. Actualiza la extensión en este navegador para seguir sincronizando"
   },
   "manageSyncMessageNearFull": {
-    "message": "Si tus listas lo superan, la sincronización se pausa pero no se pierde nada: todo sigue funcionando en este navegador."
+    "message": "Si tus listas lo superan, la sincronización se pausa pero no se pierde nada: todo sigue funcionando en este navegador"
   },
   "manageSyncMeterText": {
     "message": "$percent$ % del espacio de sincronización usado",
@@ -596,16 +348,16 @@
     "message": "Importar listas"
   },
   "manageImportIntro": {
-    "message": "Las entradas solo se agregan: no se quita ni se cambia nada de lo que ya tienes en tus listas."
+    "message": "Las entradas solo se agregan: no se quita ni se cambia nada de lo que ya tienes en tus listas"
   },
   "manageImportNothing": {
-    "message": "Nada nuevo que importar: todo lo que hay en ese archivo ya está en tus listas."
+    "message": "Nada nuevo que importar: todo lo que hay en ese archivo ya está en tus listas"
   },
   "manageImportError": {
-    "message": "No se pudo leer ese archivo como una exportación de YouTube Hider."
+    "message": "No se pudo leer ese archivo como una exportación de YouTube Hider"
   },
   "manageImportListFull": {
-    "message": "La lista está llena, así que se eliminaron las marcas más antiguas."
+    "message": "La lista está llena, así que se eliminaron las marcas más antiguas"
   },
   "manageImportConfirm_one": {
     "message": "Importar $count$",
@@ -665,7 +417,7 @@
     }
   },
   "manageImported_one": {
-    "message": "Se importó $count$ entrada nueva.",
+    "message": "Se importó $count$ entrada nueva",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -673,7 +425,7 @@
     }
   },
   "manageImported_many": {
-    "message": "Se importaron $count$ entradas nuevas.",
+    "message": "Se importaron $count$ entradas nuevas",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -681,7 +433,7 @@
     }
   },
   "manageImported_other": {
-    "message": "Se importaron $count$ entradas nuevas.",
+    "message": "Se importaron $count$ entradas nuevas",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -689,7 +441,7 @@
     }
   },
   "manageExported_one": {
-    "message": "Se exportó $count$ entrada.",
+    "message": "Se exportó $count$ entrada",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -697,7 +449,7 @@
     }
   },
   "manageExported_many": {
-    "message": "Se exportaron $count$ entradas.",
+    "message": "Se exportaron $count$ entradas",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -705,7 +457,7 @@
     }
   },
   "manageExported_other": {
-    "message": "Se exportaron $count$ entradas.",
+    "message": "Se exportaron $count$ entradas",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -713,10 +465,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Los videos que marcaste con el botón Visto en YouTube. Se ocultan como los videos vistos, según la configuración de Ocultar videos vistos. Quita uno para que vuelva a aparecer. Se guardan hasta 3000: a partir de ahí, se elimina la marca más antigua."
+    "message": "Los videos que marcaste con el botón Visto en YouTube. Se ocultan como los videos vistos. Quita uno para que vuelva a aparecer. Se guardan hasta 3000: a partir de ahí, se elimina la marca más antigua"
   },
   "manageMarkedNote": {
-    "message": "Sigue a $setting$: los videos marcados solo se ocultan donde esa opción está activa.",
+    "message": "Sigue a «$setting$»: los videos marcados solo se ocultan en las páginas donde ese filtro está activado",
     "placeholders": {
       "setting": {
         "content": "$1"
@@ -855,41 +607,8 @@
       }
     }
   },
-  "manageAddInvalid_one": {
-    "message": "$count$ no reconocido: $items$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "items": {
-        "content": "$2"
-      }
-    }
-  },
-  "manageAddInvalid_many": {
-    "message": "$count$ no reconocidos: $items$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "items": {
-        "content": "$2"
-      }
-    }
-  },
-  "manageAddInvalid_other": {
-    "message": "$count$ no reconocidos: $items$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "items": {
-        "content": "$2"
-      }
-    }
-  },
   "manageAdded_one": {
-    "message": "Se agregó $count$ entrada a $list$.",
+    "message": "Se agregó $count$ entrada a $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -900,7 +619,7 @@
     }
   },
   "manageAdded_many": {
-    "message": "Se agregaron $count$ entradas a $list$.",
+    "message": "Se agregaron $count$ entradas a $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -911,7 +630,7 @@
     }
   },
   "manageAdded_other": {
-    "message": "Se agregaron $count$ entradas a $list$.",
+    "message": "Se agregaron $count$ entradas a $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -922,7 +641,7 @@
     }
   },
   "manageRemoved_one": {
-    "message": "Se quitó $count$ entrada de $list$.",
+    "message": "Se quitó $count$ entrada de $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -933,7 +652,7 @@
     }
   },
   "manageRemoved_many": {
-    "message": "Se quitaron $count$ entradas de $list$.",
+    "message": "Se quitaron $count$ entradas de $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -944,7 +663,7 @@
     }
   },
   "manageRemoved_other": {
-    "message": "Se quitaron $count$ entradas de $list$.",
+    "message": "Se quitaron $count$ entradas de $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -955,7 +674,7 @@
     }
   },
   "manageMoved_one": {
-    "message": "Se movió $count$ entrada a $list$.",
+    "message": "Se movió $count$ entrada a $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -966,7 +685,7 @@
     }
   },
   "manageMoved_many": {
-    "message": "Se movieron $count$ entradas a $list$.",
+    "message": "Se movieron $count$ entradas a $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -977,7 +696,7 @@
     }
   },
   "manageMoved_other": {
-    "message": "Se movieron $count$ entradas a $list$.",
+    "message": "Se movieron $count$ entradas a $list$",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -988,7 +707,7 @@
     }
   },
   "manageRestored_one": {
-    "message": "Se restauró $count$ entrada.",
+    "message": "Se restauró $count$ entrada",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -996,7 +715,7 @@
     }
   },
   "manageRestored_many": {
-    "message": "Se restauraron $count$ entradas.",
+    "message": "Se restauraron $count$ entradas",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1004,7 +723,7 @@
     }
   },
   "manageRestored_other": {
-    "message": "Se restauraron $count$ entradas.",
+    "message": "Se restauraron $count$ entradas",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1012,7 +731,7 @@
     }
   },
   "manageMarkedRemoved_one": {
-    "message": "Se quitó $count$ video. Vuelve a aparecer en YouTube.",
+    "message": "Se quitó $count$ video. Vuelve a aparecer en YouTube",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1020,7 +739,7 @@
     }
   },
   "manageMarkedRemoved_many": {
-    "message": "Se quitaron $count$ videos. Vuelven a aparecer en YouTube.",
+    "message": "Se quitaron $count$ videos. Vuelven a aparecer en YouTube",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1028,7 +747,7 @@
     }
   },
   "manageMarkedRemoved_other": {
-    "message": "Se quitaron $count$ videos. Vuelven a aparecer en YouTube.",
+    "message": "Se quitaron $count$ videos. Vuelven a aparecer en YouTube",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1293,7 +1012,7 @@
     }
   },
   "manageClearText_one": {
-    "message": "Se quitará $count$ entrada de $list$. Puedes deshacerlo justo después o exportar antes una copia.",
+    "message": "Se quitará $count$ entrada de $list$. Puedes deshacerlo justo después o exportar antes una copia",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1304,7 +1023,7 @@
     }
   },
   "manageClearText_many": {
-    "message": "Se quitarán las $count$ entradas de $list$. Puedes deshacerlo justo después o exportar antes una copia.",
+    "message": "Se quitarán las $count$ entradas de $list$. Puedes deshacerlo justo después o exportar antes una copia",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1315,7 +1034,7 @@
     }
   },
   "manageClearText_other": {
-    "message": "Se quitarán las $count$ entradas de $list$. Puedes deshacerlo justo después o exportar antes una copia.",
+    "message": "Se quitarán las $count$ entradas de $list$. Puedes deshacerlo justo después o exportar antes una copia",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1353,19 +1072,19 @@
     "message": "Aún no hay nada aquí"
   },
   "manageEmptyMarked": {
-    "message": "Aún no hay videos marcados. En YouTube, pasa el cursor sobre un video y haz clic en Visto para agregarlo aquí."
+    "message": "Aún no hay videos marcados. En YouTube, pasa el cursor sobre un video y haz clic en Visto para agregarlo aquí"
   },
   "manageEmptyChannelWhitelist": {
-    "message": "Usa el botón Whitelist junto a Suscribirme en la página de un canal o de un video, o pega canales en el campo de arriba."
+    "message": "Usa el botón Whitelist junto a Suscribirme en la página de un canal o de un video, o pega canales en el campo de arriba"
   },
   "manageEmptyChannelBlacklist": {
-    "message": "En YouTube, pasa el cursor sobre un video y haz clic en Blacklist, usa el botón Blacklist junto a Suscribirme en la página de un canal, o pega canales en el campo de arriba."
+    "message": "En YouTube, pasa el cursor sobre un video y haz clic en Blacklist, usa el botón Blacklist junto a Suscribirme en la página de un canal, o pega canales en el campo de arriba"
   },
   "manageEmptyTitleWhitelist": {
-    "message": "Escribe una palabra o frase en el campo de arriba. Los videos que la tengan en el título nunca se filtran."
+    "message": "Escribe una palabra o frase en el campo de arriba. Los videos que la tengan en el título nunca se filtran"
   },
   "manageEmptyTitleBlacklist": {
-    "message": "Escribe una palabra o frase en el campo de arriba. Los videos que la tengan en el título siempre se ocultan."
+    "message": "Escribe una palabra o frase en el campo de arriba. Los videos que la tengan en el título siempre se ocultan"
   },
   "manageNoMatchTitle": {
     "message": "Sin resultados para \"$query$\"",
@@ -1376,7 +1095,7 @@
     }
   },
   "manageNoMatchText": {
-    "message": "Revisa la ortografía o busca solo una parte del nombre."
+    "message": "Revisa la ortografía o busca solo una parte del nombre"
   },
   "manageChannelIdLabel": {
     "message": "ID del canal"
@@ -1432,7 +1151,7 @@
     "message": "Quitar la marca de visto de este video"
   },
   "tooltipOnPageControls": {
-    "message": "Puedes ocultar este botón en la configuración de la extensión, en \"$setting$\".",
+    "message": "Puedes ocultar este botón en la configuración de la extensión, en \"$setting$\"",
     "placeholders": {
       "setting": {
         "content": "$1"
@@ -1440,31 +1159,31 @@
     }
   },
   "tooltipWhitelistAddOne": {
-    "message": "Agrega este canal a tu Whitelist de YouTube Hider: sus videos no se filtrarán (los Shorts siempre se filtran)."
+    "message": "Agrega este canal a tu Whitelist de YouTube Hider: sus videos no se filtrarán (los Shorts siempre se filtran)"
   },
   "tooltipWhitelistAddMany": {
-    "message": "Agrega estos canales a tu Whitelist de YouTube Hider: sus videos no se filtrarán (los Shorts siempre se filtran)."
+    "message": "Agrega estos canales a tu Whitelist de YouTube Hider: sus videos no se filtrarán (los Shorts siempre se filtran)"
   },
   "tooltipWhitelistRemoveOne": {
-    "message": "Quita este canal de tu Whitelist de YouTube Hider."
+    "message": "Quita este canal de tu Whitelist de YouTube Hider"
   },
   "tooltipWhitelistRemoveMany": {
-    "message": "Quita estos canales de tu Whitelist de YouTube Hider."
+    "message": "Quita estos canales de tu Whitelist de YouTube Hider"
   },
   "tooltipWhitelistPaused": {
-    "message": "Este canal está en la Whitelist, pero la Channel Whitelist está desactivada. Haz clic para volver a activarla."
+    "message": "Este canal está en la Whitelist, pero la Channel Whitelist está desactivada. Haz clic para volver a activarla"
   },
   "tooltipBlacklistAddOne": {
-    "message": "Agrega este canal a tu Blacklist de YouTube Hider: sus videos siempre se ocultarán (los Shorts siempre se filtran)."
+    "message": "Agrega este canal a tu Blacklist de YouTube Hider: sus videos siempre se ocultarán (los Shorts siempre se filtran)"
   },
   "tooltipBlacklistAddMany": {
-    "message": "Agrega estos canales a tu Blacklist de YouTube Hider: sus videos siempre se ocultarán (los Shorts siempre se filtran)."
+    "message": "Agrega estos canales a tu Blacklist de YouTube Hider: sus videos siempre se ocultarán (los Shorts siempre se filtran)"
   },
   "tooltipBlacklistRemoveOne": {
-    "message": "Quita este canal de tu Blacklist de YouTube Hider."
+    "message": "Quita este canal de tu Blacklist de YouTube Hider"
   },
   "tooltipBlacklistRemoveMany": {
-    "message": "Quita estos canales de tu Blacklist de YouTube Hider."
+    "message": "Quita estos canales de tu Blacklist de YouTube Hider"
   },
   "reasonAlreadyWatched": {
     "message": "Ya visto"
@@ -1505,24 +1224,18 @@
     }
   },
   "tourWelcomeTitle": {
-    "message": "¡Te damos la bienvenida a YouTube Hider!"
+    "message": "Te damos la bienvenida a YouTube Hider"
   },
   "tourWelcomeDescription": {
-    "message": "Haz un recorrido rápido para descubrir el botón de YouTube Hider integrado en el encabezado de YouTube, tu configuración y cómo sacarle el máximo partido a la extensión."
-  },
-  "tourStart": {
-    "message": "Empezar tutorial"
-  },
-  "tourSkip": {
-    "message": "Omitir"
-  },
-  "tourSkipCountdown": {
-    "message": "Omitir ($seconds$s)",
+    "message": "Un recorrido de $count$ pasos por dónde están tus ajustes y cómo usarlos. Lleva un minuto más o menos",
     "placeholders": {
-      "seconds": {
+      "count": {
         "content": "$1"
       }
     }
+  },
+  "tourStart": {
+    "message": "Empezar el recorrido"
   },
   "tourBack": {
     "message": "Atrás"
@@ -1544,89 +1257,763 @@
       }
     }
   },
-  "tourSettingsButtonTitle": {
-    "message": "Tu botón de configuración"
-  },
-  "tourSettingsButtonDescription": {
-    "message": "Este es el botón de engranaje de YouTube Hider, integrado en el encabezado de YouTube. Aparece en todas las páginas, también mientras ves un video, y se abre al instante."
-  },
-  "tourFullSettingsTitle": {
-    "message": "Toda tu configuración, aquí mismo"
-  },
-  "tourFullSettingsDescription": {
-    "message": "Al hacer clic se abre toda la configuración de YouTube Hider, en un solo lugar. Veamos qué encontrarás dentro."
-  },
-  "tourFilterModeDescription": {
-    "message": "Elige qué hacer con los videos filtrados: $hide$ los quita por completo de la vista y $dim$ los cubre con una capa oscura en la que aún puedes hacer clic. Se aplica a todos los filtros de abajo.",
+  "sentenceJoin": {
+    "message": "$first$. $second$",
     "placeholders": {
-      "hide": {
+      "first": {
         "content": "$1"
       },
-      "dim": {
+      "second": {
         "content": "$2"
       }
     }
   },
-  "tourHideWatchedDescription": {
-    "message": "Oculta videos según cuánto de ellos ya viste. Arrastra el control deslizante todo a la izquierda para desactivarlo y usa los interruptores por página del modo avanzado para más control. ¿YouTube se saltó uno? Pasa el cursor sobre el video y haz clic en $watched$ para ocultarlo, y usa $manage$ para que vuelva a aparecer.",
+  "stateOn": {
+    "message": "Activado"
+  },
+  "stateOff": {
+    "message": "Desactivado"
+  },
+  "extensionSwitchLabel": {
+    "message": "YouTube Hider activado"
+  },
+  "offTitle": {
+    "message": "YouTube Hider está desactivado"
+  },
+  "offText": {
+    "message": "No se filtra nada. Tus ajustes y listas se conservan"
+  },
+  "offTurnOn": {
+    "message": "Activar"
+  },
+  "offNote": {
+    "message": "Lo que cambies aquí se aplica cuando vuelva a estar activado"
+  },
+  "tabsLabel": {
+    "message": "Secciones"
+  },
+  "tabFilters": {
+    "message": "Filtros"
+  },
+  "tabLists": {
+    "message": "Listas"
+  },
+  "tabSettings": {
+    "message": "Ajustes"
+  },
+  "contextYouAreOn": {
+    "message": "Estás en $page$",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextPageHome": {
+    "message": "Inicio"
+  },
+  "contextPageSubs": {
+    "message": "Suscripciones"
+  },
+  "contextPageSearch": {
+    "message": "resultados de búsqueda"
+  },
+  "contextPageVideo": {
+    "message": "un video"
+  },
+  "contextPageChannel": {
+    "message": "un canal"
+  },
+  "contextNotYouTube": {
+    "message": "Abre YouTube para ver qué filtros se aplican"
+  },
+  "contextOtherPage": {
+    "message": "Los filtros no se aplican en esta página"
+  },
+  "contextFiltersHere_one": {
+    "message": "$count$ filtro activo aquí",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersHere_many": {
+    "message": "$count$ filtros activos aquí",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersHere_other": {
+    "message": "$count$ filtros activos aquí",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersSidebar_one": {
+    "message": "$count$ filtro activo en la barra lateral",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersSidebar_many": {
+    "message": "$count$ filtros activos en la barra lateral",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersSidebar_other": {
+    "message": "$count$ filtros activos en la barra lateral",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextNoFiltersHere": {
+    "message": "Ningún filtro activo aquí"
+  },
+  "filterModeGroupLabel": {
+    "message": "Modo de filtro"
+  },
+  "filterModeLead": {
+    "message": "Los videos filtrados se muestran"
+  },
+  "filterModeHint": {
+    "message": "Atenuados los muestra oscurecidos"
+  },
+  "filterModeHidden": {
+    "message": "Ocultos"
+  },
+  "filterModeDimmed": {
+    "message": "Atenuados"
+  },
+  "filterWatchedTitle": {
+    "message": "Videos vistos"
+  },
+  "filterViewsTitle": {
+    "message": "Visualizaciones"
+  },
+  "filterDateTitle": {
+    "message": "Fecha de subida"
+  },
+  "watchedSliderLabel": {
+    "message": "Ocultar tras ver"
+  },
+  "viewsMinLabel": {
+    "message": "Ocultar menos de"
+  },
+  "viewsMaxLabel": {
+    "message": "Ocultar más de"
+  },
+  "viewsHint": {
+    "message": "Deja los videos entre los dos límites. Pon uno en Desactivado para no usarlo"
+  },
+  "dateHint": {
+    "message": "Usa un límite, o los dos para dejar solo videos de un periodo"
+  },
+  "viewsOverlapWarning": {
+    "message": "«$over$» debe ser mayor que «$under$». En pausa hasta que lo corrijas",
+    "placeholders": {
+      "over": {
+        "content": "$1"
+      },
+      "under": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateOverlapWarning": {
+    "message": "«$older$» debe ser mayor que «$newer$». En pausa hasta que lo corrijas",
+    "placeholders": {
+      "older": {
+        "content": "$1"
+      },
+      "newer": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryWatched": {
+    "message": "Más del $percent$ visto",
+    "placeholders": {
+      "percent": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsUnder": {
+    "message": "Menos de $views$ visualizaciones",
+    "placeholders": {
+      "views": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsOver": {
+    "message": "Más de $views$ visualizaciones",
+    "placeholders": {
+      "views": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsBetween": {
+    "message": "Deja de $min$ a $max$ visualizaciones",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryDateNewer": {
+    "message": "Más recientes que $age$",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryDateOlder": {
+    "message": "Más antiguos que $age$",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryDateWindow": {
+    "message": "Deja los de $newer$ a $older$",
+    "placeholders": {
+      "newer": {
+        "content": "$1"
+      },
+      "older": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryAllPages": {
+    "message": "Todas las páginas"
+  },
+  "summaryPages": {
+    "message": "$count$ de $total$ páginas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryOverlap": {
+    "message": "No filtra: los límites se solapan"
+  },
+  "summaryNoPages": {
+    "message": "No filtra: ninguna página elegida"
+  },
+  "applyOnLabel": {
+    "message": "Aplicar en"
+  },
+  "chipAllPages": {
+    "message": "Todas"
+  },
+  "relatedHint": {
+    "message": "Relacionados es la barra lateral junto al video que estás viendo"
+  },
+  "keepMusicHint": {
+    "message": "Las canciones que ya escuchaste siguen en el feed"
+  },
+  "formatsTitle": {
+    "message": "Ocultar estos formatos"
+  },
+  "shortsInSearchLabel": {
+    "message": "Shorts en los resultados de búsqueda"
+  },
+  "channelCardLabel": {
+    "message": "Canal"
+  },
+  "channelsOnVideo_one": {
+    "message": "$count$ canal en este video",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelsOnVideo_many": {
+    "message": "$count$ canales en este video",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelsOnVideo_other": {
+    "message": "$count$ canales en este video",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCardEmpty": {
+    "message": "Abre un canal o un video para añadir su canal a la Whitelist o a la Blacklist desde aquí"
+  },
+  "statusNotInList": {
+    "message": "No está en ninguna lista"
+  },
+  "statusInWhitelist": {
+    "message": "En la Channel Whitelist"
+  },
+  "statusInWhitelistPaused": {
+    "message": "En la Channel Whitelist, en pausa"
+  },
+  "statusInBlacklist": {
+    "message": "En la Channel Blacklist"
+  },
+  "statusInBlacklistPaused": {
+    "message": "En la Channel Blacklist, en pausa"
+  },
+  "actionWhitelistChannel": {
+    "message": "Whitelist al canal"
+  },
+  "actionBlacklistChannel": {
+    "message": "Blacklist al canal"
+  },
+  "actionRemove": {
+    "message": "Quitar"
+  },
+  "actionRemoveFromList": {
+    "message": "Quitar $channel$ de $list$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "actionMoveToList": {
+    "message": "Mover $channel$ a $list$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "actionWhitelistNamed": {
+    "message": "Añadir $channel$ a la Whitelist",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "actionBlacklistNamed": {
+    "message": "Añadir $channel$ a la Blacklist",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "wordBoxLabel": {
+    "message": "Buscar una palabra en los títulos"
+  },
+  "wordPlaceholder": {
+    "message": "p. ej. tutorial"
+  },
+  "wordAlreadyInList": {
+    "message": "«$word$» ya está en la $list$",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "wordAdded": {
+    "message": "«$word$» añadida a la $list$",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "yourListsLabel": {
+    "message": "Tus listas"
+  },
+  "countChannelsNeverFiltered_one": {
+    "message": "$count$ canal nunca filtrado",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsNeverFiltered_many": {
+    "message": "$count$ canales nunca filtrados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsNeverFiltered_other": {
+    "message": "$count$ canales nunca filtrados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsAlwaysHidden_one": {
+    "message": "$count$ canal siempre oculto",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsAlwaysHidden_many": {
+    "message": "$count$ canales siempre ocultos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsAlwaysHidden_other": {
+    "message": "$count$ canales siempre ocultos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsNeverFiltered_one": {
+    "message": "$count$ palabra nunca filtrada",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsNeverFiltered_many": {
+    "message": "$count$ palabras nunca filtradas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsNeverFiltered_other": {
+    "message": "$count$ palabras nunca filtradas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsAlwaysHidden_one": {
+    "message": "$count$ palabra siempre oculta",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsAlwaysHidden_many": {
+    "message": "$count$ palabras siempre ocultas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsAlwaysHidden_other": {
+    "message": "$count$ palabras siempre ocultas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedChannels_one": {
+    "message": "En pausa · $count$ canal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedChannels_many": {
+    "message": "En pausa · $count$ canales",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedChannels_other": {
+    "message": "En pausa · $count$ canales",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedWords_one": {
+    "message": "En pausa · $count$ palabra",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedWords_many": {
+    "message": "En pausa · $count$ palabras",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedWords_other": {
+    "message": "En pausa · $count$ palabras",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listNoChannels": {
+    "message": "Aún no hay canales"
+  },
+  "listNoWords": {
+    "message": "Aún no hay palabras"
+  },
+  "markedFollowsWatched_one": {
+    "message": "$count$ video, sigue a «Videos vistos»",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "markedFollowsWatched_many": {
+    "message": "$count$ videos, siguen a «Videos vistos»",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "markedFollowsWatched_other": {
+    "message": "$count$ videos, siguen a «Videos vistos»",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "markedNoneFollowsWatched": {
+    "message": "Aún no hay videos, sigue a «Videos vistos»"
+  },
+  "markedNearLimit": {
+    "message": "$count$ de $limit$: después se quitan los más antiguos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "limit": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedSyncPausedShort": {
+    "message": "Sincronización en pausa: guardados en este navegador"
+  },
+  "settingsOnYouTube": {
+    "message": "En YouTube"
+  },
+  "settingsSync": {
+    "message": "Sincronización"
+  },
+  "settingsHelp": {
+    "message": "Ayuda"
+  },
+  "syncOk": {
+    "message": "Se sincroniza solo en tus dispositivos"
+  },
+  "tourLabel": {
+    "message": "Recorrido inicial"
+  },
+  "tourRestartHint": {
+    "message": "Aparece de nuevo en tu próxima visita a YouTube"
+  },
+  "footerVersion": {
+    "message": "Versión $version$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourNotNow": {
+    "message": "Ahora no"
+  },
+  "tourSkipLabel": {
+    "message": "Saltar el recorrido"
+  },
+  "tourRestartNote": {
+    "message": "Puedes volver a verlo cuando quieras desde $settings$",
+    "placeholders": {
+      "settings": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourGearTitle": {
+    "message": "Aquí están tus ajustes"
+  },
+  "tourGearBody": {
+    "message": "Este engranaje está en la cabecera de YouTube, en todas las páginas. Haz clic en él para abrir YouTube Hider"
+  },
+  "tourFiltersTitle": {
+    "message": "Elige qué ocultar"
+  },
+  "tourFiltersBody": {
+    "message": "Activa un filtro y ábrelo para elegir en qué páginas funciona. Los filtros empiezan en todas las páginas, así que solo lo abres para hacer una excepción"
+  },
+  "tourListsTitle": {
+    "message": "Conservar o bloquear un canal"
+  },
+  "tourListsBody": {
+    "message": "En un canal o un video, $lists$ muestra su canal. Añádelo a la Whitelist para no filtrar nunca sus videos, o a la Blacklist para ocultarlos en todas partes. $manage$ abre las listas completas",
+    "placeholders": {
+      "lists": {
+        "content": "$1"
+      },
+      "manage": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourVideoTitle": {
+    "message": "Actuar sobre un solo video"
+  },
+  "tourVideoBody": {
+    "message": "Al pasar el cursor por un video aparecen dos botones en la miniatura: $watched$ oculta ese video y $blacklist$ oculta su canal en todas partes. ¿No los quieres? Activa $setting$ en $settings$",
     "placeholders": {
       "watched": {
         "content": "$1"
       },
-      "manage": {
-        "content": "$2"
-      }
-    }
-  },
-  "tourContentTypesTitle": {
-    "message": "Shorts, Mixes, listas y videos en vivo"
-  },
-  "tourContentTypesDescription": {
-    "message": "Quita por separado Shorts, listas Mix, listas de reproducción normales y transmisiones en vivo de tu feed y de los resultados de búsqueda."
-  },
-  "tourViewsDescription": {
-    "message": "Oculta los videos por debajo de un mínimo de vistas, por encima de un máximo, o ambos a la vez para quedarte solo con los de cierto rango de popularidad."
-  },
-  "tourDateDescription": {
-    "message": "Oculta los videos más recientes o más antiguos que un límite configurable. Usa ambos a la vez para quedarte solo con los videos de un periodo concreto."
-  },
-  "tourChannelWhitelistDescription": {
-    "message": "Excluye tus canales favoritos de todos los filtros. Agrega el canal actual con un clic y usa $manage$ para buscar, quitar o mover canales en su propia página.",
-    "placeholders": {
-      "manage": {
-        "content": "$1"
-      }
-    }
-  },
-  "tourChannelBlacklistDescription": {
-    "message": "Lo contrario de la Whitelist: oculta siempre un canal en todas partes, incluidos Shorts, Mixes, listas y videos en vivo. Agrega el canal actual con un clic y usa $manage$ para ver la lista completa en su propia página.",
-    "placeholders": {
-      "manage": {
-        "content": "$1"
-      }
-    }
-  },
-  "tourTitleWhitelistDescription": {
-    "message": "Excluye videos por una palabra de su título en lugar de por canal. Ningún filtro toca los videos cuyo título contiene una de tus palabras."
-  },
-  "tourTitleBlacklistDescription": {
-    "message": "Lo contrario de la Title Whitelist: oculta siempre, en todas partes, cada video cuyo título contiene una de tus palabras, incluso de un canal en la Whitelist."
-  },
-  "tourExtraSettingsTitle": {
-    "message": "Configuración adicional"
-  },
-  "tourExtraSettingsDescription": {
-    "message": "Activa \"$advanced$\" para pasar a la interfaz avanzada, y activa \"$hidecontrols$\" cuando quieras para quitar este botón (y los botones Whitelist, Blacklist y $watched$ de la página) mientras los filtros siguen funcionando en segundo plano.",
-    "placeholders": {
-      "advanced": {
-        "content": "$1"
-      },
-      "hidecontrols": {
+      "blacklist": {
         "content": "$2"
       },
-      "watched": {
+      "setting": {
         "content": "$3"
+      },
+      "settings": {
+        "content": "$4"
       }
     }
+  },
+  "manageAddInvalid_one": {
+    "message": "$count$ no reconocida",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageAddInvalid_many": {
+    "message": "$count$ no reconocidas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageAddInvalid_other": {
+    "message": "$count$ no reconocidas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidShow_one": {
+    "message": "Ver la entrada no reconocida",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidShow_many": {
+    "message": "Ver las $count$ entradas no reconocidas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidShow_other": {
+    "message": "Ver las $count$ entradas no reconocidas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidBareWord": {
+    "message": "No es un canal. Añade @ para un identificador"
+  },
+  "manageInvalidNotYouTube": {
+    "message": "No es un enlace de YouTube"
+  },
+  "manageInvalidVideoLink": {
+    "message": "Enlace a un video, no a un canal"
+  },
+  "manageInvalidNotChannel": {
+    "message": "No es un canal"
+  },
+  "manageInvalidNote": {
+    "message": "Al añadir, se quedan en el cuadro para que las corrijas. Las palabras van en la $list$",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageCurrentChannelBadge": {
+    "message": "Abierto en tu pestaña"
+  },
+  "tutorialRestartScheduled": {
+    "message": "Programado"
   }
 }

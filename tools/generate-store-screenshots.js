@@ -13,6 +13,8 @@ const MARQUEE = { width: 1400, height: 560 };
 const POPUP_PANEL_VIEWPORT = { width: 400, height: 720 };
 const PROFILE_DIR = path.join(process.env.LOCALAPPDATA || os.homedir(), 'yt-hider-screenshot-profile');
 const VIEWPORT = { width: 1280, height: 800 };
+const MARK_WATCHED_MANAGER_VIEWPORT = { width: 800, height: 800 };
+const RENDER_READY_TIMEOUT_MS = 45000;
 const BEFORE_AFTER_VIEWPORT = { width: 840, height: 800 };
 const UI_LOCALE = 'en-US';
 const YOUTUBE_HOME_URL = 'https://www.youtube.com/?hl=en';
@@ -685,6 +687,8 @@ function layoutCallouts(callouts) {
       svg.appendChild(dot);
     });
     document.body.dataset.ready = '1';
+  }).catch(error => {
+    document.body.dataset.error = (error && error.message) || String(error);
   });
 }
 
@@ -727,7 +731,15 @@ async function renderImage(context, html, size, filePath) {
   try {
     await page.setViewportSize(size);
     await page.setContent(html, { waitUntil: 'load' });
-    await page.waitForSelector('body[data-ready="1"]', { timeout: 15000 });
+    try {
+      await page.waitForSelector('body[data-ready="1"], body[data-error]', { timeout: RENDER_READY_TIMEOUT_MS });
+    } catch {
+      throw new Error(
+        `${path.basename(filePath)} did not finish rendering in ${RENDER_READY_TIMEOUT_MS / 1000} s: the Poppins font from Google Fonts or one of the images never loaded`
+      );
+    }
+    const renderError = await page.evaluate(() => document.body.dataset.error || '');
+    if (renderError) throw new Error(`${path.basename(filePath)} failed to render: ${renderError}`);
     await page.waitForTimeout(200);
     await saveImage(page, filePath, size);
   } finally {
@@ -766,7 +778,7 @@ function buildTileHtml(size, content, extraCss = '') {
 </head>
 <body>
 <div class="tile" style="width:${size.width}px;height:${size.height}px">${content}</div>
-<script>Promise.all([document.fonts.ready, ...Array.from(document.images).map(img => img.decode())]).then(() => { document.body.dataset.ready = '1'; });</script>
+<script>Promise.all([document.fonts.ready, ...Array.from(document.images).map(img => img.decode())]).then(() => { document.body.dataset.ready = '1'; }).catch(error => { document.body.dataset.error = (error && error.message) || String(error); });</script>
 </body>
 </html>`;
 }
@@ -851,13 +863,27 @@ async function extractBadgeTemplate(page) {
   return template;
 }
 
-async function capturePopupPanel(context, serviceWorker, extensionId) {
+async function capturePopupPanel(context, youtubePage, serviceWorker, extensionId) {
   await applySettings(serviceWorker, { hideThreshold: 20, dimMode: true });
+  await waitForYouTubeHome(youtubePage);
   const page = await context.newPage();
   try {
+    await page.addInitScript(() => {
+      const queryTabs = chrome.tabs.query.bind(chrome.tabs);
+      Object.defineProperty(chrome.tabs, 'query', {
+        configurable: true,
+        value: (query, callback) => {
+          const result = queryTabs({ url: 'https://www.youtube.com/*' }).then(tabs =>
+            tabs.filter(tab => new URL(tab.url).pathname === '/').slice(0, 1)
+          );
+          if (callback) result.then(callback);
+          return result;
+        },
+      });
+    });
     await page.setViewportSize(POPUP_PANEL_VIEWPORT);
     await page.goto(`chrome-extension://${extensionId}/popup/popup.html?standalone=true`);
-    await page.waitForSelector('.setting-card');
+    await page.waitForSelector('.filter-card');
     await page.addStyleTag({ content: '* { scrollbar-width: none !important; }' });
     await page.waitForTimeout(500);
     return await withDeviceScale(page, 2, () =>
@@ -1027,7 +1053,7 @@ async function captureSettingsSlide(page) {
   if (!frame) {
     throw new Error('The settings dropdown did not open');
   }
-  await frame.waitForSelector('.setting-card', { timeout: 15000 });
+  await frame.waitForSelector('.filter-card', { timeout: 15000 });
   await page.waitForTimeout(1000);
   await parkMouse(page);
   const dropdown = await (await frame.frameElement()).boundingBox();
@@ -1263,24 +1289,21 @@ async function captureChannelsSlide(context, page, serviceWorker, extensionId, h
 }
 
 async function captureMarkWatchedSlide(context, serviceWorker, extensionId, hover) {
-  await applySettings(serviceWorker, null, await buildManagerSample());
+  await applySettings(serviceWorker, null, { ...buildListsSample(), ...(await buildManagerSample()) });
   const managerPage = await context.newPage();
   let manager;
   try {
-    await managerPage.setViewportSize(VIEWPORT);
+    await managerPage.setViewportSize(MARK_WATCHED_MANAGER_VIEWPORT);
     await managerPage.goto(`chrome-extension://${extensionId}/popup/manage.html#marked-watched`);
     await managerPage.waitForSelector('#panel-marked-watched .item-row');
     await managerPage.waitForFunction(() =>
       Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)
     );
-    await managerPage.waitForTimeout(300);
-    const main = await getElementRect(managerPage, '.manage-main');
+    await managerPage.addStyleTag({ content: 'html { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }' });
+    await managerPage.mouse.move(4, 4);
+    await managerPage.waitForTimeout(400);
     const rightArea = { x: 600, y: STAGE.y, width: STAGE.x + STAGE.width - 600, height: STAGE.height };
-    const region = regionForArea(
-      rightArea,
-      { x: 0, y: 0, width: main.width + 48, height: VIEWPORT.height },
-      { x: main.x - 24, y: 0 }
-    );
+    const region = regionForArea(rightArea, { x: 0, y: 0, ...MARK_WATCHED_MANAGER_VIEWPORT });
     manager = await captureRegion(managerPage, region);
     manager.area = rightArea;
   } finally {
@@ -1355,12 +1378,6 @@ async function main() {
       return;
     }
 
-    for (const dir of [OUTPUT_DIR, PROMO_DIR]) {
-      fs.mkdirSync(dir, { recursive: true });
-      fs.readdirSync(dir)
-        .filter(name => name.endsWith('.png'))
-        .forEach(name => fs.rmSync(path.join(dir, name)));
-    }
     await applyBaseSettings(serviceWorker);
     await forceYouTubeLanguage(context);
     const ladders = await loadLadders(context, extensionId);
@@ -1368,6 +1385,12 @@ async function main() {
     await page.bringToFront();
 
     await waitForYouTubeHome(page);
+    for (const dir of [OUTPUT_DIR, PROMO_DIR]) {
+      fs.mkdirSync(dir, { recursive: true });
+      fs.readdirSync(dir)
+        .filter(name => name.endsWith('.png'))
+        .forEach(name => fs.rmSync(path.join(dir, name)));
+    }
     const homeCards = await applyDimmingPlan(page, serviceWorker, extensionId, ladders, 'Home');
     const homeSlide = await captureHomeSlide(page, extensionId, homeCards);
     const badgeTemplate = await extractBadgeTemplate(page);
@@ -1381,7 +1404,7 @@ async function main() {
       await renderSlide(context, slide);
     }
 
-    const popupPanel = await capturePopupPanel(context, serviceWorker, extensionId);
+    const popupPanel = await capturePopupPanel(context, page, serviceWorker, extensionId);
     await renderImage(context, buildSmallTileHtml(popupPanel), SMALL_TILE, path.join(PROMO_DIR, 'small-tile.png'));
     await renderImage(
       context,

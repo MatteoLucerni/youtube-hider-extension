@@ -50,7 +50,6 @@ const thresholdFlagKeys = [
 ];
 const defaultSettings = {
   extensionEnabled: true,
-  easyModeEnabled: true,
   hideThreshold: 20,
   hideHomeEnabled: true,
   hideChannelEnabled: true,
@@ -602,7 +601,7 @@ function getBadgeText(flags = {}) {
       (flags.viewsHideMaxThreshold || 0) > 0) &&
     !isRangeOverlapping(flags.viewsHideThreshold, flags.viewsHideMaxThreshold) &&
     ['viewsHideHomeEnabled', 'viewsHideSearchEnabled', 'viewsHideSubsEnabled', 'viewsHideChannelEnabled', 'viewsHideCorrEnabled'].some(k => flags[k]);
-  const shortsActive = flags.hideShortsEnabled || flags.hideShortsSearchEnabled;
+  const shortsActive = !!flags.hideShortsEnabled;
   const mixesPlaylistsActive = flags.hideMixesEnabled || flags.hidePlaylistsEnabled || flags.hideLivesEnabled;
   const dateOn =
     ((flags.dateFilterNewerThreshold || 0) > 0 ||
@@ -686,27 +685,21 @@ chrome.runtime.onInstalled.addListener(details => {
     logger.log('Uninstall URL updated');
 
     chrome.storage.local.remove('whatsNewVersion');
+    chrome.storage.sync.remove('easyModeEnabled');
   }
 
   initializeSettings();
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.action === 'openSettings') {
-    chrome.tabs.create({
-      url: chrome.runtime.getURL('popup/popup.html?standalone=true'),
-      active: true,
-    });
-    sendResponse({ success: true });
-  }
   if (message.action === 'openManager') {
-    openManagerPage(message.list).catch(e => logger.log('Could not open the Manage page:', e));
+    openManagerPage(message.list, message.current).catch(e => logger.log('Could not open the Manage page:', e));
     sendResponse({ success: true });
   }
   return false;
 });
 
-const MANAGE_PAGE_LISTS = ['marked-watched', 'channel-whitelist', 'channel-blacklist', 'title-whitelist', 'title-blacklist'];
+const MANAGE_PAGE_LISTS = ['channel-whitelist', 'channel-blacklist', 'title-whitelist', 'title-blacklist', 'marked-watched'];
 
 async function findOpenManagerTab(pageUrl) {
   if (!chrome.runtime.getContexts) return null;
@@ -722,9 +715,10 @@ async function findOpenManagerTab(pageUrl) {
   );
 }
 
-async function openManagerPage(list) {
+async function openManagerPage(list, current) {
   const pageUrl = chrome.runtime.getURL('popup/manage.html');
-  const hash = MANAGE_PAGE_LISTS.includes(list) ? '#' + list : '';
+  const currentParam = Array.isArray(current) ? '&current=' + encodeURIComponent(current.join(',')) : '';
+  const hash = MANAGE_PAGE_LISTS.includes(list) ? '#' + list + currentParam : '';
   let existing = null;
   try {
     existing = await findOpenManagerTab(pageUrl);

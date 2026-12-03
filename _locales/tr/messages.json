@@ -6,7 +6,7 @@
     "message": "YouTube Hider: izlenen videoları, Shorts'u ve az izlenenleri gizle"
   },
   "extDescription": {
-    "message": "YouTube'da daha önce izlediğiniz videoları, az görüntülenen videoları ve Shorts'u gizler."
+    "message": "YouTube'da daha önce izlediğiniz videoları, az görüntülenen videoları ve Shorts'u gizler"
   },
   "popupPageTitle": {
     "message": "YouTube Hider Uzantısı"
@@ -14,80 +14,26 @@
   "headerSupport": {
     "message": "Destekle"
   },
-  "headerExtensionToggle": {
-    "message": "Uzantı"
-  },
-  "sectionYouTubeVideos": {
-    "message": "YouTube Videoları"
-  },
-  "filterModeTitle": {
-    "message": "Filtre Modu"
-  },
-  "filterModeTooltip": {
-    "message": "Gizle, filtrelenen videoları tamamen kaldırır. Soldur, onları nedenini açıklayan bir etiketle koyu bir katmanın altında görünür bırakır ve tıklanabilir kalırlar. Shorts bu ayardan bağımsız olarak her zaman gizlenir"
-  },
-  "filterModeDescription": {
-    "message": "Filtrelenen videolara ne olacağını seçin. Shorts her zaman gizlenir"
-  },
-  "filterModeHide": {
-    "message": "Gizle"
-  },
-  "filterModeDim": {
-    "message": "Soldur"
-  },
-  "hideWatchedTitle": {
-    "message": "İzlenen Videoları Gizle"
-  },
-  "hideWatchedDescription": {
-    "message": "Videoları izlenme yüzdesine göre gizler"
-  },
-  "watchPercentageLabel": {
-    "message": "İzlenme Yüzdesi"
-  },
-  "watchPercentageTooltip": {
-    "message": "Süresinin bu yüzdesinden fazlasını izlediğiniz videoları gizler. Kapatmak için tamamen sola sürükleyin"
-  },
   "pageHome": {
     "message": "Ana Sayfa"
-  },
-  "hideWatchedHomeTooltip": {
-    "message": "Ana Sayfa'daki izlenen videoları gizler"
   },
   "pageChannel": {
     "message": "Kanal"
   },
-  "hideWatchedChannelTooltip": {
-    "message": "Kanal sayfalarındaki izlenen videoları gizler"
-  },
   "pageSubs": {
     "message": "Abonelikler"
-  },
-  "hideWatchedSubsTooltip": {
-    "message": "Abonelikler akışındaki izlenen videoları gizler"
   },
   "pageSearch": {
     "message": "Arama"
   },
-  "hideWatchedSearchTooltip": {
-    "message": "Arama sonuçlarındaki izlenen videoları gizler"
-  },
   "pageRelated": {
     "message": "İlgili"
-  },
-  "hideWatchedRelatedTooltip": {
-    "message": "İlgili videolar kenar çubuğundaki izlenen videoları gizler"
   },
   "keepMusicLabel": {
     "message": "Müzikleri görünür tut"
   },
-  "keepMusicTooltip": {
-    "message": "Daha önce dinlediğiniz şarkılar görünür kalır, böylece onları yeniden çalabilirsiniz. Bir video, YouTube'un kendisi onu müzik olarak etiketlediğinde şarkı sayılır. İzlendi olarak işaretlediğiniz videolar gizli kalır"
-  },
   "markedWatchedLabel": {
     "message": "İzlendi olarak işaretlenenler"
-  },
-  "markedWatchedTooltip": {
-    "message": "Bir videonun üzerine gelip İzlendi'ye tıklayarak, YouTube ilerleme çubuğu göstermese bile onu izlenmiş sayabilirsiniz. İşaretlenen videolar bu kartın kaydırıcısına ve sayfa anahtarlarına uyar, kanal Whitelist'te olsa bile gizli kalır. Aynı Chrome profiliyle oturum açılmış tüm cihazlarda otomatik olarak senkronize edilir, dışa aktarmaya gerek yoktur. En fazla 3.000 video saklanır: bunu aşınca en eski işaret silinir"
   },
   "markedCountNone": {
     "message": "Henüz işaretlenmiş video yok"
@@ -103,15 +49,6 @@
       }
     }
   },
-  "markedWatchedSyncPaused": {
-    "message": "Senkronizasyon duraklatıldı: kanal listeleri cihazlar arasında paylaşılan alanı kullanıyor. İşaretlediğiniz videolar bu tarayıcıda kayıtlı kalır ve tekrar sığdıklarında senkronizasyon devam eder"
-  },
-  "contentTypesTitle": {
-    "message": "Shorts, Mix, Oynatma Listeleri ve Canlıları Gizle"
-  },
-  "contentTypesDescription": {
-    "message": "YouTube'dan Shorts, Mix, oynatma listeleri ve canlı yayınları kaldırır"
-  },
   "contentShorts": {
     "message": "Shorts"
   },
@@ -124,191 +61,56 @@
   "contentLives": {
     "message": "Canlı"
   },
-  "hideShortsLabel": {
-    "message": "Shorts'u gizle"
-  },
-  "hideShortsTooltip": {
-    "message": "Shorts rafını ve Shorts sekmesini kaldırır"
-  },
-  "hideShortsSearchLabel": {
-    "message": "Aramada Shorts"
-  },
-  "hideShortsSearchTooltip": {
-    "message": "Arama sonuçlarından Shorts videolarını kaldırır"
-  },
-  "hideMixesLabel": {
-    "message": "Mix'leri gizle"
-  },
-  "hideMixesTooltip": {
-    "message": "YouTube akışınızdan Mix listelerini kaldırır"
-  },
-  "hidePlaylistsLabel": {
-    "message": "Listeleri gizle"
-  },
-  "hidePlaylistsTooltip": {
-    "message": "YouTube akışınızdan oynatma listelerini kaldırır"
-  },
-  "hideLivesLabel": {
-    "message": "Canlıları gizle"
-  },
-  "hideLivesTooltip": {
-    "message": "YouTube akışınızdan canlı yayınları kaldırır"
-  },
-  "viewsFilterTitle": {
-    "message": "Görüntüleme Filtresi"
-  },
-  "viewsFilterDescription": {
-    "message": "Videoları görüntüleme sayısına göre gizler"
-  },
-  "minViewsLabel": {
-    "message": "En Az Görüntüleme"
-  },
-  "minViewsTooltip": {
-    "message": "Bu sayıdan az görüntülenen videolar gizlenir. Kapatmak için tamamen sola sürükleyin"
-  },
-  "maxViewsLabel": {
-    "message": "En Çok Görüntüleme"
-  },
-  "maxViewsTooltip": {
-    "message": "Bu sayıdan çok görüntülenen videolar gizlenir. Kapatmak için tamamen sola sürükleyin"
-  },
   "sliderOff": {
     "message": "Kapalı"
-  },
-  "rangeOverlapWarning": {
-    "message": "Filtre etkin değil: aralıklar çakışıyor"
-  },
-  "viewsHomeTooltip": {
-    "message": "Ana Sayfa'da videoları görüntülemeye göre gizler"
-  },
-  "viewsChannelTooltip": {
-    "message": "Kanallarda videoları görüntülemeye göre gizler"
-  },
-  "viewsSubsTooltip": {
-    "message": "Aboneliklerde videoları görüntülemeye göre gizler"
-  },
-  "viewsSearchTooltip": {
-    "message": "Aramada videoları görüntülemeye göre gizler"
-  },
-  "viewsRelatedTooltip": {
-    "message": "İlgili videolarda görüntülemeye göre gizler"
-  },
-  "dateFilterTitle": {
-    "message": "Yükleme Tarihi Filtresi"
-  },
-  "dateFilterDescription": {
-    "message": "Videoları yükleme tarihine göre gizler"
   },
   "dateNewerLabel": {
     "message": "Daha yeni olanları gizle"
   },
-  "dateNewerTooltip": {
-    "message": "Bundan daha yakın zamanda yüklenen videoları gizler. Kapatmak için tamamen sola sürükleyin"
-  },
   "dateOlderLabel": {
     "message": "Daha eski olanları gizle"
-  },
-  "dateOlderTooltip": {
-    "message": "Bundan daha uzun süre önce yüklenen videoları gizler. Kapatmak için tamamen sola sürükleyin"
-  },
-  "dateHomeTooltip": {
-    "message": "Ana Sayfa'da videoları tarihe göre gizler"
-  },
-  "dateChannelTooltip": {
-    "message": "Kanallarda videoları tarihe göre gizler"
-  },
-  "dateSubsTooltip": {
-    "message": "Aboneliklerde videoları tarihe göre gizler"
-  },
-  "dateSearchTooltip": {
-    "message": "Aramada videoları tarihe göre gizler"
-  },
-  "dateRelatedTooltip": {
-    "message": "İlgili videolarda tarihe göre gizler"
   },
   "channelWhitelistTitle": {
     "message": "Channel Whitelist"
   },
-  "channelWhitelistTooltip": {
-    "message": "Whitelist'teki kanallar tüm etkin filtreleri atlar. Bir kanal sayfasında veya videoda iken aşağıdaki düğmeyle ya da üst bilgideki düğmeyle kanal ekleyin. Listenin tamamı kendi sayfasında açılır; orada kanalları arayabilir, kaldırabilir ve taşıyabilirsiniz. Shorts her zaman filtrelenir"
-  },
   "channelWhitelistDescription": {
     "message": "Bu listedeki kanallar filtrelenmez. Shorts her zaman filtrelenir"
   },
-  "channelWhitelistEmpty": {
-    "message": "Whitelist'te henüz kanal yok"
-  },
-  "addCurrentChannel": {
-    "message": "+ Bu kanalı ekle"
-  },
   "channelListsSyncPaused": {
-    "message": "Senkronizasyon duraklatıldı: listeleriniz diğer cihazlarınızla senkronize edilemeyecek kadar büyük. Hiçbir şey kaybolmaz: bu tarayıcıda her şey çalışmaya devam eder ve listeler yeniden sığdığında senkronizasyon devam eder"
+    "message": "Senkronizasyon duraklatıldı: listeleriniz çok büyük. Hiçbir şey kaybolmaz, bu tarayıcıda her şey çalışmaya devam eder"
   },
   "channelBlacklistTitle": {
     "message": "Channel Blacklist"
   },
-  "channelBlacklistTooltip": {
-    "message": "Blacklist'teki kanallar diğer filtrelerden bağımsız olarak her zaman gizlenir. Bir kanal sayfasında veya videoda iken aşağıdaki düğmeyle ya da üst bilgideki düğmeyle kanal ekleyin. Listenin tamamı kendi sayfasında açılır; orada kanalları arayabilir, kaldırabilir ve taşıyabilirsiniz. Shorts her zaman filtrelenir"
-  },
   "channelBlacklistDescription": {
     "message": "Bu listedeki kanallar her yerde her zaman gizlenir. Shorts her zaman filtrelenir"
-  },
-  "channelBlacklistEmpty": {
-    "message": "Blacklist'te henüz kanal yok"
   },
   "titleWhitelistTitle": {
     "message": "Title Whitelist"
   },
-  "titleWhitelistTooltip": {
-    "message": "Başlığında bu kelimelerden biri geçen videolar tüm etkin filtreleri atlar. Büyük ve küçük harf fark etmez ve eşleşme bir kelimenin başında aranır: \"ev\", \"evler\" ile eşleşir ama \"sevgi\" ile eşleşmez. Blacklist'teki kanallar ve kelimeler gizli kalır, Shorts her zaman filtrelenir"
-  },
   "titleWhitelistDescription": {
     "message": "Başlığında bu kelimelerden biri geçen videolar filtrelenmez"
-  },
-  "titleWhitelistEmpty": {
-    "message": "Title Whitelist'te henüz kelime yok"
-  },
-  "addTitleWord": {
-    "message": "+ Ekle"
   },
   "titleBlacklistTitle": {
     "message": "Title Blacklist"
   },
-  "titleBlacklistTooltip": {
-    "message": "Başlığında bu kelimelerden biri geçen videolar Shorts, Mix ve oynatma listeleri dahil her yerde her zaman gizlenir; kanal Whitelist'te olsa ya da başlıkta Whitelist'teki bir kelime de geçse bile. Büyük ve küçük harf fark etmez ve eşleşme bir kelimenin başında aranır: \"ev\", \"evler\" ile eşleşir ama \"sevgi\" ile eşleşmez"
-  },
   "titleBlacklistDescription": {
     "message": "Başlığında bu kelimelerden biri geçen videolar her zaman gizlenir"
-  },
-  "titleBlacklistEmpty": {
-    "message": "Title Blacklist'te henüz kelime yok"
-  },
-  "advancedControlsLabel": {
-    "message": "Gelişmiş Kontroller"
-  },
-  "advancedControlsDescription": {
-    "message": "Basit anahtarlar yerine her filtre için sayfa bazında gelişmiş kontrolleri gösterir"
   },
   "hideOnPageControlsLabel": {
     "message": "Sayfadaki kontrolleri gizle"
   },
   "hideOnPageControlsDescription": {
-    "message": "Daha sade ve göze batmayan bir görünüm için YouTube Hider'ın ekrandaki tüm öğelerini gizler. Filtreleme arka planda çalışmaya devam eder"
-  },
-  "tutorialLabel": {
-    "message": "Eğitim"
-  },
-  "tutorialDescription": {
-    "message": "Üst bilgi düğmesinin rehberli turunu yeniden başlatır"
+    "message": "Dişli simgesini ve Whitelist, Blacklist, İzlendi düğmelerini kaldırır. Filtreler çalışmaya devam eder"
   },
   "tutorialRestart": {
     "message": "Yeniden başlat"
   },
   "tutorialRestartConfirm": {
-    "message": "Eğitim bir sonraki YouTube ziyaretinizde görünecek"
+    "message": "Tamam: bir sonraki YouTube ziyaretinizde başlar"
   },
   "footerFeedback": {
-    "message": "Öneri veya hata bildir"
+    "message": "Geri bildirim"
   },
   "footerChangelog": {
     "message": "Değişiklikler"
@@ -320,81 +122,31 @@
     "message": "YouTube Hider'ı destekleyin"
   },
   "supportLead": {
-    "message": "YouTube Hider ücretsiz, açık kaynaklı, reklamsız ve izlemesizdir. Ama hareketli bir hedefi kovalar: YouTube sayfa yapısını haber vermeden değiştirir ve kimsenin duyurmadığı bir değişiklik, dün çalışan bir filtreyi sessizce bozabilir."
+    "message": "YouTube Hider ücretsiz, açık kaynaklı, reklamsız ve izlemesizdir. Ama hareketli bir hedefi kovalar: YouTube sayfa yapısını haber vermeden değiştirir ve kimsenin duyurmadığı bir değişiklik, dün çalışan bir filtreyi sessizce bozabilir"
   },
   "supportText": {
-    "message": "Çalışır durumda tutmak, bu değişiklikleri birinin boş zamanında, seçici seçici bulmak demektir. Bu üç seçenekten herhangi biri yardımcı olur."
+    "message": "Çalışır durumda tutmak, bu değişiklikleri birinin boş zamanında, seçici seçici bulmak demektir. Bu üç seçenekten herhangi biri yardımcı olur"
   },
   "supportKofiTitle": {
     "message": "Bana bir kahve ısmarlayın"
   },
   "supportKofiDescription": {
-    "message": "Ko-fi üzerinden tek seferlik bir katkı. Hesap ve abonelik gerekmez."
+    "message": "Ko-fi üzerinden tek seferlik bir katkı. Hesap ve abonelik gerekmez"
   },
   "supportGithubTitle": {
     "message": "GitHub'da katkıda bulunun"
   },
   "supportGithubDescription": {
-    "message": "Bir pull request gönderin ya da bozuk bir filtreyi, olduğu sayfayla birlikte bildirin."
+    "message": "Bir pull request gönderin ya da bozuk bir filtreyi, olduğu sayfayla birlikte bildirin"
   },
   "supportReviewTitle": {
     "message": "Yorum bırakın"
   },
   "supportReviewDescription": {
-    "message": "Chrome Web Mağazası'nda bir puan hiçbir şeye mal olmaz ve başkalarının uzantıyı bulmasına yardım eder."
-  },
-  "titleWhitelistPlaceholder": {
-    "message": "Kelime veya ifade, ör. eğitim"
-  },
-  "titleWhitelistInputLabel": {
-    "message": "Whitelist'e eklenecek kelime veya ifade"
-  },
-  "titleBlacklistPlaceholder": {
-    "message": "Kelime veya ifade, ör. tepki"
-  },
-  "titleBlacklistInputLabel": {
-    "message": "Blacklist'e eklenecek kelime veya ifade"
-  },
-  "logoAlt": {
-    "message": "YouTube Hider uzantısı logosu"
+    "message": "Chrome Web Mağazası'nda bir puan hiçbir şeye mal olmaz ve başkalarının uzantıyı bulmasına yardım eder"
   },
   "closeLabel": {
     "message": "Kapat"
-  },
-  "channelAddHintNoChannel": {
-    "message": "Eklemek için bir kanal sayfası açın"
-  },
-  "channelAlreadyWhitelisted": {
-    "message": "$channel$ zaten Whitelist'te",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
-  "channelAlreadyBlacklisted": {
-    "message": "$channel$ zaten Blacklist'te",
-    "placeholders": {
-      "channel": {
-        "content": "$1"
-      }
-    }
-  },
-  "titleWhitelistAlreadyListed": {
-    "message": "\"$word$\" zaten Whitelist'te",
-    "placeholders": {
-      "word": {
-        "content": "$1"
-      }
-    }
-  },
-  "titleBlacklistAlreadyListed": {
-    "message": "\"$word$\" zaten Blacklist'te",
-    "placeholders": {
-      "word": {
-        "content": "$1"
-      }
-    }
   },
   "markedCount_one": {
     "message": "$limit$ videodan $count$",
@@ -483,7 +235,7 @@
     "message": "İçe aktar"
   },
   "manageSyncHeadlineOk": {
-    "message": "Tüm cihazlarınızda senkronize"
+    "message": "Cihazlarınız arasında otomatik senkronize edilir"
   },
   "manageSyncHeadlineSyncing": {
     "message": "Son değişiklikleriniz senkronize ediliyor"
@@ -520,16 +272,16 @@
     }
   },
   "manageSyncMessageListsPaused": {
-    "message": "Listeleriniz Chrome'un uzantılara senkronizasyon için verdiği alanı aştığı için senkronizasyonları duraklatıldı. Her şey bu tarayıcıda kayıtlı ve çalışıyor; diğer cihazlarınız sığan son sürümü korur. Listeler yeniden sığdığında senkronizasyon kendiliğinden devam eder."
+    "message": "Listeleriniz Chrome'un uzantılara senkronizasyon için verdiği alanı aştığı için senkronizasyonları duraklatıldı. Her şey bu tarayıcıda kayıtlı ve çalışıyor; diğer cihazlarınız sığan son sürümü korur. Listeler yeniden sığdığında senkronizasyon kendiliğinden devam eder"
   },
   "manageSyncMessageMarkedPaused": {
-    "message": "İşaretli videolar şu anda senkronize edilmiyor: paylaşılan alanda listeleriniz önceliklidir. Videolar bu tarayıcıda kayıtlı ve çalışıyor; yer açıldığında senkronizasyon devam eder."
+    "message": "Ortak senkronizasyon alanında listeleriniz önceliklidir. İşaretlenen videolar kayıtlıdır ve bu tarayıcıda çalışmaya devam eder, yer açıldığında senkronizasyon devam eder"
   },
   "manageSyncMessageOutdated": {
-    "message": "Başka bir cihaz YouTube Hider'ın daha yeni bir sürümünü kullanıyor. Senkronizasyona devam etmek için bu tarayıcıdaki uzantıyı güncelleyin."
+    "message": "Başka bir cihaz YouTube Hider'ın daha yeni bir sürümünü kullanıyor. Senkronizasyona devam etmek için bu tarayıcıdaki uzantıyı güncelleyin"
   },
   "manageSyncMessageNearFull": {
-    "message": "Listeleriniz alanı aşarsa senkronizasyon duraklar ama hiçbir şey kaybolmaz: her şey bu tarayıcıda çalışmaya devam eder."
+    "message": "Listeleriniz alanı aşarsa senkronizasyon duraklar ama hiçbir şey kaybolmaz: her şey bu tarayıcıda çalışmaya devam eder"
   },
   "manageSyncMeterText": {
     "message": "Senkronizasyon alanının %$percent$ kadarı kullanılıyor",
@@ -555,16 +307,16 @@
     "message": "Listeleri içe aktar"
   },
   "manageImportIntro": {
-    "message": "Kayıtlar yalnızca eklenir: listelerinizde zaten bulunan hiçbir şey kaldırılmaz veya değiştirilmez."
+    "message": "Kayıtlar yalnızca eklenir: listelerinizde zaten bulunan hiçbir şey kaldırılmaz veya değiştirilmez"
   },
   "manageImportNothing": {
-    "message": "İçe aktarılacak yeni bir şey yok: bu dosyadaki her şey zaten listelerinizde."
+    "message": "İçe aktarılacak yeni bir şey yok: bu dosyadaki her şey zaten listelerinizde"
   },
   "manageImportError": {
-    "message": "Bu dosya bir YouTube Hider dışa aktarımı olarak okunamadı."
+    "message": "Bu dosya bir YouTube Hider dışa aktarımı olarak okunamadı"
   },
   "manageImportListFull": {
-    "message": "Liste dolu olduğu için en eski işaretler silindi."
+    "message": "Liste dolu olduğu için en eski işaretler silindi"
   },
   "manageImportConfirm_one": {
     "message": "$count$ kaydı içe aktar",
@@ -605,7 +357,7 @@
     }
   },
   "manageImported_one": {
-    "message": "$count$ yeni kayıt içe aktarıldı.",
+    "message": "$count$ yeni kayıt içe aktarıldı",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -613,7 +365,7 @@
     }
   },
   "manageImported_other": {
-    "message": "$count$ yeni kayıt içe aktarıldı.",
+    "message": "$count$ yeni kayıt içe aktarıldı",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -621,7 +373,7 @@
     }
   },
   "manageExported_one": {
-    "message": "$count$ kayıt dışa aktarıldı.",
+    "message": "$count$ kayıt dışa aktarıldı",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -629,7 +381,7 @@
     }
   },
   "manageExported_other": {
-    "message": "$count$ kayıt dışa aktarıldı.",
+    "message": "$count$ kayıt dışa aktarıldı",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -637,10 +389,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "YouTube'da İzlendi düğmesiyle işaretlediğiniz videolar. İzlenen Videoları Gizle ayarlarına göre izlenen videolar gibi gizlenirler. Geri getirmek için birini kaldırın. En fazla 3.000 video saklanır: bunu aşınca en eski işaret silinir."
+    "message": "YouTube'da İzlendi düğmesiyle işaretlediğiniz videolar. İzlenen videolar gibi gizlenirler. Geri getirmek için birini kaldırın. En fazla 3.000 video saklanır: bunu aşınca en eski işaret silinir"
   },
   "manageMarkedNote": {
-    "message": "$setting$ ayarına bağlıdır: işaretli videolar yalnızca bu ayarın etkin olduğu yerlerde gizlenir.",
+    "message": "\"$setting$\" filtresini izler: işaretlenen videolar yalnızca bu filtrenin açık olduğu sayfalarda gizlenir",
     "placeholders": {
       "setting": {
         "content": "$1"
@@ -744,30 +496,8 @@
       }
     }
   },
-  "manageAddInvalid_one": {
-    "message": "$count$ tanesi tanınmadı: $items$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "items": {
-        "content": "$2"
-      }
-    }
-  },
-  "manageAddInvalid_other": {
-    "message": "$count$ tanesi tanınmadı: $items$",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      },
-      "items": {
-        "content": "$2"
-      }
-    }
-  },
   "manageAdded_one": {
-    "message": "$list$ listesine $count$ kayıt eklendi.",
+    "message": "$list$ listesine $count$ kayıt eklendi",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -778,7 +508,7 @@
     }
   },
   "manageAdded_other": {
-    "message": "$list$ listesine $count$ kayıt eklendi.",
+    "message": "$list$ listesine $count$ kayıt eklendi",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -789,7 +519,7 @@
     }
   },
   "manageRemoved_one": {
-    "message": "$list$ listesinden $count$ kayıt kaldırıldı.",
+    "message": "$list$ listesinden $count$ kayıt kaldırıldı",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -800,7 +530,7 @@
     }
   },
   "manageRemoved_other": {
-    "message": "$list$ listesinden $count$ kayıt kaldırıldı.",
+    "message": "$list$ listesinden $count$ kayıt kaldırıldı",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -811,7 +541,7 @@
     }
   },
   "manageMoved_one": {
-    "message": "$count$ kayıt $list$ listesine taşındı.",
+    "message": "$count$ kayıt $list$ listesine taşındı",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -822,7 +552,7 @@
     }
   },
   "manageMoved_other": {
-    "message": "$count$ kayıt $list$ listesine taşındı.",
+    "message": "$count$ kayıt $list$ listesine taşındı",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -833,7 +563,7 @@
     }
   },
   "manageRestored_one": {
-    "message": "$count$ kayıt geri yüklendi.",
+    "message": "$count$ kayıt geri yüklendi",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -841,7 +571,7 @@
     }
   },
   "manageRestored_other": {
-    "message": "$count$ kayıt geri yüklendi.",
+    "message": "$count$ kayıt geri yüklendi",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -849,7 +579,7 @@
     }
   },
   "manageMarkedRemoved_one": {
-    "message": "$count$ video kaldırıldı. YouTube'da yeniden görünecek.",
+    "message": "$count$ video kaldırıldı. YouTube'da yeniden görünecek",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -857,7 +587,7 @@
     }
   },
   "manageMarkedRemoved_other": {
-    "message": "$count$ video kaldırıldı. YouTube'da yeniden görünecekler.",
+    "message": "$count$ video kaldırıldı. YouTube'da yeniden görünecekler",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1058,7 +788,7 @@
     }
   },
   "manageClearText_one": {
-    "message": "$list$ listesindeki $count$ kaydın tümü kaldırılacak. Hemen ardından geri alabilir veya önce bir yedek dışa aktarabilirsiniz.",
+    "message": "$list$ listesindeki $count$ kaydın tümü kaldırılacak. Hemen ardından geri alabilir veya önce bir yedek dışa aktarabilirsiniz",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1069,7 +799,7 @@
     }
   },
   "manageClearText_other": {
-    "message": "$list$ listesindeki $count$ kaydın tümü kaldırılacak. Hemen ardından geri alabilir veya önce bir yedek dışa aktarabilirsiniz.",
+    "message": "$list$ listesindeki $count$ kaydın tümü kaldırılacak. Hemen ardından geri alabilir veya önce bir yedek dışa aktarabilirsiniz",
     "placeholders": {
       "count": {
         "content": "$1"
@@ -1099,19 +829,19 @@
     "message": "Burada henüz bir şey yok"
   },
   "manageEmptyMarked": {
-    "message": "Henüz işaretlenmiş video yok. YouTube'da bir videonun üzerine gelin ve buraya eklemek için İzlendi'ye tıklayın."
+    "message": "Henüz işaretlenmiş video yok. YouTube'da bir videonun üzerine gelin ve buraya eklemek için İzlendi'ye tıklayın"
   },
   "manageEmptyChannelWhitelist": {
-    "message": "Bir kanal veya video sayfasında Abone ol düğmesinin yanındaki Whitelist düğmesini kullanın ya da kanalları yukarıdaki alana yapıştırın."
+    "message": "Bir kanal veya video sayfasında Abone ol düğmesinin yanındaki Whitelist düğmesini kullanın ya da kanalları yukarıdaki alana yapıştırın"
   },
   "manageEmptyChannelBlacklist": {
-    "message": "YouTube'da bir videonun üzerine gelip Blacklist'e tıklayın, bir kanal sayfasında Abone ol düğmesinin yanındaki Blacklist düğmesini kullanın ya da kanalları yukarıdaki alana yapıştırın."
+    "message": "YouTube'da bir videonun üzerine gelip Blacklist'e tıklayın, bir kanal sayfasında Abone ol düğmesinin yanındaki Blacklist düğmesini kullanın ya da kanalları yukarıdaki alana yapıştırın"
   },
   "manageEmptyTitleWhitelist": {
-    "message": "Yukarıdaki alana bir kelime veya ifade yazın. Başlığında bu kelime geçen videolar hiçbir zaman filtrelenmez."
+    "message": "Yukarıdaki alana bir kelime veya ifade yazın. Başlığında bu kelime geçen videolar hiçbir zaman filtrelenmez"
   },
   "manageEmptyTitleBlacklist": {
-    "message": "Yukarıdaki alana bir kelime veya ifade yazın. Başlığında bu kelime geçen videolar her zaman gizlenir."
+    "message": "Yukarıdaki alana bir kelime veya ifade yazın. Başlığında bu kelime geçen videolar her zaman gizlenir"
   },
   "manageNoMatchTitle": {
     "message": "\"$query$\" için sonuç yok",
@@ -1122,7 +852,7 @@
     }
   },
   "manageNoMatchText": {
-    "message": "Yazımı kontrol edin veya adın yalnızca bir kısmını arayın."
+    "message": "Yazımı kontrol edin veya adın yalnızca bir kısmını arayın"
   },
   "manageChannelIdLabel": {
     "message": "Kanal kimliği"
@@ -1178,7 +908,7 @@
     "message": "Bu videodaki izlendi işaretini kaldır"
   },
   "tooltipOnPageControls": {
-    "message": "Bu düğmeyi uzantı ayarlarında \"$setting$\" altından gizleyebilirsiniz.",
+    "message": "Bu düğmeyi uzantı ayarlarında \"$setting$\" altından gizleyebilirsiniz",
     "placeholders": {
       "setting": {
         "content": "$1"
@@ -1186,31 +916,31 @@
     }
   },
   "tooltipWhitelistAddOne": {
-    "message": "Bu kanalı YouTube Hider Whitelist'inize ekler: videoları filtrelenmez (Shorts her zaman filtrelenir)."
+    "message": "Bu kanalı YouTube Hider Whitelist'inize ekler: videoları filtrelenmez (Shorts her zaman filtrelenir)"
   },
   "tooltipWhitelistAddMany": {
-    "message": "Bu kanalları YouTube Hider Whitelist'inize ekler: videoları filtrelenmez (Shorts her zaman filtrelenir)."
+    "message": "Bu kanalları YouTube Hider Whitelist'inize ekler: videoları filtrelenmez (Shorts her zaman filtrelenir)"
   },
   "tooltipWhitelistRemoveOne": {
-    "message": "Bu kanalı YouTube Hider Whitelist'inizden kaldırır."
+    "message": "Bu kanalı YouTube Hider Whitelist'inizden kaldırır"
   },
   "tooltipWhitelistRemoveMany": {
-    "message": "Bu kanalları YouTube Hider Whitelist'inizden kaldırır."
+    "message": "Bu kanalları YouTube Hider Whitelist'inizden kaldırır"
   },
   "tooltipWhitelistPaused": {
-    "message": "Bu kanal Whitelist'te, ancak Channel Whitelist şu anda kapalı. Yeniden açmak için tıklayın."
+    "message": "Bu kanal Whitelist'te, ancak Channel Whitelist şu anda kapalı. Yeniden açmak için tıklayın"
   },
   "tooltipBlacklistAddOne": {
-    "message": "Bu kanalı YouTube Hider Blacklist'inize ekler: videoları her zaman gizlenir (Shorts her zaman filtrelenir)."
+    "message": "Bu kanalı YouTube Hider Blacklist'inize ekler: videoları her zaman gizlenir (Shorts her zaman filtrelenir)"
   },
   "tooltipBlacklistAddMany": {
-    "message": "Bu kanalları YouTube Hider Blacklist'inize ekler: videoları her zaman gizlenir (Shorts her zaman filtrelenir)."
+    "message": "Bu kanalları YouTube Hider Blacklist'inize ekler: videoları her zaman gizlenir (Shorts her zaman filtrelenir)"
   },
   "tooltipBlacklistRemoveOne": {
-    "message": "Bu kanalı YouTube Hider Blacklist'inizden kaldırır."
+    "message": "Bu kanalı YouTube Hider Blacklist'inizden kaldırır"
   },
   "tooltipBlacklistRemoveMany": {
-    "message": "Bu kanalları YouTube Hider Blacklist'inizden kaldırır."
+    "message": "Bu kanalları YouTube Hider Blacklist'inizden kaldırır"
   },
   "reasonAlreadyWatched": {
     "message": "Zaten izlendi"
@@ -1251,24 +981,18 @@
     }
   },
   "tourWelcomeTitle": {
-    "message": "YouTube Hider'a hoş geldiniz!"
+    "message": "YouTube Hider’a hoş geldiniz"
   },
   "tourWelcomeDescription": {
-    "message": "YouTube'un üst bilgisine yerleşik YouTube Hider düğmesini, ayarlarınızı ve uzantıdan en iyi şekilde nasıl yararlanacağınızı keşfetmek için kısa bir tur atın."
-  },
-  "tourStart": {
-    "message": "Eğitimi başlat"
-  },
-  "tourSkip": {
-    "message": "Atla"
-  },
-  "tourSkipCountdown": {
-    "message": "Atla ($seconds$sn)",
+    "message": "Ayarlarınızın nerede olduğunu ve nasıl kullanılacağını gösteren $count$ adımlık bir tur. Yaklaşık bir dakika sürer",
     "placeholders": {
-      "seconds": {
+      "count": {
         "content": "$1"
       }
     }
+  },
+  "tourStart": {
+    "message": "Turu başlat"
   },
   "tourBack": {
     "message": "Geri"
@@ -1290,89 +1014,667 @@
       }
     }
   },
-  "tourSettingsButtonTitle": {
-    "message": "Ayarlar Düğmeniz"
-  },
-  "tourSettingsButtonDescription": {
-    "message": "Bu, YouTube'un üst bilgisine yerleşik YouTube Hider dişli düğmesidir. İzleme sayfası dahil her sayfada görünür ve anında açılır."
-  },
-  "tourFullSettingsTitle": {
-    "message": "Tüm Ayarlarınız Burada"
-  },
-  "tourFullSettingsDescription": {
-    "message": "Tıkladığınızda tüm YouTube Hider ayarları tek bir yerde açılır. İçinde neler olduğuna birlikte bakalım."
-  },
-  "tourFilterModeDescription": {
-    "message": "Filtrelenen videolara ne olacağını seçin: $hide$ onları tamamen görünümden kaldırır, $dim$ yine de tıklayabileceğiniz koyu bir katmanla soldurur. Bu, aşağıdaki tüm filtreler için geçerlidir.",
+  "sentenceJoin": {
+    "message": "$first$. $second$",
     "placeholders": {
-      "hide": {
+      "first": {
         "content": "$1"
       },
-      "dim": {
+      "second": {
         "content": "$2"
       }
     }
   },
-  "tourHideWatchedDescription": {
-    "message": "Videoları ne kadarını izlediğinize göre gizler. Kapatmak için kaydırıcıyı tamamen sola sürükleyin, daha ince ayar için gelişmiş moddaki sayfa anahtarlarını kullanın. YouTube birini kaçırdı mı? Videonun üzerine gelip $watched$ düğmesine tıklayarak onu da gizleyin, geri getirmek için $manage$ düğmesini kullanın.",
+  "stateOn": {
+    "message": "Açık"
+  },
+  "stateOff": {
+    "message": "Kapalı"
+  },
+  "extensionSwitchLabel": {
+    "message": "YouTube Hider açık"
+  },
+  "offTitle": {
+    "message": "YouTube Hider kapalı"
+  },
+  "offText": {
+    "message": "Hiçbir şey filtrelenmez. Ayarlarınız ve listeleriniz korunur"
+  },
+  "offTurnOn": {
+    "message": "Aç"
+  },
+  "offNote": {
+    "message": "Burada yaptığınız değişiklikler açıldığında uygulanır"
+  },
+  "tabsLabel": {
+    "message": "Bölümler"
+  },
+  "tabFilters": {
+    "message": "Filtreler"
+  },
+  "tabLists": {
+    "message": "Listeler"
+  },
+  "tabSettings": {
+    "message": "Ayarlar"
+  },
+  "contextYouAreOn": {
+    "message": "Şu anki sayfa: $page$",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextPageHome": {
+    "message": "Ana Sayfa"
+  },
+  "contextPageSubs": {
+    "message": "Abonelikler"
+  },
+  "contextPageSearch": {
+    "message": "Arama sonuçları"
+  },
+  "contextPageVideo": {
+    "message": "Video"
+  },
+  "contextPageChannel": {
+    "message": "Kanal"
+  },
+  "contextNotYouTube": {
+    "message": "Hangi filtrelerin geçerli olduğunu görmek için YouTube’u açın"
+  },
+  "contextOtherPage": {
+    "message": "Bu sayfada filtreler uygulanmaz"
+  },
+  "contextFiltersHere_one": {
+    "message": "Burada $count$ filtre geçerli",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersHere_other": {
+    "message": "Burada $count$ filtre geçerli",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersSidebar_one": {
+    "message": "Kenar çubuğunda $count$ filtre geçerli",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextFiltersSidebar_other": {
+    "message": "Kenar çubuğunda $count$ filtre geçerli",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextNoFiltersHere": {
+    "message": "Burada geçerli filtre yok"
+  },
+  "filterModeGroupLabel": {
+    "message": "Filtre modu"
+  },
+  "filterModeLead": {
+    "message": "Filtrelenen videolar"
+  },
+  "filterModeHint": {
+    "message": "Soluk olanlar karartılmış görünür"
+  },
+  "filterModeHidden": {
+    "message": "Gizlenir"
+  },
+  "filterModeDimmed": {
+    "message": "Soluk"
+  },
+  "filterWatchedTitle": {
+    "message": "İzlenen videolar"
+  },
+  "filterViewsTitle": {
+    "message": "Görüntülenme"
+  },
+  "filterDateTitle": {
+    "message": "Yükleme tarihi"
+  },
+  "watchedSliderLabel": {
+    "message": "Şu kadar izlenince gizle"
+  },
+  "viewsMinLabel": {
+    "message": "Altını gizle"
+  },
+  "viewsMaxLabel": {
+    "message": "Üstünü gizle"
+  },
+  "viewsHint": {
+    "message": "İki sınır arasındaki videoları tutar. Atlamak için birini Kapalı yapın"
+  },
+  "dateHint": {
+    "message": "Bir sınır kullanın ya da yalnızca bir zaman aralığındaki videoları tutmak için ikisini birden"
+  },
+  "viewsOverlapWarning": {
+    "message": "\"$over$\", \"$under$\" değerinden yüksek olmalı. Düzeltene kadar duraklatıldı",
+    "placeholders": {
+      "over": {
+        "content": "$1"
+      },
+      "under": {
+        "content": "$2"
+      }
+    }
+  },
+  "dateOverlapWarning": {
+    "message": "\"$older$\", \"$newer$\" değerinden uzun olmalı. Düzeltene kadar duraklatıldı",
+    "placeholders": {
+      "older": {
+        "content": "$1"
+      },
+      "newer": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryWatched": {
+    "message": "$percent$ üzeri izlendi",
+    "placeholders": {
+      "percent": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsUnder": {
+    "message": "$views$ görüntülenmenin altı",
+    "placeholders": {
+      "views": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsOver": {
+    "message": "$views$ görüntülenmenin üstü",
+    "placeholders": {
+      "views": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryViewsBetween": {
+    "message": "$min$ ile $max$ arası görüntülenme",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryDateNewer": {
+    "message": "$age$ süreden yeni",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryDateOlder": {
+    "message": "$age$ süreden eski",
+    "placeholders": {
+      "age": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryDateWindow": {
+    "message": "$newer$ ile $older$ arası olanları tutar",
+    "placeholders": {
+      "newer": {
+        "content": "$1"
+      },
+      "older": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryAllPages": {
+    "message": "Tüm sayfalar"
+  },
+  "summaryPages": {
+    "message": "$total$ sayfadan $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryOverlap": {
+    "message": "Filtrelemiyor: sınırlar çakışıyor"
+  },
+  "summaryNoPages": {
+    "message": "Filtrelemiyor: sayfa seçilmedi"
+  },
+  "applyOnLabel": {
+    "message": "Uygulanacak yer"
+  },
+  "chipAllPages": {
+    "message": "Tümü"
+  },
+  "relatedHint": {
+    "message": "İlgili, izlediğiniz videonun yanındaki kenar çubuğudur"
+  },
+  "keepMusicHint": {
+    "message": "Dinlediğiniz şarkılar akışta kalır"
+  },
+  "formatsTitle": {
+    "message": "Bu biçimleri gizle"
+  },
+  "shortsInSearchLabel": {
+    "message": "Arama sonuçlarındaki Shorts"
+  },
+  "channelCardLabel": {
+    "message": "Kanal"
+  },
+  "channelsOnVideo_one": {
+    "message": "Bu videoda $count$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelsOnVideo_other": {
+    "message": "Bu videoda $count$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "channelCardEmpty": {
+    "message": "Kanalını buradan Whitelist veya Blacklist’e eklemek için bir kanal ya da video açın"
+  },
+  "statusNotInList": {
+    "message": "Hiçbir listede değil"
+  },
+  "statusInWhitelist": {
+    "message": "Channel Whitelist’te"
+  },
+  "statusInWhitelistPaused": {
+    "message": "Channel Whitelist’te, duraklatıldı"
+  },
+  "statusInBlacklist": {
+    "message": "Channel Blacklist’te"
+  },
+  "statusInBlacklistPaused": {
+    "message": "Channel Blacklist’te, duraklatıldı"
+  },
+  "actionWhitelistChannel": {
+    "message": "Kanalı Whitelist’e al"
+  },
+  "actionBlacklistChannel": {
+    "message": "Kanalı Blacklist’e al"
+  },
+  "actionRemove": {
+    "message": "Kaldır"
+  },
+  "actionRemoveFromList": {
+    "message": "$channel$ kanalını $list$ listesinden kaldır",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "actionMoveToList": {
+    "message": "$channel$ kanalını $list$ listesine taşı",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "actionWhitelistNamed": {
+    "message": "$channel$ kanalını Whitelist’e al",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "actionBlacklistNamed": {
+    "message": "$channel$ kanalını Blacklist’e al",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "wordBoxLabel": {
+    "message": "Video başlıklarındaki bir kelime"
+  },
+  "wordPlaceholder": {
+    "message": "örn. tutorial"
+  },
+  "wordAlreadyInList": {
+    "message": "\"$word$\" zaten $list$ listesinde",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "wordAdded": {
+    "message": "\"$word$\", $list$ listesine eklendi",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "yourListsLabel": {
+    "message": "Listeleriniz"
+  },
+  "countChannelsNeverFiltered_one": {
+    "message": "$count$ kanal hiç filtrelenmez",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsNeverFiltered_other": {
+    "message": "$count$ kanal hiç filtrelenmez",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsAlwaysHidden_one": {
+    "message": "$count$ kanal her zaman gizli",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countChannelsAlwaysHidden_other": {
+    "message": "$count$ kanal her zaman gizli",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsNeverFiltered_one": {
+    "message": "$count$ kelime hiç filtrelenmez",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsNeverFiltered_other": {
+    "message": "$count$ kelime hiç filtrelenmez",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsAlwaysHidden_one": {
+    "message": "$count$ kelime her zaman gizli",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "countWordsAlwaysHidden_other": {
+    "message": "$count$ kelime her zaman gizli",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedChannels_one": {
+    "message": "Duraklatıldı · $count$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedChannels_other": {
+    "message": "Duraklatıldı · $count$ kanal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedWords_one": {
+    "message": "Duraklatıldı · $count$ kelime",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listPausedWords_other": {
+    "message": "Duraklatıldı · $count$ kelime",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "listNoChannels": {
+    "message": "Henüz kanal yok"
+  },
+  "listNoWords": {
+    "message": "Henüz kelime yok"
+  },
+  "markedFollowsWatched_one": {
+    "message": "$count$ video, \"İzlenen videolar\"ı izler",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "markedFollowsWatched_other": {
+    "message": "$count$ video, \"İzlenen videolar\"ı izler",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "markedNoneFollowsWatched": {
+    "message": "Henüz video yok, \"İzlenen videolar\"ı izler"
+  },
+  "markedNearLimit": {
+    "message": "$count$ / $limit$: sonrasında en eskiler silinir",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "limit": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedSyncPausedShort": {
+    "message": "Senkronizasyon duraklatıldı: bu tarayıcıda kayıtlı"
+  },
+  "settingsOnYouTube": {
+    "message": "YouTube’da"
+  },
+  "settingsSync": {
+    "message": "Senkronizasyon"
+  },
+  "settingsHelp": {
+    "message": "Yardım"
+  },
+  "syncOk": {
+    "message": "Cihazlarınız arasında otomatik senkronize edilir"
+  },
+  "tourLabel": {
+    "message": "İlk kullanım turu"
+  },
+  "tourRestartHint": {
+    "message": "Bir sonraki YouTube ziyaretinizde yeniden gösterilir"
+  },
+  "footerVersion": {
+    "message": "Sürüm $version$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourNotNow": {
+    "message": "Şimdi değil"
+  },
+  "tourSkipLabel": {
+    "message": "Turu atla"
+  },
+  "tourRestartNote": {
+    "message": "İstediğiniz zaman $settings$ bölümünden yeniden başlatabilirsiniz",
+    "placeholders": {
+      "settings": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourGearTitle": {
+    "message": "Ayarlarınız burada"
+  },
+  "tourGearBody": {
+    "message": "Bu dişli her sayfada YouTube’un üst kısmında durur. YouTube Hider’ı açmak için tıklayın"
+  },
+  "tourFiltersTitle": {
+    "message": "Neyi gizleyeceğinizi seçin"
+  },
+  "tourFiltersBody": {
+    "message": "Bir filtreyi açın, sonra çalışacağı sayfaları seçmek için genişletin. Filtreler başta her sayfada çalışır, yani yalnızca istisna için birini açarsınız"
+  },
+  "tourListsTitle": {
+    "message": "Bir kanalı tutun veya engelleyin"
+  },
+  "tourListsBody": {
+    "message": "Bir kanal veya videoda $lists$ o kanalı gösterir. Videolarının hiç filtrelenmemesi için Whitelist’e, her yerde gizlenmesi için Blacklist’e ekleyin. $manage$ tüm listeleri açar",
+    "placeholders": {
+      "lists": {
+        "content": "$1"
+      },
+      "manage": {
+        "content": "$2"
+      }
+    }
+  },
+  "tourVideoTitle": {
+    "message": "Tek bir video için işlem yapın"
+  },
+  "tourVideoBody": {
+    "message": "Bir videonun üzerine geldiğinizde küçük resminde iki düğme belirir: $watched$ o videoyu, $blacklist$ ise kanalını her yerde gizler. İstemiyor musunuz? $settings$ bölümünde $setting$ seçeneğini açın",
     "placeholders": {
       "watched": {
         "content": "$1"
       },
-      "manage": {
-        "content": "$2"
-      }
-    }
-  },
-  "tourContentTypesTitle": {
-    "message": "Shorts, Mix, Oynatma Listeleri ve Canlılar"
-  },
-  "tourContentTypesDescription": {
-    "message": "Akışınızdan ve arama sonuçlarından Shorts'u, Mix listelerini, normal oynatma listelerini ve canlı yayınları birbirinden bağımsız olarak kaldırın."
-  },
-  "tourViewsDescription": {
-    "message": "Belirli bir popülerlik aralığındaki videoları tutmak için en az görüntülemenin altındaki, en çok görüntülemenin üstündeki veya her ikisini birden gizleyin."
-  },
-  "tourDateDescription": {
-    "message": "Ayarlanabilir bir eşikten daha yeni veya daha eski videoları gizleyin. Yalnızca belirli bir dönemin videolarını tutmak için ikisini birlikte kullanın."
-  },
-  "tourChannelWhitelistDescription": {
-    "message": "Sevdiğiniz kanalları tüm filtrelerden muaf tutun. Mevcut kanalı tek tıkla ekleyin; kanalları kendi sayfasında aramak, kaldırmak veya taşımak için $manage$ düğmesini kullanın.",
-    "placeholders": {
-      "manage": {
-        "content": "$1"
-      }
-    }
-  },
-  "tourChannelBlacklistDescription": {
-    "message": "Whitelist'in tersi: bir kanalı Shorts, Mix, oynatma listeleri ve canlılar dahil her yerde her zaman gizler. Mevcut kanalı tek tıkla ekleyin; listenin tamamını kendi sayfasında görmek için $manage$ düğmesini kullanın.",
-    "placeholders": {
-      "manage": {
-        "content": "$1"
-      }
-    }
-  },
-  "tourTitleWhitelistDescription": {
-    "message": "Videoları kanala göre değil, başlıklarındaki bir kelimeye göre muaf tutun. Başlığında kelimelerinizden biri geçen videolara hiçbir filtre dokunmaz."
-  },
-  "tourTitleBlacklistDescription": {
-    "message": "Title Whitelist'in tersi: başlığında kelimelerinizden biri geçen her videoyu, Whitelist'teki bir kanaldan olsa bile, her yerde her zaman gizler."
-  },
-  "tourExtraSettingsTitle": {
-    "message": "Ek Ayarlar"
-  },
-  "tourExtraSettingsDescription": {
-    "message": "Gelişmiş arayüze geçmek için \"$advanced$\" seçeneğini açın; filtreleme arka planda sürerken bu düğmeyi (ve sayfadaki Whitelist, Blacklist ve $watched$ düğmelerini) kaldırmak için istediğiniz zaman \"$hidecontrols$\" seçeneğini açın.",
-    "placeholders": {
-      "advanced": {
-        "content": "$1"
-      },
-      "hidecontrols": {
+      "blacklist": {
         "content": "$2"
       },
-      "watched": {
+      "setting": {
         "content": "$3"
+      },
+      "settings": {
+        "content": "$4"
       }
     }
+  },
+  "manageAddInvalid_one": {
+    "message": "$count$ tanınmadı",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageAddInvalid_other": {
+    "message": "$count$ tanınmadı",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidShow_one": {
+    "message": "Tanınmayan girişi göster",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidShow_other": {
+    "message": "Tanınmayan $count$ girişi göster",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageInvalidBareWord": {
+    "message": "Kanal değil. Kullanıcı adı için başına @ ekleyin"
+  },
+  "manageInvalidNotYouTube": {
+    "message": "YouTube bağlantısı değil"
+  },
+  "manageInvalidVideoLink": {
+    "message": "Kanal değil, video bağlantısı"
+  },
+  "manageInvalidNotChannel": {
+    "message": "Kanal değil"
+  },
+  "manageInvalidNote": {
+    "message": "Ekledikten sonra düzeltebilmeniz için kutuda kalırlar. Kelimeler bunun yerine $list$ listesine eklenir",
+    "placeholders": {
+      "list": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageCurrentChannelBadge": {
+    "message": "Sekmenizde açık"
+  },
+  "tutorialRestartScheduled": {
+    "message": "Planlandı"
   }
 }

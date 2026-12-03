@@ -89,3 +89,11 @@ function pollUntil(predicate, { timeout = 3000, interval = TIMING.ELEMENT_POLL_I
 
   return { promise, cancel };
 }
+
+function isExtensionContextValid() {
+  try {
+    return !!(chrome.runtime && chrome.runtime.id);
+  } catch (e) {
+    return false;
+  }
+}
