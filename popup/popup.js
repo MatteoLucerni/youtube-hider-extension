@@ -1006,6 +1006,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (listsChanged || settingsChanged) renderLists();
   });
 
+  const embeddedInYouTube = window.top !== window && !isStandalone;
+  const EMBEDDED_MAX_HEIGHT = 640;
+  let lastPostedContentHeight = 0;
+
+  function measureContentHeight() {
+    if (!supportModal.hidden) return EMBEDDED_MAX_HEIGHT;
+    const main = $('panel-main');
+    const active = main.querySelector('.tab-panel:not([hidden])');
+    if (!active) return 0;
+    let bottom = active.getBoundingClientRect().bottom;
+    const last = active.lastElementChild;
+    if (last) {
+      bottom = Math.max(bottom, last.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(last).marginBottom) || 0));
+    }
+    const paddingBottom = parseFloat(getComputedStyle(main).paddingBottom) || 0;
+    return Math.ceil(bottom + main.scrollTop + paddingBottom);
+  }
+
+  function postContentHeight() {
+    if (!embeddedInYouTube) return;
+    const height = measureContentHeight();
+    if (!height || height === lastPostedContentHeight) return;
+    lastPostedContentHeight = height;
+    window.parent.postMessage({ type: 'YH_POPUP_CONTENT_HEIGHT', height }, 'https://www.youtube.com');
+  }
+
+  if (embeddedInYouTube) {
+    const contentObserver = new ResizeObserver(() => postContentHeight());
+    Array.from($('panel').children).forEach(child => contentObserver.observe(child));
+    document.querySelectorAll('.tab-panel').forEach(panel => contentObserver.observe(panel));
+    contentObserver.observe(supportModal);
+    postContentHeight();
+  }
+
   function clearTourHighlight() {
     document.querySelectorAll('.yh-tour-highlight').forEach(el => el.classList.remove('yh-tour-highlight'));
   }
@@ -1021,6 +1055,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const panel = target.closest('.tab-panel');
       const tab = panel && tabs.find(item => item.getAttribute('aria-controls') === panel.id);
       if (tab) selectTab(tab);
+      postContentHeight();
       target.classList.add('yh-tour-highlight');
       target.scrollIntoView({ block: 'nearest' });
       requestAnimationFrame(() => {

@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.0.2
+
+**Fixed**
+
+- The settings menu opened from the gear button on YouTube no longer leaves an empty strip at the bottom: it now fits its content, grows when a filter is opened, and scrolls only when the window is too short
+
 ### Version 4.0.1
 
 **Fixed**

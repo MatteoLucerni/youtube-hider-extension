@@ -1,6 +1,6 @@
 {
   "name": "youtube-hider-extension",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "Chrome extension that hides YouTube videos by view count, upload age and more.",
   "private": true,
   "type": "commonjs",
