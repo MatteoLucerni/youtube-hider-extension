@@ -2,6 +2,7 @@
   const ATTR = 'data-yt-hider-channel-cache';
   const CHANNEL_ID_ATTR = 'data-yt-hider-channelid-cache';
   const MUSIC_ATTR = 'data-yt-hider-music-cache';
+  const PROGRESS_ATTR = 'data-yt-hider-progress-cache';
   const SHORTS_TAB_ATTR = 'data-yt-hider-shorts-tab-titles';
   const cache = {};
   const channelIdCache = {};
@@ -15,6 +16,10 @@
   let cacheDirty = false;
   let channelIdCacheDirty = false;
   let musicCacheDirty = false;
+  const watchProgress = {};
+  const watchProgressOrder = [];
+  const PROGRESS_CACHE_MAX = 2000;
+  let progressCacheDirty = false;
   const shortsTabTitles = [];
   let shortsTabDirty = false;
 
@@ -62,6 +67,30 @@
       musicVideoIds.delete(musicVideoOrder.shift());
     }
     musicCacheDirty = true;
+  }
+
+  function rememberWatchProgress(id, percent) {
+    if (!id || typeof percent !== 'number' || !(percent > 0)) return;
+    const value = Math.min(100, percent);
+    if (watchProgress[id] === value) return;
+    cacheInsert(watchProgress, watchProgressOrder, id, value, PROGRESS_CACHE_MAX);
+    progressCacheDirty = true;
+  }
+
+  function progressFromOverlays(overlays) {
+    if (!Array.isArray(overlays)) return 0;
+    for (const overlay of overlays) {
+      if (!overlay || typeof overlay !== 'object') continue;
+      const resume = overlay.thumbnailOverlayResumePlaybackRenderer;
+      if (resume && typeof resume.percentDurationWatched === 'number' && resume.percentDurationWatched > 0) {
+        return resume.percentDurationWatched;
+      }
+      for (const holder of Object.values(overlay)) {
+        const bar = holder && holder.progressBar && holder.progressBar.thumbnailOverlayProgressBarViewModel;
+        if (bar && typeof bar.startPercent === 'number' && bar.startPercent > 0) return bar.startPercent;
+      }
+    }
+    return 0;
   }
 
   function lockupHasMusicBadge(lockup) {
@@ -264,6 +293,21 @@
       });
     } catch (_) {}
     try {
+      const lockup = node.lockupViewModel;
+      const thumbnail = lockup && lockup.contentImage && lockup.contentImage.thumbnailViewModel;
+      if (lockup && lockup.contentId && thumbnail) {
+        rememberWatchProgress(lockup.contentId, progressFromOverlays(thumbnail.overlays));
+      }
+    } catch (_) {}
+    try {
+      ['videoRenderer', 'compactVideoRenderer', 'gridVideoRenderer'].forEach(key => {
+        const renderer = node[key];
+        if (renderer && renderer.videoId) {
+          rememberWatchProgress(renderer.videoId, progressFromOverlays(renderer.thumbnailOverlays));
+        }
+      });
+    } catch (_) {}
+    try {
       const id = node.lockupViewModel && node.lockupViewModel.contentId;
       if (id && !cache[id]) {
         const handle = handleFromLockup(node.lockupViewModel);
@@ -329,11 +373,11 @@
 
   let flushScheduled = false;
   function flush() {
-    if (flushScheduled || (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty)) return;
+    if (flushScheduled || (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty && !progressCacheDirty)) return;
     flushScheduled = true;
     Promise.resolve().then(() => {
       flushScheduled = false;
-      if (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty) return;
+      if (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty && !progressCacheDirty) return;
       try {
         const root = document.documentElement;
         if (!root) return;
@@ -348,6 +392,10 @@
         if (musicCacheDirty) {
           musicCacheDirty = false;
           root.setAttribute(MUSIC_ATTR, JSON.stringify(musicVideoOrder));
+        }
+        if (progressCacheDirty) {
+          progressCacheDirty = false;
+          root.setAttribute(PROGRESS_ATTR, JSON.stringify(watchProgress));
         }
         if (shortsTabDirty) {
           shortsTabDirty = false;
