@@ -226,6 +226,10 @@ async function init() {
     characterData: true,
   });
 
+  readChannelCacheFromDOM();
+  readChannelIdentityCacheFromDOM();
+  readWatchProgressCacheFromDOM();
+
   logger.log('MutationObserver started');
 
   document.addEventListener('visibilitychange', onVisibilityChange);
