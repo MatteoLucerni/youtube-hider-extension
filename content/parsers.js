@@ -1990,6 +1990,24 @@ function readChannelIdentityCacheFromDOM() {
   }
 }
 
+const YT_HIDER_SHORTS_TAB_ATTR = 'data-yt-hider-shorts-tab-titles';
+
+function readShortsTabTitlesFromDOM() {
+  const titles = new Set(['Shorts']);
+  try {
+    const root = document.documentElement;
+    const raw = root && root.getAttribute(YT_HIDER_SHORTS_TAB_ATTR);
+    if (!raw) return titles;
+    const data = JSON.parse(raw);
+    if (Array.isArray(data)) {
+      data.forEach(title => {
+        if (typeof title === 'string' && title) titles.add(title);
+      });
+    }
+  } catch (_) {}
+  return titles;
+}
+
 let ytMusicVideoIds = new Set();
 const YT_HIDER_MUSIC_CACHE_ATTR = 'data-yt-hider-music-cache';
 
