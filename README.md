@@ -38,13 +38,13 @@ The popup is split into three tabs: **Filters**, **Lists** and **Settings**. A b
 
 ### Hide Watched Videos
 
-Hide videos you've already watched from Home, Channel pages, Subscriptions, Search results and Related videos. Set a custom threshold (1-100%) to define how much you need to have watched before a video is hidden.
+Hide videos you've already watched from Home, Channel pages, Subscriptions, Search results and Related videos. Set a custom threshold (1-100%) to define how much you need to have watched before a video is hidden. The watched progress is read from YouTube's own page data as well as from the red progress bar, so a watched video is hidden even when its card shows no bar. Nothing can be detected while your YouTube watch history is paused, because YouTube then does not send this information.
 
 Turn on **Keep music visible** in the same filter to leave the songs you have already listened to on the page, so you can play them again. A video counts as a song when YouTube itself labels it as music, which is a label on the video rather than on the channel. The switch is off by default, applies only to this filter, and never brings back a video you marked as watched by hand.
 
 ### Mark as Watched
 
-YouTube does not always show a progress bar on a video you already watched, and it never shows one for a video you watched on another account. Hover the video and click **Watched**, next to **Blacklist** at the top of the thumbnail, to hide it the same way. The button runs a 3-second countdown with **Undo** before anything is hidden, and you can move straight on to the next video: every countdown runs on its own.
+YouTube knows nothing about a video you watched on another account or while your watch history was paused, so it shows no progress for it. Hover the video and click **Watched**, next to **Blacklist** at the top of the thumbnail, to hide it the same way. The button runs a 3-second countdown with **Undo** before anything is hidden, and you can move straight on to the next video: every countdown runs on its own.
 
 - Marked videos follow the **Watched videos** filter: they are hidden only where that filter is on for the page, and the **Watched** button only appears there
 - A marked video stays hidden even when its channel or title is whitelisted, since marking it is a choice about that one video

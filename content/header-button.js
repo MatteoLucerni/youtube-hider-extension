@@ -5,6 +5,8 @@ let headerDropdownShadow = null;
 let headerDropdownOpen = false;
 let headerDropdownResizeHandler = null;
 let headerDropdownReadyPromise = null;
+let headerDropdownContentHeight = 0;
+let headerDropdownMessageHandler = null;
 
 function getHeaderButtonCSS() {
   return `
@@ -160,7 +162,8 @@ function positionHeaderDropdown(card) {
 
   const top = rect.bottom + GAP;
   const spaceBelow = vh - top - EDGE_PAD;
-  const height = Math.max(1, Math.min(MAX_HEIGHT, spaceBelow));
+  const fitHeight = headerDropdownContentHeight > 0 ? headerDropdownContentHeight : MAX_HEIGHT;
+  const height = Math.max(1, Math.min(MAX_HEIGHT, spaceBelow, fitHeight));
 
   Object.assign(card.style, {
     left: left + 'px',
@@ -174,6 +177,22 @@ function onHeaderDropdownResize() {
   if (!headerDropdownOpen || !headerDropdownShadow) return;
   const card = headerDropdownShadow.querySelector('.yh-dropdown-card');
   if (card) positionHeaderDropdown(card);
+}
+
+function onHeaderDropdownMessage(event) {
+  if (!headerDropdownOpen || !headerDropdownShadow) return;
+  const iframe = headerDropdownShadow.querySelector('.yh-dropdown-iframe');
+  if (!iframe || event.source !== iframe.contentWindow) return;
+  const data = event.data;
+  if (!data || data.type !== 'YH_POPUP_CONTENT_HEIGHT') return;
+  const height = Number(data.height);
+  if (!Number.isFinite(height) || height <= 0) return;
+  headerDropdownContentHeight = Math.ceil(height);
+  const card = headerDropdownShadow.querySelector('.yh-dropdown-card');
+  if (card) {
+    positionHeaderDropdown(card);
+    card.style.visibility = '';
+  }
 }
 
 function sendMessageToHeaderDropdown(message) {
@@ -239,6 +258,8 @@ function openHeaderDropdown() {
 
   const card = document.createElement('div');
   card.className = 'yh-dropdown-card';
+  card.style.visibility = 'hidden';
+  headerDropdownContentHeight = 0;
 
   const iframe = document.createElement('iframe');
   iframe.className = 'yh-dropdown-iframe';
@@ -254,10 +275,15 @@ function openHeaderDropdown() {
   headerDropdownReadyPromise = new Promise(resolve => {
     iframe.addEventListener(
       'load',
-      () => requestAnimationFrame(() => resolve()),
+      () => requestAnimationFrame(() => {
+        card.style.visibility = '';
+        resolve();
+      }),
       { once: true },
     );
   });
+  headerDropdownMessageHandler = onHeaderDropdownMessage;
+  window.addEventListener('message', headerDropdownMessageHandler);
   iframe.src = chrome.runtime.getURL('popup/popup.html');
 
   document.addEventListener('click', onHeaderDocumentClick);
@@ -280,6 +306,11 @@ function closeHeaderDropdown() {
     window.removeEventListener('resize', headerDropdownResizeHandler);
     headerDropdownResizeHandler = null;
   }
+  if (headerDropdownMessageHandler) {
+    window.removeEventListener('message', headerDropdownMessageHandler);
+    headerDropdownMessageHandler = null;
+  }
+  headerDropdownContentHeight = 0;
 
   if (headerDropdownHost) {
     headerDropdownHost.remove();
