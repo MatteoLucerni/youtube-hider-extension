@@ -1990,6 +1990,24 @@ function readChannelIdentityCacheFromDOM() {
   }
 }
 
+const YT_HIDER_SHORTS_TAB_ATTR = 'data-yt-hider-shorts-tab-titles';
+
+function readShortsTabTitlesFromDOM() {
+  const titles = new Set(['Shorts']);
+  try {
+    const root = document.documentElement;
+    const raw = root && root.getAttribute(YT_HIDER_SHORTS_TAB_ATTR);
+    if (!raw) return titles;
+    const data = JSON.parse(raw);
+    if (Array.isArray(data)) {
+      data.forEach(title => {
+        if (typeof title === 'string' && title) titles.add(title);
+      });
+    }
+  } catch (_) {}
+  return titles;
+}
+
 let ytMusicVideoIds = new Set();
 const YT_HIDER_MUSIC_CACHE_ATTR = 'data-yt-hider-music-cache';
 
@@ -2012,6 +2030,45 @@ function readMusicCacheFromDOM() {
 
 function isMusicVideo(videoId) {
   return !!videoId && ytMusicVideoIds.has(videoId);
+}
+
+let ytWatchProgress = {};
+const YT_HIDER_PROGRESS_CACHE_ATTR = 'data-yt-hider-progress-cache';
+
+function parseWatchProgressCache(raw) {
+  if (!raw) return {};
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (_) {
+    return {};
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
+  const result = {};
+  for (const key of Object.keys(data)) {
+    const percent = data[key];
+    if (!VIDEO_ID_PATTERN.test(key)) continue;
+    if (typeof percent !== 'number' || !(percent > 0)) continue;
+    result[key] = Math.min(100, percent);
+  }
+  return result;
+}
+
+function readWatchProgressCacheFromDOM() {
+  try {
+    const root = document.documentElement;
+    if (!root) return;
+    ytWatchProgress = parseWatchProgressCache(root.getAttribute(YT_HIDER_PROGRESS_CACHE_ATTR));
+  } catch (_) {}
+}
+
+function hasCachedWatchProgress() {
+  for (const _ in ytWatchProgress) return true;
+  return false;
+}
+
+function getCachedWatchProgress(videoId) {
+  return (videoId && ytWatchProgress[videoId]) || 0;
 }
 
 function resolveChannelIdentity(channel) {
@@ -2115,5 +2172,6 @@ if (typeof module !== 'undefined' && module.exports) {
     extractNumberAndSuffix,
     extractUploadAgeDays,
     resolveUploadAgeFromSpans,
+    parseWatchProgressCache,
   };
 }

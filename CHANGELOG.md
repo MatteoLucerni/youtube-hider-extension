@@ -1,5 +1,18 @@
 # Changelog
 
+### Version 4.0.2
+
+**Fixed**
+
+- **Hide Watched Videos no longer depends only on the red progress bar being drawn.** YouTube sends how much of each video you watched together with the page, and the extension now reads it from there too. A watched video whose card shows no progress bar, because YouTube draws it late or another extension or browser removes it, is hidden as well. Nothing changes for videos that show their bar. Videos still cannot be detected while your YouTube watch history is paused, because YouTube then does not send this information at all
+- The settings menu opened from the gear button on YouTube no longer leaves an empty strip at the bottom: it now fits its content, grows when a filter is opened, and scrolls only when the window is too short
+
+### Version 4.0.1
+
+**Fixed**
+
+- With Hide Shorts on, the Shorts tab of a channel page stayed visible in languages where YouTube does not call it "Shorts", such as Italian, and opening it showed an empty page. The tab is now hidden in every language
+
 ### Version 4.0.0
 
 **Changed**

@@ -699,6 +699,9 @@ function hasHiddenMusicVideo(videoIds) {
   ).some(el => ids.has(extractVideoIdFromContainer(el)));
 }
 
+const WATCHED_PROGRESS_BAR_SELECTOR =
+  'ytd-thumbnail-overlay-resume-playback-renderer #progress, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment, .ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress, ytm-thumbnail-overlay-resume-playback-renderer .thumbnail-overlay-resume-playback-progress';
+
 function hideWatched(pathname) {
   const { hideThreshold } = prefs;
 
@@ -707,9 +710,7 @@ function hideWatched(pathname) {
   hideMarkedWatched();
 
   document
-    .querySelectorAll(
-      'ytd-thumbnail-overlay-resume-playback-renderer #progress, .ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment, .ytwThumbnailOverlayResumePlaybackRendererThumbnailOverlayResumePlaybackProgress, ytm-thumbnail-overlay-resume-playback-renderer .thumbnail-overlay-resume-playback-progress',
-    )
+    .querySelectorAll(WATCHED_PROGRESS_BAR_SELECTOR)
     .forEach(bar => {
       if (
         bar.classList.contains(
@@ -735,6 +736,27 @@ function hideWatched(pathname) {
 
       applyFilter(item, 'reasonAlreadyWatched');
     });
+
+  hideWatchedFromCachedProgress(hideThreshold);
+}
+
+function hideWatchedFromCachedProgress(hideThreshold) {
+  if (!hasCachedWatchProgress()) return;
+  const selectors = getVideoContainerSelectors();
+  const seen = new Set();
+
+  document.querySelectorAll(selectors).forEach(node => {
+    const container = findOutermostMatch(node, selectors);
+    if (!container || seen.has(container)) return;
+    seen.add(container);
+
+    if (container.querySelector(WATCHED_PROGRESS_BAR_SELECTOR)) return;
+    const videoId = extractVideoIdFromContainer(container);
+    if (getCachedWatchProgress(videoId) <= hideThreshold) return;
+    if (isKeptAsMusic(container)) return;
+
+    applyFilter(container, 'reasonAlreadyWatched');
+  });
 }
 
 
@@ -1022,6 +1044,17 @@ function hideShorts() {
     .forEach(link => {
       forceHide(link);
     });
+
+  if (isChannelPagePath(window.location.pathname)) {
+    const shortsTabTitles = readShortsTabTitlesFromDOM();
+    document
+      .querySelectorAll('yt-tab-group-shape yt-tab-shape[tab-title]')
+      .forEach(tab => {
+        if (shortsTabTitles.has(tab.getAttribute('tab-title').trim())) {
+          forceHide(tab);
+        }
+      });
+  }
 
   document.querySelectorAll('grid-shelf-view-model').forEach(node => {
     if (
