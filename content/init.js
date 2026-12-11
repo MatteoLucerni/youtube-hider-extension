@@ -218,6 +218,7 @@ async function init() {
       YT_HIDER_CHANNELID_CACHE_ATTR,
       YT_HIDER_MUSIC_CACHE_ATTR,
       YT_HIDER_SHORTS_TAB_ATTR,
+      YT_HIDER_PROGRESS_CACHE_ATTR,
     ],
   });
   observer.observe(document.body, {
