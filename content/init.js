@@ -210,6 +210,7 @@ async function init() {
       YT_HIDER_CACHE_ATTR,
       YT_HIDER_CHANNELID_CACHE_ATTR,
       YT_HIDER_MUSIC_CACHE_ATTR,
+      YT_HIDER_SHORTS_TAB_ATTR,
     ],
   });
   observer.observe(document.body, {

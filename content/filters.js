@@ -1023,6 +1023,17 @@ function hideShorts() {
       forceHide(link);
     });
 
+  if (isChannelPagePath(window.location.pathname)) {
+    const shortsTabTitles = readShortsTabTitlesFromDOM();
+    document
+      .querySelectorAll('yt-tab-group-shape yt-tab-shape[tab-title]')
+      .forEach(tab => {
+        if (shortsTabTitles.has(tab.getAttribute('tab-title').trim())) {
+          forceHide(tab);
+        }
+      });
+  }
+
   document.querySelectorAll('grid-shelf-view-model').forEach(node => {
     if (
       node.querySelector(

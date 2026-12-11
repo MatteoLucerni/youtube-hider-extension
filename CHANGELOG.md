@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.0.1
+
+**Fixed**
+
+- With Hide Shorts on, the Shorts tab of a channel page stayed visible in languages where YouTube does not call it "Shorts", such as Italian, and opening it showed an empty page. The tab is now hidden in every language
+
 ### Version 4.0.0
 
 **Changed**

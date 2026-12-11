@@ -2,6 +2,7 @@
   const ATTR = 'data-yt-hider-channel-cache';
   const CHANNEL_ID_ATTR = 'data-yt-hider-channelid-cache';
   const MUSIC_ATTR = 'data-yt-hider-music-cache';
+  const SHORTS_TAB_ATTR = 'data-yt-hider-shorts-tab-titles';
   const cache = {};
   const channelIdCache = {};
   const videoCacheOrder = [];
@@ -14,6 +15,8 @@
   let cacheDirty = false;
   let channelIdCacheDirty = false;
   let musicCacheDirty = false;
+  const shortsTabTitles = [];
+  let shortsTabDirty = false;
 
   function cacheInsert(store, order, key, value, max) {
     if (!(key in store)) {
@@ -38,6 +41,17 @@
       cacheInsert(channelIdCache, channelIdCacheOrder, key, handle, CHANNEL_ID_CACHE_MAX);
       channelIdCacheDirty = true;
     }
+  }
+
+  function rememberShortsTab(tab) {
+    const url = tab && tab.endpoint && tab.endpoint.commandMetadata &&
+      tab.endpoint.commandMetadata.webCommandMetadata &&
+      tab.endpoint.commandMetadata.webCommandMetadata.url;
+    if (typeof url !== 'string' || !/\/shorts\/?$/.test(url.split(/[?#]/)[0])) return;
+    const title = typeof tab.title === 'string' ? tab.title.trim() : '';
+    if (!title || shortsTabTitles.includes(title)) return;
+    shortsTabTitles.push(title);
+    shortsTabDirty = true;
   }
 
   function rememberMusicVideo(id) {
@@ -237,6 +251,9 @@
       }
     } catch (_) {}
     try {
+      if (node.tabRenderer) rememberShortsTab(node.tabRenderer);
+    } catch (_) {}
+    try {
       const lockup = node.lockupViewModel;
       if (lockup && lockup.contentId && lockupHasMusicBadge(lockup)) rememberMusicVideo(lockup.contentId);
     } catch (_) {}
@@ -312,11 +329,11 @@
 
   let flushScheduled = false;
   function flush() {
-    if (flushScheduled || (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty)) return;
+    if (flushScheduled || (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty)) return;
     flushScheduled = true;
     Promise.resolve().then(() => {
       flushScheduled = false;
-      if (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty) return;
+      if (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty) return;
       try {
         const root = document.documentElement;
         if (!root) return;
@@ -331,6 +348,10 @@
         if (musicCacheDirty) {
           musicCacheDirty = false;
           root.setAttribute(MUSIC_ATTR, JSON.stringify(musicVideoOrder));
+        }
+        if (shortsTabDirty) {
+          shortsTabDirty = false;
+          root.setAttribute(SHORTS_TAB_ATTR, JSON.stringify(shortsTabTitles));
         }
       } catch (_) {}
     });
