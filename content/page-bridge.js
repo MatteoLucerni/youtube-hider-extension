@@ -373,11 +373,11 @@
 
   let flushScheduled = false;
   function flush() {
-    if (flushScheduled || (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty)) return;
+    if (flushScheduled || (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty && !progressCacheDirty)) return;
     flushScheduled = true;
     Promise.resolve().then(() => {
       flushScheduled = false;
-      if (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty) return;
+      if (!cacheDirty && !channelIdCacheDirty && !musicCacheDirty && !shortsTabDirty && !progressCacheDirty) return;
       try {
         const root = document.documentElement;
         if (!root) return;
