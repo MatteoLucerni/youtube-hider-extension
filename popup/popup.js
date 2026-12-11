@@ -1015,11 +1015,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const main = $('panel-main');
     const active = main.querySelector('.tab-panel:not([hidden])');
     if (!active) return 0;
-    let bottom = active.getBoundingClientRect().bottom;
-    const last = active.lastElementChild;
-    if (last) {
-      bottom = Math.max(bottom, last.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(last).marginBottom) || 0));
-    }
+    const previousMinHeight = active.style.minHeight;
+    active.style.minHeight = '0px';
+    const bottom = active.getBoundingClientRect().bottom;
+    active.style.minHeight = previousMinHeight;
     const paddingBottom = parseFloat(getComputedStyle(main).paddingBottom) || 0;
     return Math.ceil(bottom + main.scrollTop + paddingBottom);
   }
