@@ -2032,6 +2032,45 @@ function isMusicVideo(videoId) {
   return !!videoId && ytMusicVideoIds.has(videoId);
 }
 
+let ytWatchProgress = {};
+const YT_HIDER_PROGRESS_CACHE_ATTR = 'data-yt-hider-progress-cache';
+
+function parseWatchProgressCache(raw) {
+  if (!raw) return {};
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (_) {
+    return {};
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
+  const result = {};
+  for (const key of Object.keys(data)) {
+    const percent = data[key];
+    if (!VIDEO_ID_PATTERN.test(key)) continue;
+    if (typeof percent !== 'number' || !(percent > 0)) continue;
+    result[key] = Math.min(100, percent);
+  }
+  return result;
+}
+
+function readWatchProgressCacheFromDOM() {
+  try {
+    const root = document.documentElement;
+    if (!root) return;
+    ytWatchProgress = parseWatchProgressCache(root.getAttribute(YT_HIDER_PROGRESS_CACHE_ATTR));
+  } catch (_) {}
+}
+
+function hasCachedWatchProgress() {
+  for (const _ in ytWatchProgress) return true;
+  return false;
+}
+
+function getCachedWatchProgress(videoId) {
+  return (videoId && ytWatchProgress[videoId]) || 0;
+}
+
 function resolveChannelIdentity(channel) {
   if (!channel) return channel;
   if (Array.isArray(channel)) return channel.map(c => ytChannelIdentityCache[c] || c);
@@ -2133,5 +2172,6 @@ if (typeof module !== 'undefined' && module.exports) {
     extractNumberAndSuffix,
     extractUploadAgeDays,
     resolveUploadAgeFromSpans,
+    parseWatchProgressCache,
   };
 }

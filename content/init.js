@@ -175,7 +175,13 @@ function onMutations(mutations) {
       m.type === 'attributes' &&
       m.attributeName === YT_HIDER_MUSIC_CACHE_ATTR,
   );
+  const progressCacheChanged = mutations.some(
+    m =>
+      m.type === 'attributes' &&
+      m.attributeName === YT_HIDER_PROGRESS_CACHE_ATTR,
+  );
   if (cacheChanged) readChannelCacheFromDOM();
+  if (progressCacheChanged) readWatchProgressCacheFromDOM();
   if (channelIdCacheChanged) readChannelIdentityCacheFromDOM();
   if (musicCacheChanged && hasHiddenMusicVideo(readMusicCacheFromDOM())) {
     resetAppliedFilters();
@@ -201,6 +207,7 @@ async function init() {
   readChannelCacheFromDOM();
   readChannelIdentityCacheFromDOM();
   readMusicCacheFromDOM();
+  readWatchProgressCacheFromDOM();
   await startHiding(currentPath);
 
   const observer = new MutationObserver(onMutations);

@@ -8,6 +8,7 @@ const {
   extractViewCount,
   extractUploadAgeDays,
   resolveUploadAgeFromSpans,
+  parseWatchProgressCache,
 } = require('../content/parsers.js');
 
 // resolveUploadAgeFromSpans reads span.textContent, so plain objects suffice.
@@ -349,4 +350,21 @@ test('extractVideoIdFromHref: rejects links that do not point to one video (2026
   assert.equal(extractVideoIdFromHref('/watch?v=RDATfcbG9maQ'), null);
   assert.equal(extractVideoIdFromHref(''), null);
   assert.equal(extractVideoIdFromHref(null), null);
+});
+
+test('parseWatchProgressCache: keeps the watched percentages page-bridge.js publishes (2026-12-11, startPercent 26 on Home, percentDurationWatched 72 on /results)', () => {
+  assert.deepEqual(
+    parseWatchProgressCache('{"DxLLvVy_Sn8":26,"fomI1hQJmgI":72}'),
+    { DxLLvVy_Sn8: 26, fomI1hQJmgI: 72 },
+  );
+});
+
+test('parseWatchProgressCache: drops playlist ids, zero, non-numeric and malformed values', () => {
+  assert.deepEqual(
+    parseWatchProgressCache('{"PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG":50,"DxLLvVy_Sn8":0,"fomI1hQJmgI":"72","RLv6Hl67I7Y":140}'),
+    { RLv6Hl67I7Y: 100 },
+  );
+  assert.deepEqual(parseWatchProgressCache('not json'), {});
+  assert.deepEqual(parseWatchProgressCache('["DxLLvVy_Sn8"]'), {});
+  assert.deepEqual(parseWatchProgressCache(null), {});
 });
