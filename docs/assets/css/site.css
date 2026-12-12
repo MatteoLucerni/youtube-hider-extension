@@ -1155,8 +1155,10 @@ strong {
   display: grid;
   justify-items: center;
   gap: 10px;
+  min-width: 0;
   padding: 8px 16px;
   text-align: center;
+  container-type: inline-size;
 }
 
 .stat-item + .stat-item {
@@ -1167,8 +1169,11 @@ strong {
   display: inline-flex;
   align-items: center;
   min-height: 1em;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 1.6rem + 4vw, 5.2rem);
+  font-size: min(clamp(2.8rem, 1.6rem + 4vw, 5.2rem), 28cqi);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.05em;
