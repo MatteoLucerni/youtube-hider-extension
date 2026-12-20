@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.1.0
+
+**Added**
+
+- **Hide Lives now also hides past live streams**, the videos YouTube labels "Streamed 3 days ago", on every page where it already hides streams that are live right now. They are recognized in all 80 YouTube interface languages, from the label YouTube itself shows ("Trasmesso in streaming", "gestreamt", "直播时间", ...). In Dim mode their badge reads "Past live stream". Requested in issue #53
+
 ### Version 4.0.3
 
 **Fixed**

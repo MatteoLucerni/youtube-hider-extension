@@ -969,6 +969,9 @@
   "reasonLiveStream": {
     "message": "Canlı yayın"
   },
+  "reasonPastLiveStream": {
+    "message": "Sona ermiş canlı yayın"
+  },
   "reasonBlacklistedChannel": {
     "message": "Blacklist'teki kanal"
   },

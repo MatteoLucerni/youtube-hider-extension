@@ -6,7 +6,7 @@ Remova automaticamente os vídeos assistidos, filtre por visualizações ou data
 ✔ Gerencie seus vídeos marcados em uma página própria: pesquise, remova, desfaça, exporte e importe
 ✔ Filtre vídeos pelo número de visualizações: poucas demais, muitas demais, ou ambos
 ✔ Oculte pela data de envio: remova vídeos recentes demais, antigos demais, ou ambos
-✔ Remova Shorts, Mixes, playlists e lives
+✔ Remova Shorts, Mixes, playlists e lives, inclusive as que já terminaram, em qualquer idioma do YouTube
 ✔ Coloque canais ou palavras do título na Whitelist para livrá-los de todos os filtros
 ✔ Coloque canais ou palavras do título na Blacklist para ocultá-los sempre
 ✔ Escolha entre ocultar totalmente o conteúdo filtrado ou esmaecê-lo com uma camada que mostra o motivo do filtro
