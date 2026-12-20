@@ -19,6 +19,7 @@
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/ebpikpmmnpjmlcpanakfcgchkdjaanmm?utm_source=item-share-cb">Chrome Web Store</a> &middot;
   <a href="https://youtubehider.com/">Website</a> &middot;
+  <a href="https://youtubehider.com/#demo">Demo Video</a> &middot;
   <a href="https://forms.gle/oAqtSjQHQeEp9TFKA">Request a Feature</a> &middot;
   <a href="https://forms.gle/oAqtSjQHQeEp9TFKA">Report a Bug</a> &middot;
   <a href="https://ko-fi.com/D5Y424F3EB">Support on Ko-fi</a>
@@ -187,6 +188,19 @@ This creates a zip file in `dist/` containing only the files needed by the exten
 
 ---
 
+## Demo Video
+
+The demo video on [youtubehider.com](https://youtubehider.com/#demo) is generated, not edited by hand. Regenerate it whenever the popup or the Manage page changes in a way the video shows:
+
+```bash
+npm install
+npm run video
+```
+
+It records the real extension in Chromium, adds the callouts, a voiceover and background music, and writes `docs/assets/video/demo.mp4` and its poster. The voice is [Kokoro](https://github.com/hexgrad/kokoro), an open source text-to-speech model that runs offline, and the music is synthesized by the script, so nothing in the video needs a license. It needs ffmpeg on `PATH` and Python 3; the first run downloads the voice model into `.cache/demo-video/`. The opening before and after comes from `store-listing/screenshots/2-before-after.png`, so run `npm run screenshots:store` first when that image is out of date.
+
+---
+
 ## Project Structure
 
 ```
@@ -221,6 +235,12 @@ youtube-hider-extension
 │   ├── manage.html        Manage page for all five lists, opened in a tab
 │   ├── manage.js          Manage page logic: tabs, add, search, select, undo, sync status, export, import
 │   └── manage.css         Manage page styles
+├── tools/
+│   ├── generate-demo-video.js    Demo video generator (npm run video)
+│   ├── demo-video-tts.py         Voiceover with Kokoro, run by the generator
+│   ├── demo-video-music.js       Synthesized background music
+│   └── generate-*-screenshots.js Popup, site and store screenshots (npm run screenshots, screenshots:store)
+├── docs/                  youtubehider.com website, including the demo video in assets/video/
 ├── tests/
 │   ├── parsers.test.js           Parser regression tests
 │   ├── channel-list-sync.test.js List sync encoding (v1 and v2), chunking, capacity and merge tests
