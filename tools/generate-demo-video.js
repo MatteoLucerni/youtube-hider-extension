@@ -264,7 +264,7 @@ function installSlowMotion(scale) {
   window.setTimeout = (callback, delay, ...args) => realSetTimeout(callback, (Number(delay) || 0) * scale, ...args);
   window.setInterval = (callback, delay, ...args) => realSetInterval(callback, (Number(delay) || 0) * scale, ...args);
   const realFrame = window.requestAnimationFrame.bind(window);
-  window.requestAnimationFrame = callback => realFrame(time => callback(virtual(time)));
+  window.requestAnimationFrame = callback => realFrame(() => callback(performance.now()));
 }
 
 function pause(page, milliseconds) {
@@ -400,8 +400,8 @@ window.__playHook = wipeAt => {
   const afterLabel = document.querySelector('.after-label');
   const width = document.querySelector('.frame').clientWidth;
   const start = performance.now();
-  const tick = now => {
-    const t = (now - start) / 1000;
+  const tick = () => {
+    const t = (performance.now() - start) / 1000;
     const p = ease(Math.min(Math.max((t - wipeAt) / 1.4, 0), 1));
     after.style.clipPath = 'inset(0 ' + (100 - p * 100) + '% 0 0)';
     edge.style.left = p * width - 1 + 'px';
@@ -516,8 +516,8 @@ async function recordPopup(context, extensionId, durations) {
     const from = scroller.scrollTop;
     const to = from + box.top + box.height / 2 - (area.top + area.height / 2);
     const start = performance.now();
-    const step = time => {
-      const progress = Math.min(1, (time - start) / 500);
+    const step = () => {
+      const progress = Math.min(1, (performance.now() - start) / 500);
       const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
       scroller.scrollTop = from + (to - from) * eased;
       if (progress < 1) requestAnimationFrame(step);
