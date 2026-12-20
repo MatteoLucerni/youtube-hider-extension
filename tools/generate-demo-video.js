@@ -267,6 +267,7 @@ function createRecorder(page, name) {
             .send('Page.captureScreenshot', {
               format: 'jpeg',
               quality: 90,
+              optimizeForSpeed: true,
               clip: { x: 0, y: 0, width: VIEWPORT.width, height: VIEWPORT.height, scale: SCALE },
             })
             .catch(() => null);
@@ -311,11 +312,28 @@ async function center(page, selector) {
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
 
+const pointerPositions = new WeakMap();
+
+async function glide(page, x, y, duration = 600) {
+  const from = pointerPositions.get(page) || { x, y };
+  const startedAt = Date.now();
+  for (;;) {
+    const progress = Math.min(1, (Date.now() - startedAt) / duration);
+    const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+    await page.mouse.move(from.x + (x - from.x) * eased, from.y + (y - from.y) * eased);
+    if (progress === 1) break;
+    await page.waitForTimeout(8);
+  }
+  pointerPositions.set(page, { x, y });
+}
+
 async function clickAt(page, selector, dx = 0) {
   const point = await center(page, selector);
-  await page.mouse.move(point.x + dx, point.y, { steps: 26 });
+  await glide(page, point.x + dx, point.y);
   await page.waitForTimeout(160);
-  await page.click(selector);
+  await page.mouse.down();
+  await page.waitForTimeout(70);
+  await page.mouse.up();
 }
 
 async function waitForLine(recorder, page, durations, startedAt, line, tail = 0.45) {
@@ -409,6 +427,7 @@ async function recordPopup(context, extensionId, durations) {
   await page.addStyleTag({ content: POPUP_STAGE_CSS });
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(900, 520);
+  pointerPositions.set(page, { x: 900, y: 520 });
   await page.waitForTimeout(900);
 
   const callout = options => page.evaluate(o => window.__demoCallout(o), options);
@@ -428,10 +447,10 @@ async function recordPopup(context, extensionId, durations) {
   const slider = await page.locator('#perc-hide').boundingBox();
   const sliderX = value => slider.x + 8 + ((slider.width - 16) * (value - 1)) / 99;
   const sliderY = slider.y + slider.height / 2;
-  await page.mouse.move(sliderX(20), sliderY, { steps: 22 });
+  await glide(page, sliderX(20), sliderY);
   await page.mouse.down();
-  await page.mouse.move(sliderX(65), sliderY, { steps: 34 });
-  await page.mouse.move(sliderX(60), sliderY, { steps: 10 });
+  await glide(page, sliderX(65), sliderY, 900);
+  await glide(page, sliderX(60), sliderY, 300);
   await page.mouse.up();
   await waitForLine(recorder, page, durations, started, 'watched');
 
@@ -448,10 +467,10 @@ async function recordPopup(context, extensionId, durations) {
   const viewsValue = Number(await page.inputValue('#views-hide'));
   const viewsX = index => views.x + 8 + ((views.width - 16) * index) / viewsMax;
   const viewsY = views.y + views.height / 2;
-  await page.mouse.move(viewsX(viewsValue), viewsY, { steps: 22 });
+  await glide(page, viewsX(viewsValue), viewsY);
   await page.mouse.down();
-  await page.mouse.move(viewsX(viewsValue + 6), viewsY, { steps: 30 });
-  await page.mouse.move(viewsX(viewsValue + 5), viewsY, { steps: 8 });
+  await glide(page, viewsX(viewsValue + 6), viewsY, 900);
+  await glide(page, viewsX(viewsValue + 5), viewsY, 300);
   await page.mouse.up();
   await waitForLine(recorder, page, durations, started, 'views');
 
@@ -494,6 +513,7 @@ async function recordManager(context, extensionId, durations) {
   await page.waitForSelector('#panel-channel-whitelist .item-row');
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(980, 540);
+  pointerPositions.set(page, { x: 980, y: 540 });
   await page.waitForTimeout(900);
 
   const callout = options => page.evaluate(o => window.__demoCallout(o), options);
