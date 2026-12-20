@@ -4,7 +4,7 @@
 
 **Changed**
 
-- The demo video on youtubehider.com is new. The old one showed an outdated version of the extension and could not be kept up to date, so it was replaced by a short tour of the filters and the lists with a voiceover, recorded from the extension itself by `npm run video` so it can be regenerated whenever the menu changes. It is served from the site instead of YouTube, so nothing loads from YouTube when you play it
+- The demo video on youtubehider.com is new. The old one showed an outdated version of the extension and could not be kept up to date, so it was replaced by a 45-second video that opens on the same YouTube Home page before and after turning the extension on, then shows the main filters and lists with a voiceover and on-screen captions, recorded from the extension itself by `npm run video` so it can be regenerated whenever the menu changes. It is served from the site instead of YouTube, so nothing loads from YouTube when you play it
 
 ### Version 4.1.0
 

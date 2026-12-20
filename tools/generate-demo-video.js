@@ -17,6 +17,9 @@ const PROFILE_DIR = path.join(os.tmpdir(), `yt-hider-demo-video-${Date.now()}`);
 const LOGO_PATH = path.join(EXTENSION_PATH, 'assets', 'icons', 'youtube-hider-logo.png');
 const INTER_FONT_PATH = path.join(EXTENSION_PATH, 'docs', 'assets', 'fonts', 'inter-latin.woff2');
 const DISPLAY_FONT_PATH = path.join(EXTENSION_PATH, 'docs', 'assets', 'fonts', 'space-grotesk-700-latin.woff2');
+const BEFORE_AFTER_PATH = path.join(EXTENSION_PATH, 'store-listing', 'screenshots', '2-before-after.png');
+const BEFORE_PANEL = { x: 48, y: 190, width: 576, height: 590 };
+const AFTER_PANEL = { x: 656, y: 190, width: 576, height: 590 };
 
 const KOKORO_MODEL_URL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx';
 const KOKORO_VOICES_URL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin';
@@ -31,9 +34,9 @@ const CALLOUT_X = 560;
 const POPUP_SAMPLE_CONTEXT = { page: 'home', channel: '/@harborlightsound', activeFilters: 6 };
 
 const NARRATION = {
-  intro: 'This is YouTube Hider. It cleans up your YouTube feed, so you only see the videos you actually want to watch.',
+  hook: 'Is your YouTube feed full of Shorts and videos you have already seen? YouTube Hider cleans it up, so you only see what you want to watch.',
   watched: 'Turn on Watched videos, and everything you have already seen disappears. Drag the slider to decide how much counts as watched.',
-  pages: 'Then choose where each filter works: Home, Subscriptions, Search, channel pages, or the sidebar next to a video.',
+  views: 'Skip videos with too few views, or too many, with the View count filter.',
   formats: 'Shorts, Mixes, playlists and live streams? Gone, with a single switch.',
   words: 'On the Lists tab, type any word you are tired of seeing. Every video with that word in its title is hidden.',
   manage: 'And when your lists grow, manage thousands of channels on one page. Paste them in, check the preview, and add them all at once.',
@@ -320,6 +323,66 @@ async function waitForLine(recorder, page, durations, startedAt, line, tail = 0.
   if (remaining > 0) await page.waitForTimeout(remaining * 1000);
 }
 
+async function recordHook(context, durations) {
+  const page = await context.newPage();
+  const image = dataUrl(BEFORE_AFTER_PATH, 'image/png');
+  await page.setContent(`<!DOCTYPE html><html><head><style>
+@font-face{font-family:Display;src:url(${dataUrl(DISPLAY_FONT_PATH, 'font/woff2')}) format('woff2');font-weight:700}
+@font-face{font-family:Body;src:url(${dataUrl(INTER_FONT_PATH, 'font/woff2')}) format('woff2');font-weight:100 900}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(1200px 700px at 75% 40%, #16181d 0%, #0b0b0c 70%)}
+.frame{position:absolute;left:72px;top:40px;width:${Math.round(BEFORE_PANEL.width * 0.84)}px;height:${Math.round(BEFORE_PANEL.height * 0.84)}px;border-radius:12px;overflow:hidden;border:1px solid #2e2e31;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(107,163,255,.35)}
+.shot{position:absolute;inset:0;background-image:url(${image});background-repeat:no-repeat;background-size:${Math.round(1280 * 0.84)}px auto}
+.before{background-position:-${Math.round(BEFORE_PANEL.x * 0.84)}px -${Math.round(BEFORE_PANEL.y * 0.84)}px}
+.after{background-position:-${Math.round(AFTER_PANEL.x * 0.84)}px -${Math.round(AFTER_PANEL.y * 0.84)}px;clip-path:inset(0 100% 0 0)}
+.edge{position:absolute;top:0;bottom:0;width:3px;background:#8ab4f8;box-shadow:0 0 18px 4px rgba(138,180,248,.6);left:0;opacity:0}
+.text{position:absolute;left:600px;top:190px;width:380px;font-family:Body,sans-serif}
+.label{position:absolute;inset:0}
+.label b{display:block;font:700 40px/1.12 Display,sans-serif;color:#ebebeb;letter-spacing:-.02em}
+.label b em{font-style:normal;color:#8ab4f8}
+.label span{display:block;margin-top:14px;font-size:19px;line-height:1.45;color:#b5b5b5}
+.label.after-label{opacity:0}
+</style></head><body>
+<div class="frame"><div class="shot before"></div><div class="shot after"></div><div class="edge"></div></div>
+<div class="text"><div class="label before-label"><b>Your feed, <em>today</em></b><span>Shorts and videos you have already watched, everywhere</span></div>
+<div class="label after-label"><b>With YouTube <em>Hider</em></b><span>Only the videos you want to watch</span></div></div>
+<script>
+window.__playHook = wipeAt => {
+  const ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const after = document.querySelector('.after');
+  const edge = document.querySelector('.edge');
+  const beforeLabel = document.querySelector('.before-label');
+  const afterLabel = document.querySelector('.after-label');
+  const width = document.querySelector('.frame').clientWidth;
+  const start = performance.now();
+  const tick = now => {
+    const t = (now - start) / 1000;
+    const p = ease(Math.min(Math.max((t - wipeAt) / 1.4, 0), 1));
+    after.style.clipPath = 'inset(0 ' + (100 - p * 100) + '% 0 0)';
+    edge.style.left = p * width - 1 + 'px';
+    edge.style.opacity = p > 0 && p < 1 ? 1 : 0;
+    const swap = Math.min(Math.max((t - wipeAt - 0.4) / 0.5, 0), 1);
+    beforeLabel.style.opacity = 1 - swap;
+    beforeLabel.style.transform = 'translateY(' + -swap * 10 + 'px)';
+    afterLabel.style.opacity = swap;
+    afterLabel.style.transform = 'translateY(' + (1 - swap) * 10 + 'px)';
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+</script></body></html>`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+  const recorder = createRecorder(page, 'hook');
+  await recorder.start();
+  await page.waitForTimeout(300);
+  const started = recorder.cue('hook');
+  await page.evaluate(at => window.__playHook(at), durations.hook * 0.5);
+  await waitForLine(recorder, page, durations, started, 'hook', 0.7);
+  const result = await recorder.stop();
+  await page.close();
+  return result;
+}
+
 async function recordPopup(context, extensionId, durations) {
   const page = await context.newPage();
   await page.addInitScript(sampleContext => {
@@ -353,11 +416,7 @@ async function recordPopup(context, extensionId, durations) {
   await recorder.start();
   await page.waitForTimeout(400);
 
-  let started = recorder.cue('intro');
-  await callout({ hero: true, title: 'YouTube', accent: 'Hider', text: 'Your YouTube feed, with only the videos you want to watch', box: { x: CALLOUT_X, y: 210 } });
-  await waitForLine(recorder, page, durations, started, 'intro');
-
-  started = recorder.cue('watched');
+  let started = recorder.cue('watched');
   await callout({ title: 'Hide what you have watched', text: 'One switch, and seen videos leave your feed', box: { x: CALLOUT_X, y: 70 }, target: '#filter-watched .filter-head' });
   await page.waitForTimeout(900);
   await clickAt(page, '#filter-watched .toggle-switch');
@@ -376,21 +435,29 @@ async function recordPopup(context, extensionId, durations) {
   await page.mouse.up();
   await waitForLine(recorder, page, durations, started, 'watched');
 
-  started = recorder.cue('pages');
-  await callout({ title: 'Choose where it works', text: 'Home, Subscriptions, Search, channel pages and the sidebar', box: { x: CALLOUT_X, y: 240 }, target: '#filter-watched .chip-grid' });
-  await page.waitForTimeout(700);
-  const chips = page.locator('#filter-watched .chip-grid > *');
-  const chipCount = await chips.count();
-  for (let i = 1; i < chipCount; i++) {
-    const chip = await chips.nth(i).boundingBox();
-    await page.mouse.move(chip.x + chip.width / 2, chip.y + chip.height / 2, { steps: 14 });
-    await page.waitForTimeout(220);
-  }
-  await waitForLine(recorder, page, durations, started, 'pages');
+  started = recorder.cue('views');
+  await callout();
+  await clickAt(page, '#filter-watched .filter-toggle', -60);
+  await page.waitForTimeout(400);
+  await clickAt(page, '#filter-views .filter-toggle', -60);
+  await page.waitForTimeout(500);
+  await callout({ title: 'Filter by view count', text: 'Hide videos with too few views, or too many', box: { x: CALLOUT_X, y: 150 }, target: '#filter-views .slider-pair' });
+  await page.waitForTimeout(600);
+  const views = await page.locator('#views-hide').boundingBox();
+  const viewsMax = Number(await page.getAttribute('#views-hide', 'max'));
+  const viewsValue = Number(await page.inputValue('#views-hide'));
+  const viewsX = index => views.x + 8 + ((views.width - 16) * index) / viewsMax;
+  const viewsY = views.y + views.height / 2;
+  await page.mouse.move(viewsX(viewsValue), viewsY, { steps: 22 });
+  await page.mouse.down();
+  await page.mouse.move(viewsX(viewsValue + 6), viewsY, { steps: 30 });
+  await page.mouse.move(viewsX(viewsValue + 5), viewsY, { steps: 8 });
+  await page.mouse.up();
+  await waitForLine(recorder, page, durations, started, 'views');
 
   started = recorder.cue('formats');
   await callout();
-  await clickAt(page, '#filter-watched .filter-toggle', -60);
+  await clickAt(page, '#filter-views .filter-toggle', -60);
   await page.waitForTimeout(250);
   await page.evaluate(() => document.querySelector('.formats-card').scrollIntoView({ behavior: 'smooth', block: 'center' }));
   await page.waitForTimeout(700);
@@ -475,42 +542,45 @@ p{margin:14px 0 0;font:500 22px/1.4 Body,sans-serif;color:#8ab4f8}
   return file;
 }
 
-function compose(popup, manager, outroImage) {
-  const popupLength = popup.duration;
-  const managerLength = manager.duration;
-  const total = popupLength + managerLength + OUTRO_SECONDS;
-  const cues = [
-    ...popup.cues,
-    ...manager.cues.map(cue => ({ line: cue.line, at: popupLength + cue.at })),
-    { line: 'outro', at: popupLength + managerLength + 0.5 },
-  ];
+function compose(segments, outroImage) {
+  const recorded = segments.reduce((sum, segment) => sum + segment.duration, 0);
+  const total = recorded + OUTRO_SECONDS;
+  const cues = [];
+  let offset = 0;
+  for (const segment of segments) {
+    segment.cues.forEach(cue => cues.push({ line: cue.line, at: offset + cue.at }));
+    offset += segment.duration;
+  }
+  cues.push({ line: 'outro', at: recorded + 0.5 });
   const musicPath = path.join(WORK_DIR, 'music.wav');
   writeMusicWav(musicPath, total);
 
-  const inputs = [
-    '-f', 'concat', '-safe', '0', '-i', popup.listPath,
-    '-f', 'concat', '-safe', '0', '-i', manager.listPath,
-    '-loop', '1', '-t', String(OUTRO_SECONDS), '-i', outroImage,
-    '-i', musicPath,
-  ];
+  const inputs = [];
+  segments.forEach(segment => inputs.push('-f', 'concat', '-safe', '0', '-i', segment.listPath));
+  inputs.push('-loop', '1', '-t', String(OUTRO_SECONDS), '-i', outroImage, '-i', musicPath);
   cues.forEach(cue => inputs.push('-i', path.join(WORK_DIR, `vo_${cue.line}.wav`)));
+  const outroInput = segments.length;
+  const musicInput = segments.length + 1;
+  const firstVoiceInput = segments.length + 2;
 
-  const fadeOut = length => (length - 0.35).toFixed(3);
-  const filters = [
-    `[0:v]fps=30,trim=0:${popupLength.toFixed(3)},setpts=PTS-STARTPTS,scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=0.4,fade=t=out:st=${fadeOut(popupLength)}:d=0.35[a]`,
-    `[1:v]fps=30,trim=0:${managerLength.toFixed(3)},setpts=PTS-STARTPTS,scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=0.35,fade=t=out:st=${fadeOut(managerLength)}:d=0.35[b]`,
-    `[2:v]fps=30,scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=0.4,fade=t=out:st=${OUTRO_SECONDS - 0.6}:d=0.6[c]`,
-    '[a][b][c]concat=n=3:v=1:a=0[v]',
-  ];
+  const filters = segments.map((segment, index) => {
+    const length = segment.duration;
+    const fadeIn = index === 0 ? 0.4 : 0.35;
+    return `[${index}:v]fps=30,trim=0:${length.toFixed(3)},setpts=PTS-STARTPTS,scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=${fadeIn},fade=t=out:st=${(length - 0.35).toFixed(3)}:d=0.35[s${index}]`;
+  });
+  filters.push(
+    `[${outroInput}:v]fps=30,scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=0.4,fade=t=out:st=${OUTRO_SECONDS - 0.6}:d=0.6[outro]`,
+    `${segments.map((segment, index) => `[s${index}]`).join('')}[outro]concat=n=${segments.length + 1}:v=1:a=0[v]`
+  );
   const voices = cues.map((cue, index) => {
     const delay = Math.round(cue.at * 1000);
-    filters.push(`[${4 + index}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${delay}|${delay}[v${index}]`);
+    filters.push(`[${firstVoiceInput + index}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${delay}|${delay}[v${index}]`);
     return `[v${index}]`;
   });
   filters.push(
     `${voices.join('')}amix=inputs=${voices.length}:normalize=0,apad=whole_dur=${total.toFixed(3)},atrim=0:${total.toFixed(3)},highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,volume=1.6[voice]`,
     '[voice]asplit=2[voiceOut][sidechain]',
-    '[3:a]aecho=0.8:0.6:90|170:0.25|0.18,lowpass=f=5000,volume=0.22[music]',
+    `[${musicInput}:a]aecho=0.8:0.6:90|170:0.25|0.18,lowpass=f=5000,volume=0.22[music]`,
     '[music][sidechain]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[ducked]',
     '[voiceOut][ducked]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[audio]'
   );
@@ -526,7 +596,7 @@ function compose(popup, manager, outroImage) {
     '-movflags', '+faststart',
     OUTPUT_VIDEO,
   ], { stdio: 'inherit' });
-  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', '2.5', '-i', OUTPUT_VIDEO, '-frames:v', '1', '-q:v', '3', OUTPUT_POSTER], { stdio: 'inherit' });
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', (segments[0].duration - 0.6).toFixed(2), '-i', OUTPUT_VIDEO, '-frames:v', '1', '-q:v', '3', OUTPUT_POSTER], { stdio: 'inherit' });
 }
 
 async function main() {
@@ -562,6 +632,8 @@ async function main() {
       })
     );
     await new Promise(resolve => setTimeout(resolve, 600));
+    console.log('Recording the before and after');
+    const hook = await recordHook(context, durations);
     console.log('Recording the popup');
     const popup = await recordPopup(context, extensionId, durations);
     console.log('Recording the Manage page');
@@ -569,7 +641,7 @@ async function main() {
     const outro = await renderOutro(context);
     await context.close();
     console.log('Mixing the video');
-    compose(popup, manager, outro);
+    compose([hook, popup, manager], outro);
     console.log(`Demo video written to ${OUTPUT_VIDEO}`);
   } finally {
     await context.close().catch(() => {});
