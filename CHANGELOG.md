@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.1.1
+
+**Changed**
+
+- The demo video is gone from youtubehider.com, together with the Demo link in the menu of every page. It showed an old version of the extension and could not be kept up to date. The homepage now goes from the user count straight to the features, which the animated feed at the top and the screenshots already show
+
 ### Version 4.1.0
 
 **Added**

@@ -382,20 +382,6 @@
     });
   }
 
-  function initVideo() {
-    document.querySelectorAll("[data-video]").forEach(button => {
-      button.addEventListener("click", () => {
-        const iframe = document.createElement("iframe");
-        iframe.src = `https://www.youtube.com/embed/${button.dataset.video}?rel=0&modestbranding=1&autoplay=1`;
-        iframe.title = "YouTube Hider Extension Demo";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        iframe.allowFullscreen = true;
-        button.replaceWith(iframe);
-        iframe.focus();
-      });
-    });
-  }
-
   function initFeatures() {
     const layout = document.querySelector("[data-features]");
     if (!layout || !motion) return;
@@ -514,7 +500,6 @@
   initMascots();
   initDeclutter();
   initOdometers();
-  initVideo();
   initFeatures();
   initWatched();
   initRedact();
