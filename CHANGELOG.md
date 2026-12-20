@@ -4,7 +4,7 @@
 
 **Changed**
 
-- The demo video is gone from youtubehider.com, together with the Demo link in the menu of every page. It showed an old version of the extension and could not be kept up to date. The homepage now goes from the user count straight to the features, which the animated feed at the top and the screenshots already show
+- The demo video on youtubehider.com is new. The old one showed an outdated version of the extension and could not be kept up to date, so it was replaced by a short tour of the filters and the lists with a voiceover, recorded from the extension itself by `npm run video` so it can be regenerated whenever the menu changes. It is served from the site instead of YouTube, so nothing loads from YouTube when you play it
 
 ### Version 4.1.0
 

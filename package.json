@@ -8,7 +8,8 @@
     "test": "node --test",
     "screenshots": "node tools/generate-popup-screenshots.js",
     "screenshots:store": "node tools/generate-store-screenshots.js",
-    "screenshots:store:login": "node tools/generate-store-screenshots.js --login"
+    "screenshots:store:login": "node tools/generate-store-screenshots.js --login",
+    "video": "node tools/generate-demo-video.js"
   },
   "devDependencies": {
     "playwright-core": "^1.48.0"
