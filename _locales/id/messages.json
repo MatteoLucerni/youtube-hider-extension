@@ -726,6 +726,9 @@
   "reasonLiveStream": {
     "message": "Live streaming"
   },
+  "reasonPastLiveStream": {
+    "message": "Siaran langsung selesai"
+  },
   "reasonBlacklistedChannel": {
     "message": "Saluran di Blacklist"
   },

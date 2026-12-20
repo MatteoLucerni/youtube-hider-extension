@@ -1249,6 +1249,10 @@
     "message": "Live stream",
     "description": "Reason shown on a dimmed live stream. Short."
   },
+  "reasonPastLiveStream": {
+    "message": "Past live stream",
+    "description": "Reason shown on a dimmed video that was a live stream and has ended. Short."
+  },
   "reasonBlacklistedChannel": {
     "message": "Blacklisted channel",
     "description": "Reason shown on a dimmed video whose channel is on the Channel Blacklist. Must contain 'Blacklist' in English. Short."

@@ -6,7 +6,7 @@ Rimuovi in automatico i video già visti, filtra per visualizzazioni o data di c
 ✔ Gestisci i video segnati da una pagina dedicata: cerca, rimuovi, annulla, esporta e importa
 ✔ Filtra i video per numero di visualizzazioni: troppo poche, troppe, o entrambe
 ✔ Nascondi per data di caricamento: rimuovi i video troppo recenti, troppo vecchi, o entrambi
-✔ Rimuovi Shorts, Mix, Playlist e dirette
+✔ Rimuovi Shorts, Mix, Playlist e dirette, anche quelle già terminate, in ogni lingua di YouTube
 ✔ Metti in Whitelist canali o parole del titolo per escluderli da ogni filtro
 ✔ Metti in Blacklist canali o parole del titolo per nasconderli sempre
 ✔ Scegli se nascondere del tutto i contenuti filtrati o attenuarli con una velatura che mostra il motivo del filtro

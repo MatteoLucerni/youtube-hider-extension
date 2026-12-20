@@ -1212,6 +1212,9 @@
   "reasonLiveStream": {
     "message": "En direct"
   },
+  "reasonPastLiveStream": {
+    "message": "Direct terminé"
+  },
   "reasonBlacklistedChannel": {
     "message": "Chaîne dans la Blacklist"
   },

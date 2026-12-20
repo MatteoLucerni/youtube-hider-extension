@@ -924,6 +924,8 @@ function hideDateFilter() {
     });
 }
 
+const PAST_LIVE_STREAM_REASON = 'reasonPastLiveStream';
+
 const LIVE_INDICATOR_SELECTORS =
   'badge-shape.yt-badge-shape--thumbnail-live, badge-shape.yt-badge-shape--live, ' +
   'badge-shape.ytBadgeShapeThumbnailLive, badge-shape.ytBadgeShapeLive, ' +
@@ -1281,6 +1283,43 @@ function hideLives() {
       applyFilter(item, 'reasonLiveStream');
     }
   });
+
+  hidePastLiveStreams();
+}
+
+function hidePastLiveStreams() {
+  const selectors = getVideoContainerSelectors();
+
+  document.querySelectorAll('#metadata-line').forEach(metaLine => {
+    let spans = metaLine.querySelectorAll('span.inline-metadata-item');
+    if (!spans.length) {
+      spans = metaLine.querySelectorAll('span');
+    }
+    const span = findPastStreamSpan(spans);
+    if (span) findAndHideContainer(span, selectors, PAST_LIVE_STREAM_REASON);
+  });
+
+  document
+    .querySelectorAll('.YtmBadgeAndBylineRendererItemByline')
+    .forEach(span => {
+      if (!findPastStreamSpan([span])) return;
+      const container = span.closest(
+        'ytm-video-with-context-renderer, ytm-rich-item-renderer, ytm-compact-video-renderer',
+      );
+      if (container) {
+        applyFilter(container, PAST_LIVE_STREAM_REASON);
+        const wrapper = container.closest('ytm-rich-item-renderer');
+        if (wrapper) applyFilter(wrapper, PAST_LIVE_STREAM_REASON);
+      }
+    });
+
+  document
+    .querySelectorAll('yt-content-metadata-view-model, yt-lockup-view-model')
+    .forEach(metadataContainer => {
+      const spans = getMetadataSpansFromContainer(metadataContainer);
+      const span = findPastStreamSpan(spans);
+      if (span) findAndHideContainer(span, selectors, PAST_LIVE_STREAM_REASON);
+    });
 }
 
 function shouldHideLives(pathname) {

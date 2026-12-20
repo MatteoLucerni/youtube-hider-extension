@@ -6,7 +6,7 @@ Quita automáticamente los videos que ya viste, filtra por vistas o fecha de sub
 ✔ Gestiona tus videos marcados desde una página propia: busca, quita, deshaz, exporta e importa
 ✔ Filtra videos por número de vistas: muy pocas, demasiadas, o ambas
 ✔ Oculta por fecha de subida: quita videos demasiado recientes, demasiado antiguos, o ambos
-✔ Quita Shorts, Mixes, listas de reproducción y videos en vivo
+✔ Quita Shorts, Mixes, listas de reproducción y videos en vivo, también los que ya terminaron, en cualquier idioma de YouTube
 ✔ Pon canales o palabras del título en la Whitelist para excluirlos de todos los filtros
 ✔ Pon canales o palabras del título en la Blacklist para ocultarlos siempre
 ✔ Elige entre ocultar por completo el contenido filtrado o atenuarlo con una capa que muestra el motivo del filtro

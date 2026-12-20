@@ -1455,6 +1455,9 @@
   "reasonLiveStream": {
     "message": "Трансляция"
   },
+  "reasonPastLiveStream": {
+    "message": "Завершённая трансляция"
+  },
   "reasonBlacklistedChannel": {
     "message": "Канал в Blacklist"
   },
