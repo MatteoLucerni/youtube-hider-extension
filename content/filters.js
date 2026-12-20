@@ -587,6 +587,41 @@ function isElementMarkedWatched(element) {
   return isVideoMarkedWatched(extractVideoIdFromContainer(element));
 }
 
+function getCardIdentity(element) {
+  const videoId = extractVideoIdFromContainer(element);
+  if (videoId) return videoId;
+  const link = element.querySelector(
+    'a[href*="/watch?"], a[href*="/shorts/"], a[href*="/playlist?"]',
+  );
+  if (!link) return '';
+  const href = link.getAttribute('href') || '';
+  const listMatch = href.match(/[?&]list=([\w-]+)/);
+  return listMatch ? listMatch[1] : href.split('&')[0];
+}
+
+function markFilteredCard(element) {
+  const identity = getCardIdentity(element);
+  if (identity) element.dataset.ytHiderCard = identity;
+}
+
+function releaseRecycledCards() {
+  document.querySelectorAll('[data-yt-hider-card]').forEach(element => {
+    if (element.dataset.ytHiderPendingAction) return;
+    const identity = getCardIdentity(element);
+    if (!identity || identity === element.dataset.ytHiderCard) return;
+    if (element.dataset.ytHiderHidden) {
+      element.style.display = '';
+      delete element.dataset.ytHiderHidden;
+    }
+    delete element.dataset.ytHiderDimmed;
+    delete element.dataset.ytHiderCard;
+    element.querySelectorAll('.yt-hider-badge').forEach(badge => badge.remove());
+    element
+      .querySelectorAll('[data-yt-hider-badge-target]')
+      .forEach(target => delete target.dataset.ytHiderBadgeTarget);
+  });
+}
+
 function applyFilter(element, reason, reasonDetail) {
   if (!element) return;
   const ch = resolveChannelForElement(element);
@@ -627,12 +662,14 @@ function applyFilter(element, reason, reasonDetail) {
       return;
     }
     element.dataset.ytHiderDimmed = '1';
+    markFilteredCard(element);
     const target = badgeTarget();
     target.dataset.ytHiderBadgeTarget = '1';
     target.appendChild(createDimBadge(reason, ch, element, reasonDetail));
   } else {
     if (element.dataset.ytHiderHidden || element.dataset.ytHiderDimmed) return;
     element.dataset.ytHiderHidden = '1';
+    markFilteredCard(element);
     element.style.display = 'none';
   }
 }
@@ -642,11 +679,13 @@ function resetAppliedFilters(force) {
     if (!force && el.dataset.ytHiderPendingAction) return;
     el.style.display = '';
     delete el.dataset.ytHiderHidden;
+    delete el.dataset.ytHiderCard;
   });
   document.querySelectorAll('[data-yt-hider-dimmed]').forEach(el => {
     if (!force && el.dataset.ytHiderPendingAction) return;
     delete el.dataset.ytHiderDimmed;
     delete el.dataset.ytHiderPendingAction;
+    delete el.dataset.ytHiderCard;
   });
   document.querySelectorAll('.yt-hider-badge').forEach(el => {
     if (!force && el.closest('[data-yt-hider-pending-action]')) return;
@@ -662,6 +701,7 @@ function forceHide(element) {
   if (!element) return;
   if (element.dataset.ytHiderHidden) return;
   element.dataset.ytHiderHidden = '1';
+  markFilteredCard(element);
   element.style.display = 'none';
 }
 

@@ -61,6 +61,8 @@ async function startHiding(pathname) {
 
   await waitForPageElements(pathname);
 
+  releaseRecycledCards();
+
   const canHideBlacklisted = shouldHideBlacklisted(pathname);
   const canHideTitleBlacklisted = shouldHideTitleBlacklisted(pathname);
   const canHideWatched = shouldHideWatched(pathname);

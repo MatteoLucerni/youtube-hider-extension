@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.0.3
+
+**Fixed**
+
+- When YouTube refreshed the Home feed, for example after clicking the YouTube logo, it reused the existing video cards for new videos, and a new video could inherit the filter of the old one that was on its card before. In Hide mode that kept a new, recent video hidden. The extension now notices when a card shows a different video and filters it again from scratch
+
 ### Version 4.0.2
 
 **Fixed**
