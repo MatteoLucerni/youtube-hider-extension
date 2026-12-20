@@ -18,3 +18,5 @@ graphics/
 
 *.mp4
 tmpclaude*
+.cache/
+!docs/assets/video/*.mp4

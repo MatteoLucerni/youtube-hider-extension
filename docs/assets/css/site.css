@@ -1251,67 +1251,13 @@ strong {
   box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.9), 0 0 100px -40px rgba(107, 163, 255, 0.4);
 }
 
-.video-facade,
-.video-frame iframe {
-  position: relative;
+.video-frame video {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
-  overflow: hidden;
   background: #000;
-  border: 0;
   border-radius: 10px;
-}
-
-.video-facade {
-  cursor: pointer;
-}
-
-.video-facade img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1.2s var(--ease-out), filter 0.6s var(--ease-standard);
-}
-
-.video-facade:hover img {
-  transform: scale(1.04);
-  filter: brightness(0.8);
-}
-
-.video-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: clamp(64px, 9vw, 96px);
-  height: clamp(64px, 9vw, 96px);
-  color: var(--on-accent);
-  background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue-dark));
-  border-radius: 50%;
-  box-shadow: 0 0 0 10px rgba(138, 180, 248, 0.18), 0 20px 50px -10px rgba(0, 0, 0, 0.7);
-  translate: -50% -50%;
-  transition: transform 0.5s var(--ease-out), box-shadow 0.4s var(--ease-standard);
-}
-
-.video-play .icon {
-  width: 40%;
-  height: 40%;
-  margin-left: 6%;
-}
-
-.video-play::before {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border: 2px solid rgba(138, 180, 248, 0.5);
-  border-radius: 50%;
-}
-
-.video-facade:hover .video-play {
-  transform: scale(1.08);
-  box-shadow: 0 0 0 16px rgba(138, 180, 248, 0.22), 0 24px 60px -10px rgba(0, 0, 0, 0.7);
 }
 
 .video-caption {
@@ -2149,18 +2095,6 @@ strong {
   }
 }
 
-@keyframes ping {
-  from {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.5);
-  }
-}
-
 @keyframes progress-404 {
   0% {
     transform: scaleX(0);
@@ -2254,10 +2188,6 @@ strong {
 
   .hero-visual {
     animation: rise 1.2s var(--ease-out) 0.35s both;
-  }
-
-  .video-play::before {
-    animation: ping 2s var(--ease-out) infinite;
   }
 
   .page-header > *,
