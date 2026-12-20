@@ -29,6 +29,8 @@ const VOICE = 'af_heart';
 
 const VIEWPORT = { width: 1024, height: 576 };
 const SCALE = 1.25;
+const TIME_SCALE = 3;
+const FRAME_RATE = 60;
 const OUTRO_SECONDS = 4.2;
 const CALLOUT_X = 560;
 const POPUP_SAMPLE_CONTEXT = { page: 'home', channel: '/@harborlightsound', activeFilters: 6 };
@@ -246,6 +248,28 @@ async function generateNarration() {
   return JSON.parse(output.trim().split('\n').pop());
 }
 
+function installSlowMotion(scale) {
+  if (window.__demoSlowMotion) return;
+  window.__demoSlowMotion = true;
+  const realNow = performance.now.bind(performance);
+  const realDateNow = Date.now;
+  const origin = realNow();
+  const dateOrigin = realDateNow();
+  const virtual = value => origin + (value - origin) / scale;
+  performance.now = () => virtual(realNow());
+  Date.now = () => dateOrigin + (realDateNow() - dateOrigin) / scale;
+  const realSetTimeout = window.setTimeout.bind(window);
+  const realSetInterval = window.setInterval.bind(window);
+  window.setTimeout = (callback, delay, ...args) => realSetTimeout(callback, (Number(delay) || 0) * scale, ...args);
+  window.setInterval = (callback, delay, ...args) => realSetInterval(callback, (Number(delay) || 0) * scale, ...args);
+  const realFrame = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = callback => realFrame(time => callback(virtual(time)));
+}
+
+function pause(page, milliseconds) {
+  return page.waitForTimeout(milliseconds * TIME_SCALE);
+}
+
 function createRecorder(page, name) {
   const dir = path.join(WORK_DIR, name);
   fs.rmSync(dir, { recursive: true, force: true });
@@ -256,10 +280,12 @@ function createRecorder(page, name) {
   let startedAt;
   let running = false;
   let loop;
-  const now = () => Date.now() / 1000;
+  const now = () => Date.now() / 1000 / TIME_SCALE;
   return {
     async start() {
       session = await page.context().newCDPSession(page);
+      await session.send('Animation.enable');
+      await session.send('Animation.setPlaybackRate', { playbackRate: 1 / TIME_SCALE });
       running = true;
       loop = (async () => {
         while (running) {
@@ -274,7 +300,7 @@ function createRecorder(page, name) {
           if (shot) frames.push({ data: shot.data, at: now() });
         }
       })();
-      await page.waitForTimeout(300);
+      await pause(page, 300);
       startedAt = now();
     },
     cue(line) {
@@ -315,6 +341,7 @@ async function center(page, selector) {
 const pointerPositions = new WeakMap();
 
 async function glide(page, x, y, duration = 600) {
+  duration *= TIME_SCALE;
   const from = pointerPositions.get(page) || { x, y };
   const startedAt = Date.now();
   for (;;) {
@@ -322,7 +349,7 @@ async function glide(page, x, y, duration = 600) {
     const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
     await page.mouse.move(from.x + (x - from.x) * eased, from.y + (y - from.y) * eased);
     if (progress === 1) break;
-    await page.waitForTimeout(8);
+    await pause(page, 8);
   }
   pointerPositions.set(page, { x, y });
 }
@@ -330,15 +357,15 @@ async function glide(page, x, y, duration = 600) {
 async function clickAt(page, selector, dx = 0) {
   const point = await center(page, selector);
   await glide(page, point.x + dx, point.y);
-  await page.waitForTimeout(160);
+  await pause(page, 160);
   await page.mouse.down();
-  await page.waitForTimeout(70);
+  await pause(page, 70);
   await page.mouse.up();
 }
 
 async function waitForLine(recorder, page, durations, startedAt, line, tail = 0.45) {
   const remaining = startedAt + durations[line] + tail - recorder.elapsed();
-  if (remaining > 0) await page.waitForTimeout(remaining * 1000);
+  if (remaining > 0) await pause(page, remaining * 1000);
 }
 
 async function recordHook(context, durations) {
@@ -389,10 +416,11 @@ window.__playHook = wipeAt => {
 };
 </script></body></html>`);
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(300);
+  await page.evaluate(installSlowMotion, TIME_SCALE);
+  await pause(page, 300);
   const recorder = createRecorder(page, 'hook');
   await recorder.start();
-  await page.waitForTimeout(300);
+  await pause(page, 300);
   const started = recorder.cue('hook');
   await page.evaluate(at => window.__playHook(at), durations.hook * 0.5);
   await waitForLine(recorder, page, durations, started, 'hook', 0.7);
@@ -421,6 +449,7 @@ async function recordPopup(context, extensionId, durations) {
       },
     });
   }, POPUP_SAMPLE_CONTEXT);
+  await page.addInitScript(installSlowMotion, TIME_SCALE);
   await page.addInitScript(installStage, dataUrl(INTER_FONT_PATH, 'font/woff2'));
   await page.goto(`chrome-extension://${extensionId}/popup/popup.html?standalone=true`);
   await page.waitForSelector('.filter-card');
@@ -428,22 +457,22 @@ async function recordPopup(context, extensionId, durations) {
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(900, 520);
   pointerPositions.set(page, { x: 900, y: 520 });
-  await page.waitForTimeout(900);
+  await pause(page, 900);
 
   const callout = options => page.evaluate(o => window.__demoCallout(o), options);
   const recorder = createRecorder(page, 'popup');
   await recorder.start();
-  await page.waitForTimeout(400);
+  await pause(page, 400);
 
   let started = recorder.cue('watched');
   await callout({ title: 'Hide what you have watched', text: 'One switch, and seen videos leave your feed', box: { x: CALLOUT_X, y: 70 }, target: '#filter-watched .filter-head' });
-  await page.waitForTimeout(900);
+  await pause(page, 900);
   await clickAt(page, '#filter-watched .toggle-switch');
-  await page.waitForTimeout(700);
+  await pause(page, 700);
   await clickAt(page, '#filter-watched .filter-toggle', -60);
-  await page.waitForTimeout(500);
+  await pause(page, 500);
   await callout({ title: 'Decide what counts as watched', text: 'Drag to set how much of a video you need to have seen', box: { x: CALLOUT_X, y: 150 }, target: '#filter-watched .slider-box' });
-  await page.waitForTimeout(700);
+  await pause(page, 700);
   const slider = await page.locator('#perc-hide').boundingBox();
   const sliderX = value => slider.x + 8 + ((slider.width - 16) * (value - 1)) / 99;
   const sliderY = slider.y + slider.height / 2;
@@ -457,11 +486,11 @@ async function recordPopup(context, extensionId, durations) {
   started = recorder.cue('views');
   await callout();
   await clickAt(page, '#filter-watched .filter-toggle', -60);
-  await page.waitForTimeout(400);
+  await pause(page, 400);
   await clickAt(page, '#filter-views .filter-toggle', -60);
-  await page.waitForTimeout(500);
+  await pause(page, 500);
   await callout({ title: 'Filter by view count', text: 'Hide videos with too few views, or too many', box: { x: CALLOUT_X, y: 150 }, target: '#filter-views .slider-pair' });
-  await page.waitForTimeout(600);
+  await pause(page, 600);
   const views = await page.locator('#views-hide').boundingBox();
   const viewsMax = Number(await page.getAttribute('#views-hide', 'max'));
   const viewsValue = Number(await page.inputValue('#views-hide'));
@@ -477,30 +506,45 @@ async function recordPopup(context, extensionId, durations) {
   started = recorder.cue('formats');
   await callout();
   await clickAt(page, '#filter-views .filter-toggle', -60);
-  await page.waitForTimeout(250);
-  await page.evaluate(() => document.querySelector('.formats-card').scrollIntoView({ behavior: 'smooth', block: 'center' }));
-  await page.waitForTimeout(700);
+  await pause(page, 250);
+  await page.evaluate(() => {
+    const card = document.querySelector('.formats-card');
+    const scroller = document.querySelector('.panel-main');
+    const box = card.getBoundingClientRect();
+    const area = scroller.getBoundingClientRect();
+    const from = scroller.scrollTop;
+    const to = from + box.top + box.height / 2 - (area.top + area.height / 2);
+    const start = performance.now();
+    const step = time => {
+      const progress = Math.min(1, (time - start) / 500);
+      const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      scroller.scrollTop = from + (to - from) * eased;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  await pause(page, 700);
   await callout({ title: 'Shorts, Mixes and live streams', text: 'Each one goes with a single switch', box: { x: CALLOUT_X, y: 200 }, target: '.formats-card' });
-  await page.waitForTimeout(500);
+  await pause(page, 500);
   await clickAt(page, '#hide-mixes-enabled + .toggle-slider');
-  await page.waitForTimeout(350);
+  await pause(page, 350);
   await clickAt(page, '#hide-lives-enabled + .toggle-slider');
   await waitForLine(recorder, page, durations, started, 'formats', 0.35);
 
   started = recorder.cue('words');
   await callout();
   await clickAt(page, '#tab-lists');
-  await page.waitForTimeout(500);
+  await pause(page, 500);
   await callout({ title: 'Block any word in a title', text: 'Every video with that word is hidden, everywhere', box: { x: CALLOUT_X, y: 170 }, target: '.word-card' });
-  await page.waitForTimeout(500);
+  await pause(page, 500);
   await clickAt(page, '#word-input');
-  await page.waitForTimeout(200);
-  await page.keyboard.type('reaction', { delay: 85 });
-  await page.waitForTimeout(300);
+  await pause(page, 200);
+  await page.keyboard.type('reaction', { delay: 85 * TIME_SCALE });
+  await pause(page, 300);
   await clickAt(page, '#word-blacklist');
   await waitForLine(recorder, page, durations, started, 'words', 0.6);
   await callout();
-  await page.waitForTimeout(400);
+  await pause(page, 400);
   const result = await recorder.stop();
   await page.close();
   return result;
@@ -508,36 +552,37 @@ async function recordPopup(context, extensionId, durations) {
 
 async function recordManager(context, extensionId, durations) {
   const page = await context.newPage();
+  await page.addInitScript(installSlowMotion, TIME_SCALE);
   await page.addInitScript(installStage, dataUrl(INTER_FONT_PATH, 'font/woff2'));
   await page.goto(`chrome-extension://${extensionId}/popup/manage.html#channel-whitelist`);
   await page.waitForSelector('#panel-channel-whitelist .item-row');
   await page.evaluate(() => document.fonts.ready);
   await page.mouse.move(980, 540);
   pointerPositions.set(page, { x: 980, y: 540 });
-  await page.waitForTimeout(900);
+  await pause(page, 900);
 
   const callout = options => page.evaluate(o => window.__demoCallout(o), options);
   const recorder = createRecorder(page, 'manage');
   await recorder.start();
-  await page.waitForTimeout(300);
+  await pause(page, 300);
   const started = recorder.cue('manage');
   const input = '#add-input-channel-whitelist';
   await callout({ title: 'Paste many channels at once', text: 'Handles or links, one per line', box: { x: 600, y: 474 }, target: input, arrow: false });
-  await page.waitForTimeout(700);
+  await pause(page, 700);
   await clickAt(page, input);
   for (const line of LIST_SAMPLE_PASTE.split('\n')) {
     const value = await page.inputValue(input);
     await page.fill(input, value ? `${value}\n${line}` : line);
-    await page.waitForTimeout(420);
+    await pause(page, 420);
   }
   await page.waitForSelector('#panel-channel-whitelist .add-preview li');
-  await page.waitForTimeout(400);
+  await pause(page, 400);
   await callout({ title: 'Check the preview, then add', text: 'See what is new before anything is saved', box: { x: 600, y: 474 }, target: '#panel-channel-whitelist .add-preview', arrow: false });
-  await page.waitForTimeout(1900);
+  await pause(page, 1900);
   await callout();
   await clickAt(page, '#panel-channel-whitelist [data-role="add-submit"]');
   await waitForLine(recorder, page, durations, started, 'manage', 0.8);
-  await page.waitForTimeout(400);
+  await pause(page, 400);
   const result = await recorder.stop();
   await page.close();
   return result;
@@ -586,10 +631,10 @@ function compose(segments, outroImage) {
   const filters = segments.map((segment, index) => {
     const length = segment.duration;
     const fadeIn = index === 0 ? 0.4 : 0.35;
-    return `[${index}:v]fps=30,trim=0:${length.toFixed(3)},setpts=PTS-STARTPTS,scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=${fadeIn},fade=t=out:st=${(length - 0.35).toFixed(3)}:d=0.35[s${index}]`;
+    return `[${index}:v]fps=${FRAME_RATE},trim=0:${length.toFixed(3)},setpts=PTS-STARTPTS,scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=${fadeIn},fade=t=out:st=${(length - 0.35).toFixed(3)}:d=0.35[s${index}]`;
   });
   filters.push(
-    `[${outroInput}:v]fps=30,scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=0.4,fade=t=out:st=${OUTRO_SECONDS - 0.6}:d=0.6[outro]`,
+    `[${outroInput}:v]fps=${FRAME_RATE},scale=1280:720,setsar=1,format=yuv420p,fade=t=in:st=0:d=0.4,fade=t=out:st=${OUTRO_SECONDS - 0.6}:d=0.6[outro]`,
     `${segments.map((segment, index) => `[s${index}]`).join('')}[outro]concat=n=${segments.length + 1}:v=1:a=0[v]`
   );
   const voices = cues.map((cue, index) => {
