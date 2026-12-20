@@ -93,7 +93,8 @@ function installStage(fontUrl) {
     const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
     let current = null;
     const leaving = [];
-    const tick = now => {
+    const tick = () => {
+      const now = performance.now();
       for (let i = leaving.length - 1; i >= 0; i--) {
         const item = leaving[i];
         const k = 1 - ease((now - item.at) / 300);
