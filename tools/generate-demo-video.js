@@ -580,7 +580,7 @@ function compose(segments, outroImage) {
   filters.push(
     `${voices.join('')}amix=inputs=${voices.length}:normalize=0,apad=whole_dur=${total.toFixed(3)},atrim=0:${total.toFixed(3)},highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,volume=1.6[voice]`,
     '[voice]asplit=2[voiceOut][sidechain]',
-    `[${musicInput}:a]aecho=0.8:0.6:90|170:0.25|0.18,lowpass=f=5000,volume=0.22[music]`,
+    `[${musicInput}:a]aecho=0.8:0.5:70:0.12,lowpass=f=7000,volume=0.3[music]`,
     '[music][sidechain]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[ducked]',
     '[voiceOut][ducked]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[audio]'
   );

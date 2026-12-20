@@ -1,66 +1,126 @@
 const fs = require('fs');
 
 const SAMPLE_RATE = 44100;
-const BPM = 84;
+const BPM = 112;
 const CHORDS = [
-  [48, 55, 64, 67, 71],
-  [45, 52, 60, 64, 67],
-  [41, 48, 57, 60, 64],
-  [43, 50, 59, 62, 67],
+  [48, 60, 64, 67],
+  [43, 59, 62, 67],
+  [45, 60, 64, 69],
+  [41, 60, 65, 69],
 ];
+const MELODY = [
+  [76, null, 74, 76, 79, null, 76, null],
+  [74, null, 71, 74, 79, null, 74, null],
+  [72, null, 76, 72, 81, null, 79, 76],
+  [77, null, 76, 72, 74, null, null, null],
+];
+const BASS_PATTERN = [0, null, 0, 12, 0, null, 7, 12];
 
 function noteFrequency(note) {
   return 440 * 2 ** ((note - 69) / 12);
 }
 
-function envelope(index, length, attack, release) {
-  const a = Math.floor(attack * SAMPLE_RATE);
-  const r = Math.floor(release * SAMPLE_RATE);
-  let value = 1;
-  if (index < a) value = index / a;
-  if (index > length - r) value *= Math.max(0, (length - index) / r);
-  return value;
+function createNoise(seed) {
+  let state = seed;
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 2147483648 - 1;
+  };
+}
+
+function addPluck(out, startSeconds, note, gain, decay) {
+  const offset = Math.floor(startSeconds * SAMPLE_RATE);
+  const length = Math.min(Math.floor(1.2 * SAMPLE_RATE), out.length - offset);
+  const f = noteFrequency(note);
+  for (let i = 0; i < length; i++) {
+    const t = i / SAMPLE_RATE;
+    const modulator = Math.sin(2 * Math.PI * f * 4 * t) * 1.4 * Math.exp(-t * 18);
+    const body = Math.sin(2 * Math.PI * f * t + modulator);
+    const attack = i < 60 ? i / 60 : 1;
+    out[offset + i] += body * Math.exp(-t * decay) * gain * attack;
+  }
+}
+
+function addBass(out, startSeconds, note, gain, seconds) {
+  const offset = Math.floor(startSeconds * SAMPLE_RATE);
+  const length = Math.min(Math.floor(seconds * SAMPLE_RATE), out.length - offset);
+  const f = noteFrequency(note);
+  for (let i = 0; i < length; i++) {
+    const t = i / SAMPLE_RATE;
+    const attack = i < 120 ? i / 120 : 1;
+    const release = i > length - 400 ? (length - i) / 400 : 1;
+    const tone = Math.sin(2 * Math.PI * f * t) + 0.3 * Math.sin(4 * Math.PI * f * t);
+    out[offset + i] += tone * Math.exp(-t * 3) * gain * attack * release;
+  }
+}
+
+function addKick(out, startSeconds, gain) {
+  const offset = Math.floor(startSeconds * SAMPLE_RATE);
+  const length = Math.min(Math.floor(0.25 * SAMPLE_RATE), out.length - offset);
+  let phase = 0;
+  for (let i = 0; i < length; i++) {
+    const t = i / SAMPLE_RATE;
+    phase += (2 * Math.PI * (50 + 90 * Math.exp(-t * 40))) / SAMPLE_RATE;
+    out[offset + i] += Math.sin(phase) * Math.exp(-t * 14) * gain;
+  }
+}
+
+function addNoiseHit(out, startSeconds, gain, decay, noise) {
+  const offset = Math.floor(startSeconds * SAMPLE_RATE);
+  const length = Math.min(Math.floor(0.2 * SAMPLE_RATE), out.length - offset);
+  let previous = 0;
+  for (let i = 0; i < length; i++) {
+    const t = i / SAMPLE_RATE;
+    const value = noise();
+    const bright = value - previous;
+    previous = value;
+    out[offset + i] += bright * Math.exp(-t * decay) * gain;
+  }
+}
+
+function addClap(out, startSeconds, gain, noise) {
+  for (const delay of [0, 0.011, 0.022]) addNoiseHit(out, startSeconds + delay, gain * 0.6, 28, noise);
+}
+
+function addPad(out, startSeconds, chord, seconds, gain) {
+  const offset = Math.floor(startSeconds * SAMPLE_RATE);
+  const length = Math.min(Math.floor(seconds * SAMPLE_RATE), out.length - offset);
+  const frequencies = chord.slice(1).map(noteFrequency);
+  const fade = Math.floor(0.15 * SAMPLE_RATE);
+  for (let i = 0; i < length; i++) {
+    const t = i / SAMPLE_RATE;
+    let value = 0;
+    for (const f of frequencies) value += Math.sin(2 * Math.PI * f * t) + 0.15 * Math.sin(4 * Math.PI * f * t);
+    const edge = Math.min(1, i / fade, (length - i) / fade);
+    out[offset + i] += value * gain * edge;
+  }
 }
 
 function renderMusic(totalSeconds) {
   const total = Math.floor(totalSeconds * SAMPLE_RATE);
   const out = new Float32Array(total);
+  const noise = createNoise(7);
   const beat = 60 / BPM;
-  const chordLength = beat * 8;
-  for (let chordIndex = 0, start = 0; start < totalSeconds; chordIndex++, start += chordLength) {
-    const chord = CHORDS[chordIndex % CHORDS.length];
-    const offset = Math.floor(start * SAMPLE_RATE);
-    const length = Math.min(Math.floor((chordLength + 1.5) * SAMPLE_RATE), total - offset);
-    const padFrequencies = [];
-    for (const note of chord.slice(1)) {
-      for (const detune of [-0.12, 0.12]) padFrequencies.push(noteFrequency(note) * 2 ** (detune / 12));
-    }
-    const bassFrequency = noteFrequency(chord[0] - 12);
-    const fullLength = Math.floor((chordLength + 1.5) * SAMPLE_RATE);
-    for (let i = 0; i < length; i++) {
-      const t = i / SAMPLE_RATE;
-      let pad = 0;
-      for (const f of padFrequencies) {
-        pad += (Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(4 * Math.PI * f * t + 0.3)) * 0.05;
-      }
-      const bass = Math.sin(2 * Math.PI * bassFrequency * t) * 0.09;
-      out[offset + i] += (pad + bass) * envelope(i, fullLength, 1.2, 2.0);
-    }
-    const arpeggio = [...chord.slice(1), chord[2] + 12];
-    for (let step = 0; step < 16; step++) {
-      const noteStart = start + (step * beat) / 2;
-      if (noteStart >= totalSeconds) break;
-      const noteOffset = Math.floor(noteStart * SAMPLE_RATE);
-      const noteLength = Math.min(Math.floor(1.6 * SAMPLE_RATE), total - noteOffset);
-      const f = noteFrequency(arpeggio[(step * 3) % arpeggio.length] + 12);
-      for (let i = 0; i < noteLength; i++) {
-        const t = i / SAMPLE_RATE;
-        const attack = i < 80 ? i / 80 : 1;
-        out[noteOffset + i] += (Math.sin(2 * Math.PI * f * t) + 0.2 * Math.sin(6 * Math.PI * f * t)) * Math.exp(-t * 4.5) * 0.045 * attack;
-      }
+  const eighth = beat / 2;
+  const barLength = beat * 4;
+  for (let bar = 0, start = 0; start < totalSeconds; bar++, start += barLength) {
+    const chord = CHORDS[bar % CHORDS.length];
+    const phrase = Math.floor(bar / CHORDS.length);
+    addPad(out, start, chord, barLength, 0.012);
+    for (let step = 0; step < 8; step++) {
+      const time = start + step * eighth;
+      if (time >= totalSeconds) break;
+      const bassOffset = BASS_PATTERN[step];
+      if (bassOffset !== null) addBass(out, time, chord[0] - 12 + bassOffset, 0.11, eighth * 0.9);
+      addPluck(out, time, chord[1 + (step % 3)], 0.035, 9);
+      if (step % 4 === 0) addKick(out, time, 0.22);
+      if (step === 2 || step === 6) addClap(out, time, 0.05, noise);
+      addNoiseHit(out, time, step % 2 === 0 ? 0.02 : 0.03, 70, noise);
+      const melodyNote = MELODY[bar % MELODY.length][step];
+      if (phrase % 2 === 1 && melodyNote !== null) addPluck(out, time, melodyNote, 0.05, 5);
     }
   }
-  const fadeIn = SAMPLE_RATE;
+  const fadeIn = Math.floor(0.3 * SAMPLE_RATE);
   const fadeOut = 3 * SAMPLE_RATE;
   let peak = 0;
   for (let i = 0; i < total; i++) {
