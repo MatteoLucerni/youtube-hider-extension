@@ -42,7 +42,7 @@ const NARRATION = {
   formats: 'Shorts, Mixes, playlists and live streams? Gone, with a single switch.',
   words: 'On the Lists tab, type any word you are tired of seeing. Every video with that word in its title is hidden.',
   manage: 'And when your lists grow, manage thousands of channels on one page. Paste them in, check the preview, and add them all at once.',
-  outro: 'YouTube Hider. Free on the Chrome Web Store.',
+  outro: 'YouTube Hider. A free extension for your browser.',
 };
 
 const POPUP_STAGE_CSS = `
@@ -600,7 +600,7 @@ img{width:152px;height:auto}
 h1{margin:28px 0 0;font:700 46px/1.1 Display,sans-serif;color:#ebebeb;letter-spacing:-.02em}
 h1 span{color:#8ab4f8}
 p{margin:14px 0 0;font:500 22px/1.4 Body,sans-serif;color:#8ab4f8}
-</style></head><body><img src="${dataUrl(LOGO_PATH, 'image/png')}" alt=""><h1>YouTube <span>Hider</span></h1><p>Free on the Chrome Web Store</p></body></html>`);
+</style></head><body><img src="${dataUrl(LOGO_PATH, 'image/png')}" alt=""><h1>YouTube <span>Hider</span></h1><p>A free extension for your browser</p></body></html>`);
   await page.evaluate(() => document.fonts.ready);
   const file = path.join(WORK_DIR, 'outro.png');
   await page.screenshot({ path: file, clip: { x: 0, y: 0, ...VIEWPORT } });
