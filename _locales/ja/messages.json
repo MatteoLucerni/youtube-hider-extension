@@ -726,6 +726,9 @@
   "reasonLiveStream": {
     "message": "ライブ配信"
   },
+  "reasonPastLiveStream": {
+    "message": "配信済みのライブ"
+  },
   "reasonBlacklistedChannel": {
     "message": "Blacklist のチャンネル"
   },

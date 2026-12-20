@@ -6,7 +6,7 @@ Retirez automatiquement les vidéos déjà vues, filtrez par nombre de vues ou d
 ✔ Gérez vos vidéos marquées depuis une page dédiée : recherche, suppression, annulation, export et import
 ✔ Filtrez les vidéos par nombre de vues : trop peu, trop, ou les deux
 ✔ Masquez par date de mise en ligne : retirez les vidéos trop récentes, trop anciennes, ou les deux
-✔ Retirez les Shorts, les Mix, les playlists et les directs
+✔ Retirez les Shorts, les Mix, les playlists et les directs, y compris les directs terminés, dans toutes les langues de YouTube
 ✔ Mettez des chaînes ou des mots du titre dans la Whitelist pour les exempter de tous les filtres
 ✔ Mettez des chaînes ou des mots du titre dans la Blacklist pour les masquer toujours
 ✔ Choisissez de masquer complètement le contenu filtré ou de l'assombrir avec un voile qui affiche la raison du filtre

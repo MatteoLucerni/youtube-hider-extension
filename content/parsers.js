@@ -1344,7 +1344,91 @@ const COMPACT_VIEW_TEMPLATE_ALIASES = {
   'zh-Hant-HK': 'en',
 };
 
+const PAST_STREAM_MARKERS_BY_LOCALE = {
+  'af-ZA': ['gestroom'],
+  'az-Latn-AZ': ['yayım vaxtı'],
+  'id-ID': ['streaming'],
+  'ms-MY': ['distrim pada'],
+  'bs-Latn-BA': ['preneseno prije'],
+  'ca-ES': ['emès fa'],
+  'cs-CZ': ['vysíláno před'],
+  'da-DK': ['blev streamet'],
+  'de-DE': ['gestreamt'],
+  'et-EE': ['otseülekanne toimus'],
+  'en-GB': ['streamed'],
+  en: ['streamed'],
+  'es-ES': ['emitido hace'],
+  'es-419': ['transmitido hace'],
+  'eu-ES': ['igorri zen zuzenean'],
+  'fil-PH': ['nai-stream'],
+  'fr-FR': ['diffusé il y a'],
+  'gl-ES': ['emitiuse hai'],
+  'hr-HR': ['vrijeme streaminga: prije'],
+  'zu-ZA': ['kusakazwe'],
+  'is-IS': ['streymt fyrir'],
+  'it-IT': ['trasmesso in streaming'],
+  'sw-TZ': ['ilitiririshwa'],
+  'lv-LV': ['straumēts: pirms'],
+  'lt-LT': ['perduota srautu prieš'],
+  'hu-HU': ['streamelve'],
+  'nl-NL': ['gestreamd'],
+  'nb-NO': ['strømmet for'],
+  'uz-Latn-UZ': ['translatsiya', 'oldin tugagan'],
+  'pl-PL': ['transmisja odbyła się'],
+  'pt-PT': ['transmitido há'],
+  'pt-BR': ['transmitido há'],
+  'ro-RO': ['transmis live acum'],
+  'sq-AL': ['transmetuar'],
+  'sk-SK': ['streamované pred'],
+  'sl-SI': ['pretočno predvajano pred'],
+  'sr-Latn-RS': ['strimovano: pre'],
+  'fi-FI': ['striimattu'],
+  'sv-SE': ['streamat för'],
+  'vi-VN': ['phát trực tiếp'],
+  'tr-TR': ['önce yayınlandı'],
+  'be-BY': ['трансляцыя адбывалася'],
+  'bg-BG': ['предавано поточно преди'],
+  'ky-KG': ['мурун көрсөтүлдү'],
+  'kk-KZ': ['көрсетілген уақыты'],
+  'mk-MK': ['стримувано пред'],
+  'mn-MN': ['өмнө дамжууллаа'],
+  'ru-RU': ['трансляция закончилась'],
+  'sr-Cyrl-RS': ['стримовано: пре'],
+  'uk-UA': ['трансляція відбулася'],
+  'el-GR': ['μεταδόθηκε πριν από'],
+  'hy-AM': ['հեռարձակումն ավարտվել է'],
+  'he-IL': ['שודר לפני'],
+  'ur-PK': ['سلسلہ بندی کا وقت'],
+  ar: ['تم البث'],
+  'fa-IR': ['پخش جریانی', 'پیش انجام شد'],
+  'ne-NP': ['स्ट्रिम गरिएको'],
+  'mr-IN': ['वाजता प्रवाहित केला'],
+  'hi-IN': ['पहले स्ट्रीम किया गया'],
+  'as-IN': ['পূৰ্বেত ষ্ট্ৰীম কৰা হৈছিল'],
+  'bn-BD': ['আগে এ স্ট্রীম হয়েছে'],
+  'pa-Guru-IN': ['ਪਹਿਲਾਂ ਸਟ੍ਰੀਮ ਕੀਤਾ ਗਿਆ'],
+  'gu-IN': ['પહેલાં સ્ટ્રીમ કરાયેલો'],
+  'or-IN': ['ପୂର୍ବେରେ ଷ୍ଟ୍ରିମ୍ ହେଉଛି'],
+  'ta-IN': ['ஸ்ட்ரீம் செய்யப்பட்டது'],
+  'te-IN': ['క్రితం స్ట్రీమ్ అయ్యింది'],
+  'kn-IN': ['ಹಿಂದೆ ಸ್ಟ್ರೀಮ್ ಮಾಡಲಾಗಿದೆ'],
+  'ml-IN': ['മുമ്പ് സ്ട്രീം ചെയ്തു'],
+  'si-LK': ['ප්රවාහය කළේ'],
+  'th-TH': ['สตรีมแล้วเมื่อ'],
+  'lo-LA': ['ຖ່າຍທອດເມື່ອ'],
+  'my-MM': ['က ထုတ်လွှင့်ခဲ့သည်'],
+  'ka-GE': ['სტრიმინგი შესრულდა'],
+  'am-ET': ['የተለቀቀው'],
+  'km-KH': ['បានផ្សាយផ្ទាល់'],
+  'zh-Hans-CN': ['直播时间：'],
+  'zh-Hant-TW': ['直播時間：'],
+  'zh-Hant-HK': ['前曾經串流'],
+  'ja-JP': ['に配信済み'],
+  'ko-KR': ['스트리밍 시간'],
+};
+
 const compiledUploadAgeTemplates = {};
+const compiledPastStreamMarkers = {};
 const compiledUploadAgePhrases = {};
 const compiledCompactViewTemplates = {};
 
@@ -1927,6 +2011,54 @@ function resolveUploadAgeFromSpans(spans, locale = getPageLocale()) {
   return last;
 }
 
+const ZERO_WIDTH_REGEX = /[\u200b-\u200d\u2060\ufeff]/g;
+
+function normalizePastStreamText(text) {
+  const cleaned = String(text).normalize('NFC').replace(ZERO_WIDTH_REGEX, '');
+  return normalizeLocaleTemplateInput(cleaned).toLowerCase();
+}
+
+function getPastStreamMarkers(locale) {
+  if (!compiledPastStreamMarkers[locale]) {
+    const keys = Object.keys(PAST_STREAM_MARKERS_BY_LOCALE);
+    let selected = locale && PAST_STREAM_MARKERS_BY_LOCALE[locale] ? [locale] : [];
+    if (!selected.length && locale) {
+      const base = locale.split('-')[0].toLowerCase();
+      selected = keys.filter(key => key.split('-')[0].toLowerCase() === base);
+    }
+    if (!selected.length) selected = keys;
+    const markers = new Set();
+    selected.forEach(key => {
+      PAST_STREAM_MARKERS_BY_LOCALE[key].forEach(marker => {
+        markers.add(normalizePastStreamText(marker));
+      });
+    });
+    compiledPastStreamMarkers[locale] = Array.from(markers);
+  }
+  return compiledPastStreamMarkers[locale];
+}
+
+function isPastStreamDateText(text, locale = getPageLocale()) {
+  const s = normalizePastStreamText(text || '');
+  if (!s) return false;
+  return getPastStreamMarkers(locale || '').some(
+    marker => s.length > marker.length && (s.startsWith(marker) || s.endsWith(marker)),
+  );
+}
+
+function findPastStreamSpan(spans, locale = getPageLocale()) {
+  const list = Array.from(spans || []);
+  for (let i = list.length - 1; i >= 0; i--) {
+    const parts = (list[i].textContent || '')
+      .split(/[·•]/)
+      .map(part => part.trim())
+      .filter(Boolean);
+    if (!parts.length) continue;
+    return isPastStreamDateText(parts[parts.length - 1], locale) ? list[i] : null;
+  }
+  return null;
+}
+
 const ytVideoChannelCache = {};
 const YT_HIDER_CACHE_ATTR = 'data-yt-hider-channel-cache';
 
@@ -2172,6 +2304,8 @@ if (typeof module !== 'undefined' && module.exports) {
     extractNumberAndSuffix,
     extractUploadAgeDays,
     resolveUploadAgeFromSpans,
+    isPastStreamDateText,
+    findPastStreamSpan,
     parseWatchProgressCache,
   };
 }

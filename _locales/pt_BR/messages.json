@@ -1212,6 +1212,9 @@
   "reasonLiveStream": {
     "message": "Live"
   },
+  "reasonPastLiveStream": {
+    "message": "Live encerrada"
+  },
   "reasonBlacklistedChannel": {
     "message": "Canal na Blacklist"
   },

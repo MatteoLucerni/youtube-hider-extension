@@ -9,6 +9,8 @@ const {
   extractUploadAgeDays,
   resolveUploadAgeFromSpans,
   parseWatchProgressCache,
+  isPastStreamDateText,
+  findPastStreamSpan,
 } = require('../content/parsers.js');
 
 // resolveUploadAgeFromSpans reads span.textContent, so plain objects suffice.
@@ -367,4 +369,124 @@ test('parseWatchProgressCache: drops playlist ids, zero, non-numeric and malform
   assert.deepEqual(parseWatchProgressCache('not json'), {});
   assert.deepEqual(parseWatchProgressCache('["DxLLvVy_Sn8"]'), {});
   assert.deepEqual(parseWatchProgressCache(null), {});
+});
+
+const PAST_STREAM_CASES = [
+    ['af-ZA', 'Gestroom 3 dae gelede', 'Gestroom 3 md. gelede', '1 dag gelede'],
+    ['az-Latn-AZ', 'Yayım vaxtı: 3 gün əvvəl', 'Yayım vaxtı: 3 ay əvvəl', '10 gün əvvəl'],
+    ['id-ID', 'Streaming 1 jam lalu', 'Streaming 1 thn lalu', '1 h lalu'],
+    ['ms-MY', 'Distrim pada 1 jam lalu', 'Distrim pada 3 bln lalu', '1 hari lalu'],
+    ['bs-Latn-BA', 'Preneseno prije 4 dana', 'Preneseno prije 3 mj.', 'prije 10 dana'],
+    ['ca-ES', 'Emès fa 3 dies', 'Emès fa 3 mesos', 'fa 1 dia'],
+    ['cs-CZ', 'Vysíláno před 1 h', 'Vysíláno před 3 měs.', 'před 6 dny'],
+    ['da-DK', 'Blev streamet 1 time siden', 'Blev streamet 1 år siden', '6 dage siden'],
+    ['de-DE', 'vor 1 Std. gestreamt', 'vor 3\u00a0Monaten gestreamt', 'vor 6 Tagen'],
+    ['et-EE', 'Otseülekanne toimus 3 p eest', 'Otseülekanne toimus 3 kuu eest', '6 p eest'],
+    ['en-GB', 'Streamed 1 hr ago', 'Streamed 3 mo ago', '6 days ago'],
+    ['en', 'Streamed 1h ago', 'Streamed 3mo ago', '6d ago'],
+    ['es-ES', 'Emitido hace 1 h', 'Emitido hace 3 m', 'hace 10 d'],
+    ['es-419', 'Transmitido hace 1 h', 'Transmitido hace 3 m', 'hace 10 días'],
+    ['eu-ES', 'duela 3 egun igorri zen zuzenean', 'duela 3 hilabete igorri zen zuzenean', 'duela 6 egun'],
+    ['fil-PH', 'Nai-stream 1 oras ang nakalipas', 'Nai-stream 3 buwan ang nakalipas', '6 (na) araw ang nakalipas'],
+    ['fr-FR', 'Diffusé il y a 3\u00a0j', 'Diffusé il y a 3 m.', 'il y a 6\u00a0j'],
+    ['gl-ES', 'Emitiuse hai 3 días', 'Emitiuse hai 3 meses', 'hai 6 días'],
+    ['hr-HR', 'Vrijeme streaminga: prije 3 dana', 'Vrijeme streaminga: prije 3 mj.', 'prije 6 dana'],
+    ['zu-ZA', 'Kusakazwe 3 izinsuku ezedlule', 'Kusakazwe 3 izinyanga ezedlule', '6 izinsuku ezedlule'],
+    ['is-IS', 'Streymt fyrir 3 dögum', 'Streymt fyrir 3 mán.', 'fyrir 6 dögum'],
+    ['it-IT', 'Trasmesso in streaming 1 h fa', 'Trasmesso in streaming 3 mesi fa', '10 gg fa'],
+    ['sw-TZ', 'Ilitiririshwa siku 4 zilizopita', 'Ilitiririshwa miezi 3 iliyopita', 'siku 6 zilizopita'],
+    ['lv-LV', 'Straumēts: pirms 4 d.', 'Straumēts: pirms 3 mēn.', 'pirms 6 d.'],
+    ['lt-LT', 'Perduota srautu prieš 4 d.', 'Perduota srautu prieš 3 mėn.', 'prieš 6 d.'],
+    ['hu-HU', 'Streamelve 4 napja', 'Streamelve 3 hónappal ezelőtt', '6 napja'],
+    ['nl-NL', 'Gestreamd: 1 uur geleden', 'Gestreamd: 3 maanden geleden', '6 dgn geleden'],
+    ['nb-NO', 'Strømmet for 1 t siden', 'Strømmet for 3 md. siden', 'for 1 d. siden'],
+    ['uz-Latn-UZ', 'Translatsiya 3 kun oldin tugagan', 'Translatsiya 3 oy oldin tugagan', '6 kun oldin'],
+    ['pl-PL', 'Transmisja odbyła się 1 godz. temu', 'Transmisja odbyła się 3 mies. temu', '6 dni temu'],
+    ['pt-PT', 'Transmitido há 3 dias', 'Transmitido há 3 meses', 'há 6 dias'],
+    ['pt-BR', 'Transmitido há 1 h', 'Transmitido há 3 meses', 'há 6 dias'],
+    ['ro-RO', 'Transmis live acum 1 h', 'Transmis live acum 3 luni', 'acum 6 zile'],
+    ['sq-AL', 'Transmetuar 3 ditë më parë', 'Transmetuar 3 muaj më parë', '6 ditë më parë'],
+    ['sk-SK', 'Streamované pred 4 d.', 'Streamované pred 3 mes.', 'pred 6 d.'],
+    ['sl-SI', 'Pretočno predvajano pred 3 dnevi', 'Pretočno predvajano pred 3 mes.', 'pred 6 dnevi'],
+    ['sr-Latn-RS', 'Strimovano: pre 3 d.', 'Strimovano: pre 3 god.', 'pre 10 d.'],
+    ['fi-FI', 'Striimattu 3 pv sitten', 'Striimattu 1 v sitten', '6 pv sitten'],
+    ['sv-SE', 'Streamat för 1 tim sedan', 'Streamat för 3 mån. sen', 'för\u00a06\u00a0d sedan'],
+    ['vi-VN', 'Phát trực tiếp 1 giờ trước', 'Phát trực tiếp 3 tháng trước', '6 ngày trước'],
+    ['tr-TR', '3 gün önce yayınlandı', '3 ay önce yayınlandı', '6 gün önce'],
+    ['be-BY', 'Трансляцыя адбывалася 3 дні таму', 'Трансляцыя адбывалася 3 мес. таму', '10 дзён таму'],
+    ['bg-BG', 'Предавано поточно преди 3 дни', 'Предавано поточно преди 3 м.', 'преди 6 дни'],
+    ['ky-KG', '3 күн мурун көрсөтүлдү', '3 ай мурун көрсөтүлдү', '6 күн мурун'],
+    ['kk-KZ', 'Көрсетілген уақыты: 3 күн бұрын', 'Көрсетілген уақыты: 3 ай бұрын', '10 күн бұрын'],
+    ['mk-MK', 'Стримувано пред 3 дена', 'Стримувано пред 3 месеци', 'пред 6 дена'],
+    ['mn-MN', '1 ц өмнө дамжууллаа', '3 сарын өмнө дамжууллаа', '6 өдрийн өмнө'],
+    ['ru-RU', 'Трансляция закончилась 1 ч назад', 'Трансляция закончилась 3 мес. назад', '10 дн. назад'],
+    ['sr-Cyrl-RS', 'Стримовано: пре 3 д.', 'Стримовано: пре 1 год.', 'пре 6 д.'],
+    ['uk-UA', 'Трансляція відбулася 3 дн. тому', 'Трансляція відбулася 3 міс. тому', '6 дн. тому'],
+    ['el-GR', 'Μεταδόθηκε πριν από 4 ημ.', 'Μεταδόθηκε πριν από 3 μήνες', 'πριν από 6 ημ.'],
+    ['hy-AM', 'Հեռարձակումն ավարտվել է 3 օր առաջ', 'Հեռարձակումն ավարտվել է 3 ամիս առաջ', '6 օր առաջ'],
+    ['he-IL', 'שודר לפני 3 ימים', 'שודר לפני 3 חודשים', 'לפני 6 ימים'],
+    ['ur-PK', 'سلسلہ بندی کا وقت 3 دن پہلے', 'سلسلہ بندی کا وقت 3 ماہ قبل', '6 دن پہلے'],
+    ['ar', 'تم البث قبل ساعة واحدة', 'تم البث خلال 3 أشهر', 'قبل 10 أيام'],
+    ['fa-IR', 'پخش جریانی 4 روز پیش انجام شد', 'پخش جریانی 3 ماه پیش انجام شد', '6 روز پیش'],
+    ['ne-NP', '3 दिन पहिले स्ट्रिम गरिएको', '3 महिना पहिले स्ट्रिम गरिएको', '6 दिन पहिले'],
+    ['mr-IN', '3 दिवसांपूर्वी वाजता प्रवाहित केला', '3 महिन्यांपूर्वी वाजता प्रवाहित केला', '6 दिवसांपूर्वी'],
+    ['hi-IN', '1 घं॰ पहले स्ट्रीम किया गया', '3 माह पहले स्ट्रीम किया गया', '6 दिन पहले'],
+    ['as-IN', '3 দিন পূৰ্বেত ষ্ট্ৰীম কৰা হৈছিল', '3 মাহ পূৰ্বেত ষ্ট্ৰীম কৰা হৈছিল', '6 দিন পূৰ্বে'],
+    ['bn-BD', '4 দিন আগে এ স্ট্রীম হয়েছে', '3 মাস আগে এ স্ট্রীম হয়েছে', '6 দিন আগে'],
+    ['pa-Guru-IN', '3 ਦਿਨ ਪਹਿਲਾਂ ਸਟ੍ਰੀਮ ਕੀਤਾ ਗਿਆ', '3 ਮਹੀਨੇ ਪਹਿਲਾਂ ਸਟ੍ਰੀਮ ਕੀਤਾ ਗਿਆ', '6 ਦਿਨ ਪਹਿਲਾਂ'],
+    ['gu-IN', '3 દિવસ પહેલાં સ્ટ્રીમ કરાયેલો', '3 મહિના પહેલાં સ્ટ્રીમ કરાયેલો', '6 દિવસ પહેલાં'],
+    ['or-IN', '3 ଦିନ ପୂର୍ବେରେ ଷ୍ଟ୍ରିମ୍ ହେଉଛି', '3 ମା. ପୂର୍ବେରେ ଷ୍ଟ୍ରିମ୍ ହେଉଛି', '6 ଦିନ ପୂର୍ବେ'],
+    ['ta-IN', 'ஸ்ட்ரீம் செய்யப்பட்டது: 3 நாட்களுக்கு முன்', 'ஸ்ட்ரீம் செய்யப்பட்டது: 3 மாத. முன்', '6 நாட்களுக்கு முன்'],
+    ['te-IN', '3 రోజుల క్రితం స్ట్రీమ్ అయ్యింది', '3 నెలల క్రితం స్ట్రీమ్ అయ్యింది', '6 రోజుల క్రితం'],
+    ['kn-IN', '3 ದಿನಗಳ ಹಿಂದೆ ಸ್ಟ್ರೀಮ್ ಮಾಡಲಾಗಿದೆ', '3 ತಿಂಗಳುಗಳ ಹಿಂದೆ ಸ್ಟ್ರೀಮ್ ಮಾಡಲಾಗಿದೆ', '6 ದಿನಗಳ ಹಿಂದೆ'],
+    ['ml-IN', '3 ദിവസം മുമ്പ് സ്\u200cട്രീം ചെയ്തു', '3 മാസം മുമ്പ് സ്\u200cട്രീം ചെയ്തു', '6 ദിവസം മുമ്പ്'],
+    ['si-LK', 'ප්\u200dරවාහය කළේ දින 3කට පෙර', 'ප්\u200dරවාහය කළේ වසර 1කට පෙර', 'දින 6කට පෙර'],
+    ['th-TH', 'สตรีมแล้วเมื่อ 1 ชม. ที่แล้ว', 'สตรีมแล้วเมื่อ 3 เดือนที่แล้ว', '6 วันที่แล้ว'],
+    ['lo-LA', 'ຖ່າຍທອດເມື່ອ 3 ມື້ກ່ອນ', 'ຖ່າຍທອດເມື່ອ 3 ດ. ກ່ອນ', '6 ມື້ກ່ອນ'],
+    ['my-MM', 'ပြီးခဲ့သည့် 3 ရက် က ထုတ်လွှင့်ခဲ့သည်', 'ပြီးခဲ့သည့် 3 လ က ထုတ်လွှင့်ခဲ့သည်', 'ပြီးခဲ့သည့် 6 ရက်'],
+    ['ka-GE', 'სტრიმინგი შესრულდა 4 დღის წინ', 'სტრიმინგი შესრულდა 3 თვის წინ', '6 დღის წინ'],
+    ['am-ET', 'የተለቀቀው ከ3 ቀኖች በፊት', 'የተለቀቀው ከ3 ወራት በፊት', 'ከ6 ቀኖች በፊት'],
+    ['km-KH', 'បាន\u200bផ្សាយផ្ទាល់ 4 ថ្ងៃ\u200b\u200bមុន', 'បាន\u200bផ្សាយផ្ទាល់ 3 ខែមុន', '6 ថ្ងៃ\u200b\u200bមុន'],
+    ['zh-Hans-CN', '直播时间：1小时前', '直播时间：3个月前', '6天前'],
+    ['zh-Hant-TW', '直播時間：3 天前', '直播時間：3 個月前', '6 天前'],
+    ['zh-Hant-HK', '4 日前曾經串流', '3 個月前曾經串流', '6 日前'],
+    ['ja-JP', '3 日前 に配信済み', '3 か月前 に配信済み', '6 日前'],
+    ['ko-KR', '스트리밍 시간: 3일 전', '스트리밍 시간: 3개월 전', '6일 전'],
+];
+
+test('past live streams are recognized in every interface language', () => {
+  for (const [locale, recent, older, upload] of PAST_STREAM_CASES) {
+    assert.equal(isPastStreamDateText(recent, locale), true, `${locale}: ${recent}`);
+    assert.equal(isPastStreamDateText(older, locale), true, `${locale}: ${older}`);
+    assert.equal(isPastStreamDateText(upload, locale), false, `${locale}: ${upload}`);
+  }
+});
+
+test('a regular upload date never matches the past stream marker of any language', () => {
+  for (const [, , , upload] of PAST_STREAM_CASES) {
+    assert.equal(isPastStreamDateText(upload, 'xx'), false, upload);
+  }
+});
+
+test('past live streams are recognized when the page locale has no table', () => {
+  assert.equal(isPastStreamDateText('Streamed 3mo ago', ''), true);
+  assert.equal(isPastStreamDateText('Trasmesso in streaming 1 h fa', 'xx-YY'), true);
+  assert.equal(isPastStreamDateText('Transmitido hace 3 m', 'es-MX'), true);
+});
+
+test('only the date part of the metadata is checked for a past stream', () => {
+  assert.equal(
+    findPastStreamSpan(spans('Streamed Highlights', '1.5M views', '3mo ago'), 'en'),
+    null,
+  );
+  assert.equal(findPastStreamSpan(spans('Streaming Bola', '3 bln lalu'), 'id-ID'), null);
+  const metadata = spans('Linus Tech Tips', '1.5M views', 'Streamed 3mo ago');
+  assert.equal(findPastStreamSpan(metadata, 'en'), metadata[2]);
+  const byline = spans('Linus Tech Tips · 226K views · Streamed 1 day ago');
+  assert.equal(findPastStreamSpan(byline, 'en'), byline[0]);
+});
+
+test('the bare marker without a date is not a past stream', () => {
+  assert.equal(isPastStreamDateText('Streamed', 'en'), false);
+  assert.equal(isPastStreamDateText('', 'en'), false);
 });

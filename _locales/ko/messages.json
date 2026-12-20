@@ -726,6 +726,9 @@
   "reasonLiveStream": {
     "message": "실시간 스트림"
   },
+  "reasonPastLiveStream": {
+    "message": "종료된 실시간 스트림"
+  },
   "reasonBlacklistedChannel": {
     "message": "Blacklist 채널"
   },

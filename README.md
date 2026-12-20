@@ -68,7 +68,7 @@ Selectively remove content types from your YouTube feed with the switches of the
 - **Shorts** - removes the Shorts shelf and navigation tab; **Shorts in Search results** also removes them from search results
 - **Mixes** - removes YouTube Mix playlists from feed, search results and related sidebar
 - **Playlists** - removes playlists from feed, search results and related sidebar
-- **Lives** - removes live streams from your feed and search results
+- **Lives** - removes live streams from your feed and search results, both the ones live right now and past streams ("Streamed 3 days ago"), recognized in every YouTube interface language
 
 ### Filter Mode
 

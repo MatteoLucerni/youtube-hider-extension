@@ -1,5 +1,17 @@
 # Changelog
 
+### Version 4.1.0
+
+**Added**
+
+- **Hide Lives now also hides past live streams**, the videos YouTube labels "Streamed 3 days ago", on every page where it already hides streams that are live right now. They are recognized in all 80 YouTube interface languages, from the label YouTube itself shows ("Trasmesso in streaming", "gestreamt", "直播时间", ...). In Dim mode their badge reads "Past live stream". Requested in issue #53
+
+### Version 4.0.3
+
+**Fixed**
+
+- When YouTube refreshed the Home feed, for example after clicking the YouTube logo, it reused the existing video cards for new videos, and a new video could inherit the filter of the old one that was on its card before. In Hide mode that kept a new, recent video hidden. The extension now notices when a card shows a different video and filters it again from scratch
+
 ### Version 4.0.2
 
 **Fixed**

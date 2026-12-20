@@ -6,7 +6,7 @@ Entferne gesehene Videos automatisch, filtere nach Aufrufen oder Upload-Datum un
 ✔ Markierte Videos auf einer eigenen Seite verwalten: suchen, entfernen, rückgängig machen, exportieren und importieren
 ✔ Videos nach Aufrufzahl filtern: zu wenige, zu viele oder beides
 ✔ Nach Upload-Datum ausblenden: zu neue Videos, zu alte oder beides entfernen
-✔ Shorts, Mixe, Playlists und Livestreams entfernen
+✔ Shorts, Mixe, Playlists und Livestreams entfernen, auch beendete Streams, in jeder YouTube-Sprache
 ✔ Kanäle oder Wörter im Titel auf die Whitelist setzen, um sie von allen Filtern auszunehmen
 ✔ Kanäle oder Wörter im Titel auf die Blacklist setzen, um sie immer auszublenden
 ✔ Gefilterte Inhalte ganz ausblenden oder mit einer Ebene abdunkeln, die den Filtergrund anzeigt

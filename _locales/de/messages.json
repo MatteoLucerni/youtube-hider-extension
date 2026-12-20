@@ -969,6 +969,9 @@
   "reasonLiveStream": {
     "message": "Livestream"
   },
+  "reasonPastLiveStream": {
+    "message": "Beendeter Livestream"
+  },
   "reasonBlacklistedChannel": {
     "message": "Kanal auf der Blacklist"
   },
