@@ -27,10 +27,21 @@ function pickStorageChanges(changes, area) {
   return Object.keys(picked).length ? picked : null;
 }
 
+const channelListSets = new WeakMap();
+
+function getChannelListSet(list) {
+  const cached = channelListSets.get(list);
+  if (cached && cached.length === list.length) return cached.set;
+  const set = new Set(list);
+  channelListSets.set(list, { length: list.length, set });
+  return set;
+}
+
 function channelListIncludes(channel, list) {
   if (!channel || !Array.isArray(list)) return false;
-  if (Array.isArray(channel)) return channel.some(c => list.includes(c));
-  return list.includes(channel);
+  const set = getChannelListSet(list);
+  if (Array.isArray(channel)) return channel.some(c => set.has(c));
+  return set.has(channel);
 }
 
 function computeWhitelistUpdate(
@@ -110,15 +121,22 @@ function titleContainsKeyword(haystack, key) {
   return false;
 }
 
+const titleKeywordKeys = new WeakMap();
+
+function getTitleKeywordKeys(keywords) {
+  const cached = titleKeywordKeys.get(keywords);
+  if (cached && cached.length === keywords.length) return cached;
+  const keys = keywords.map(titleKeywordKey);
+  titleKeywordKeys.set(keywords, keys);
+  return keys;
+}
+
 function findTitleKeywordMatch(title, keywords) {
   if (!Array.isArray(keywords) || !keywords.length) return null;
   const haystack = typeof title === 'string' ? title.replace(/\s+/g, ' ').toLowerCase() : '';
   if (!haystack) return null;
-  const match = keywords.find(k => {
-    const key = titleKeywordKey(k);
-    return !!key && titleContainsKeyword(haystack, key);
-  });
-  return match === undefined ? null : match;
+  const index = getTitleKeywordKeys(keywords).findIndex(key => !!key && titleContainsKeyword(haystack, key));
+  return index === -1 ? null : keywords[index];
 }
 
 function titleMatchesKeyword(title, keywords) {

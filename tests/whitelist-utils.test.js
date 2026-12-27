@@ -16,6 +16,7 @@ const {
   computeMarkedWatchedUpdate,
   normalizeMarkedWatchedMetaEntry,
   pruneMarkedWatchedMeta,
+  channelListIncludes,
   normalizeTitleKeyword,
   titleKeywordListIncludes,
   findTitleKeywordMatch,
@@ -78,6 +79,30 @@ test('findTitleKeywordMatch: returns the first matching keyword as it was typed'
   assert.equal(findTitleKeywordMatch('What he said about the rain', ['AI']), null);
   assert.equal(findTitleKeywordMatch('', ['AI']), null);
   assert.equal(findTitleKeywordMatch('AI news', []), null);
+});
+
+test('channelListIncludes: finds one channel or any of several, and follows list changes', () => {
+  const list = ['/@one', '/@two'];
+  assert.equal(channelListIncludes('/@two', list), true);
+  assert.equal(channelListIncludes(['/@three', '/@one'], list), true);
+  assert.equal(channelListIncludes('/@three', list), false);
+  assert.equal(channelListIncludes('/@three', [...list, '/@three']), true);
+  assert.equal(channelListIncludes('/@two', list.filter(c => c !== '/@two')), false);
+  list.push('/@three');
+  assert.equal(channelListIncludes('/@three', list), true);
+  assert.equal(channelListIncludes(null, list), false);
+  assert.equal(channelListIncludes('/@one', undefined), false);
+});
+
+test('findTitleKeywordMatch: repeated lookups follow a replaced or extended list', () => {
+  const list = ['   ', 'Trailer'];
+  assert.equal(findTitleKeywordMatch('New trailer', list), 'Trailer');
+  assert.equal(findTitleKeywordMatch('New trailer', list), 'Trailer');
+  assert.equal(findTitleKeywordMatch('New reaction', list), null);
+  assert.equal(findTitleKeywordMatch('New reaction', [...list, 'Reaction']), 'Reaction');
+  assert.equal(findTitleKeywordMatch('New trailer', list.filter(k => k !== 'Trailer')), null);
+  list.push('Reaction');
+  assert.equal(findTitleKeywordMatch('New reaction', list), 'Reaction');
 });
 
 test('titleMatchesKeyword: phrases collapse whitespace, including non-breaking spaces', () => {
