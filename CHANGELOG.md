@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.2.2
+
+**Fixed**
+
+- On video and channel pages the extension filtered the page again about 9 times per second, for as long as the page stayed open. The Whitelist and Blacklist buttons next to Subscribe rewrote their own text on every pass, and the extension took that for a change made by YouTube. The buttons are now updated only when something changes. A slower check stays in place on these pages, 4 times per second for 3 seconds after the page changes and then once per second, so videos whose details arrive late are still filtered
+
 ### Version 4.2.1
 
 **Changed**

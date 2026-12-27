@@ -208,16 +208,16 @@ function updateInlineChannelActionButtonState(btn, prefix, channel, { isActive, 
   btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
 
   const tooltip = btn.querySelector(`.${prefix}-tooltip`);
-  if (tooltip) tooltip.textContent = tooltipText;
+  if (tooltip && tooltip.textContent !== tooltipText) tooltip.textContent = tooltipText;
 
   const icon = btn.querySelector(`.${prefix}-icon`);
   if (icon) {
-    icon.innerHTML = isActive ? iconMarkup : '';
+    if (icon.hasChildNodes() !== isActive) icon.innerHTML = isActive ? iconMarkup : '';
     icon.style.display = isActive ? 'inline-flex' : 'none';
   }
 
   const labelEl = btn.querySelector(`.${prefix}-label`);
-  if (labelEl) labelEl.textContent = label;
+  if (labelEl && labelEl.textContent !== label) labelEl.textContent = label;
 }
 
 function createInlineWhitelistButton(channel, isFlexibleActionsRow) {
