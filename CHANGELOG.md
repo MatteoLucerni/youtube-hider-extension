@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.2.0
+
+**Added**
+
+- **Hovering a video now shows when its channel is whitelisted.** On a video from a channel on your Channel Whitelist, the hover buttons show a green **Whitelisted** in place of **Blacklist**, next to **Watched**. Click it to take the channel off the whitelist, with the same 3-second **Undo** as the other buttons: nothing changes until the countdown ends. Nothing is visible until you hover, and on the channel's own page the button next to Subscribe still does this job
+
 ### Version 4.1.1
 
 **Changed**

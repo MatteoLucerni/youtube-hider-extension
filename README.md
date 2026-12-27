@@ -92,12 +92,14 @@ Exempt specific channels from every active filter - their videos are never hidde
 - The **inline "Whitelist" button** next to the Subscribe button on video and channel pages
 - The **Lists** tab of the popup, which shows the channel of the current page with **Whitelist channel** and **Blacklist channel** buttons (one row per channel on a video made by several channels), counts the listed channels, and opens the full list on the [Manage page](#manage-page), where channels can also be pasted in bulk
 
+Hovering a video from a whitelisted channel shows a green **"Whitelisted"** button at the top of its thumbnail, in place of "Blacklist". Clicking it takes the channel off the whitelist after a 3-second undo countdown, so a video never disappears before you can revert. It does not appear on the channel's own page, where the inline button next to Subscribe already does this.
+
 ### Channel Blacklist
 
 The opposite of Channel Whitelist: a blacklisted channel's videos are always hidden, everywhere, including Shorts, Mixes, Playlists and Lives, regardless of any other filter's own on/off state. A channel can never be on both lists at once, adding it to one removes it from the other. A channel can be blacklisted from three places, plus the Manage page:
 
 - The **inline "Blacklist" button** next to the inline "Whitelist" button on video and channel pages
-- A **hover "Blacklist" pill** that appears at the top of any video card's thumbnail on mouseover, filtered or not, with a 3-second undo countdown before the channel is actually written to the blacklist, so nothing disappears mid-countdown. Over a plain thumbnail the pill uses a solid dark style for readability; over an already-filtered/dimmed card it blends into the overlay instead
+- A **hover "Blacklist" pill** that appears at the top of any video card's thumbnail on mouseover, filtered or not (except for whitelisted channels, which show "Whitelisted" there instead), with a 3-second undo countdown before the channel is actually written to the blacklist, so nothing disappears mid-countdown. Over a plain thumbnail the pill uses a solid dark style for readability; over an already-filtered/dimmed card it blends into the overlay instead
 - The **Lists** tab of the popup, the same channel card used for the whitelist
 
 A filtered/dimmed overlay never carries its own "Blacklist" button, only "Whitelist" (or, for an already-blacklisted channel, "Unblacklist"); use the hover pill for adding a channel from any card, filtered or not.
@@ -139,7 +141,7 @@ A small gear button lives right in YouTube's own header (desktop only), next to 
 
 ### Hide On-Page Controls
 
-For a more discreet setup, enable **Hide on-page controls** in the **Settings** tab to remove all of the extension's on-screen elements from YouTube - the header settings button, the inline "Whitelist"/"Blacklist" buttons, the overlay's "Whitelist"/"Unblacklist"/"Unmark" button, and the hover "Blacklist"/"Watched" pill. Filtering keeps working in the background. This is the only way to hide the header button; there is no separate toggle for it.
+For a more discreet setup, enable **Hide on-page controls** in the **Settings** tab to remove all of the extension's on-screen elements from YouTube - the header settings button, the inline "Whitelist"/"Blacklist" buttons, the overlay's "Whitelist"/"Unblacklist"/"Unmark" button, and the hover "Blacklist"/"Whitelisted"/"Watched" pill. Filtering keeps working in the background. This is the only way to hide the header button; there is no separate toggle for it.
 
 ### Languages
 
@@ -222,7 +224,7 @@ youtube-hider-extension
 │   ├── parsers.js         View count, upload date and channel parsers
 │   ├── filters.js         Video hiding/filtering logic, Channel Whitelist and Unblacklist overlay buttons
 │   ├── channel-whitelist-button.js  Inline Whitelist button next to Subscribe
-│   ├── channel-blacklist-button.js  Inline Blacklist button and the hover Blacklist/Watched pill on video cards
+│   ├── channel-blacklist-button.js  Inline Blacklist button and the hover Blacklist/Whitelisted/Watched pill on video cards
 │   └── init.js            Page detection, observers, bootstrap
 ├── popup/
 │   ├── popup.html         Settings popup UI

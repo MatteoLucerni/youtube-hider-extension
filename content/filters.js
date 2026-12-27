@@ -134,10 +134,12 @@ function injectDimStyles() {
     .yt-hider-watched-btn.yt-hider-blacklist-btn--solid:hover {
       background: rgba(0, 0, 0, 0.92);
     }
+    .yt-hider-whitelist-btn.yt-hider-whitelist-btn--active,
     .yt-hider-whitelist-btn.yt-hider-whitelist-btn-pending {
       background: #123d2c;
       color: #8fe3ac;
     }
+    .yt-hider-whitelist-btn.yt-hider-whitelist-btn--active:hover,
     .yt-hider-whitelist-btn.yt-hider-whitelist-btn-pending:hover {
       background: #18513a;
     }
@@ -390,6 +392,60 @@ function createBlacklistButton(channel, onCommit) {
 
   btn.ytHiderCancelPending = () => {
     if (btn.classList.contains('yt-hider-blacklist-btn-pending')) {
+      cancelPending();
+      renderIdle();
+    }
+  };
+
+  return btn;
+}
+
+function createWhitelistedButton(channel, onCommit) {
+  const btn = document.createElement('button');
+  btn.className = 'yt-hider-whitelist-btn yt-hider-whitelist-btn--active';
+
+  let cancelCountdown = null;
+
+  const renderIdle = () => {
+    btn.classList.remove('yt-hider-whitelist-btn-pending');
+    btn.title = getText(isMultiChannel(channel) ? 'tooltipWhitelistRemoveMany' : 'tooltipWhitelistRemoveOne');
+    renderBadgeButtonLabel(btn, getText('buttonWhitelisted'));
+    btn.insertAdjacentHTML('beforeend', INLINE_WHITELIST_CHECK_ICON);
+  };
+  renderIdle();
+
+  const cancelPending = () => {
+    if (cancelCountdown) {
+      cancelCountdown();
+      cancelCountdown = null;
+    }
+  };
+
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (btn.classList.contains('yt-hider-whitelist-btn-pending')) {
+      cancelPending();
+      renderIdle();
+      return;
+    }
+
+    if (!isChannelExempt(channel)) return;
+
+    renderBadgeButtonLabel(btn, getText('buttonUndo'), true);
+    btn.removeAttribute('title');
+    btn.classList.add('yt-hider-whitelist-btn-pending');
+
+    cancelCountdown = startUndoCountdown(btn, () => {
+      cancelCountdown = null;
+      setChannelWhitelisted(channel, false);
+      if (onCommit) onCommit();
+    });
+  });
+
+  btn.ytHiderCancelPending = () => {
+    if (btn.classList.contains('yt-hider-whitelist-btn-pending')) {
       cancelPending();
       renderIdle();
     }

@@ -35,10 +35,14 @@ function injectInlineBlacklistStyles() {
       animation: yt-hider-blacklist-pill-in 180ms ease-out;
       transition: opacity 90ms ease-out;
     }
+    .yt-hider-blacklist-hover-wrapper .yt-hider-whitelist-btn,
     .yt-hider-blacklist-hover-wrapper .yt-hider-blacklist-btn,
     .yt-hider-blacklist-hover-wrapper .yt-hider-watched-btn {
       max-width: 100%;
       min-width: 0;
+    }
+    .yt-hider-blacklist-hover-wrapper.yt-hider-hover-pill-compact .yt-hider-whitelist-btn--active:not(.yt-hider-whitelist-btn-pending) svg {
+      display: none;
     }
     .yt-hider-blacklist-hover-wrapper .yt-hider-hover-pill-btn-dormant {
       visibility: hidden;
@@ -264,14 +268,29 @@ function isBlacklistHoverEligible(pathname) {
   return isHoverPillEligible(pathname) && prefs.channelBlacklistEnabled;
 }
 
+function isWhitelistedHoverEligible(channel, pathname) {
+  if (!isHoverPillEligible(pathname) || !isChannelExempt(channel)) return false;
+  const pageChannel = channelHandleFromPathname(pathname);
+  return !pageChannel || !channelListIncludes(channel, [pageChannel]);
+}
+
 function isMarkWatchedHoverEligible(pathname) {
   return isHoverPillEligible(pathname) && isMarkedWatchedActive(pathname);
 }
 
-const HOVER_PILL_PENDING_CLASSES = ['yt-hider-blacklist-btn-pending', 'yt-hider-watched-btn-pending'];
+const HOVER_PILL_PENDING_CLASSES = [
+  'yt-hider-whitelist-btn-pending',
+  'yt-hider-blacklist-btn-pending',
+  'yt-hider-watched-btn-pending',
+];
 
 function isHoverPillButtonPending(btn) {
   return HOVER_PILL_PENDING_CLASSES.some(cls => btn.classList.contains(cls));
+}
+
+function isHoverPillLabelCut(btn) {
+  const label = btn.querySelector('.yt-hider-whitelist-label');
+  return !!label && label.scrollWidth > label.clientWidth;
 }
 
 function isContainerAlreadyFiltered(container) {
@@ -370,7 +389,9 @@ function showBlacklistHoverButton(container, actions, quick) {
       ),
     );
   }
-  if (actions.channel) {
+  if (actions.whitelistedChannel) {
+    buttons.push(createWhitelistedButton(actions.whitelistedChannel, onCommit));
+  } else if (actions.channel) {
     buttons.push(createBlacklistButton(actions.channel, onCommit));
   }
 
@@ -397,6 +418,7 @@ function showBlacklistHoverButton(container, actions, quick) {
   hoverPillAnchor = anchor;
   hoverPillButtons = buttons;
   positionHoverPill();
+  if (buttons.some(isHoverPillLabelCut)) wrapper.classList.add('yt-hider-hover-pill-compact');
   startHoverPillWatchdog();
 }
 
@@ -413,16 +435,17 @@ function tryShowBlacklistHoverPill(target, quick) {
   if (hoverPillContainer === container && hoverPillEl) return;
   if (findDetachedHoverPill(container)) return;
 
-  const actions = { channel: null, videoId: null };
-  if (isBlacklistHoverEligible(pathname)) {
-    const ch = resolveChannelForElement(container);
-    if (channelIsPresent(ch) && !isChannelBlacklisted(ch)) actions.channel = ch;
+  const actions = { whitelistedChannel: null, channel: null, videoId: null };
+  const ch = resolveChannelForElement(container);
+  if (channelIsPresent(ch) && !isChannelBlacklisted(ch)) {
+    if (isWhitelistedHoverEligible(ch, pathname)) actions.whitelistedChannel = ch;
+    else if (isBlacklistHoverEligible(pathname)) actions.channel = ch;
   }
   if (isMarkWatchedHoverEligible(pathname)) {
     const videoId = extractVideoIdFromContainer(container);
     if (videoId && !isVideoMarkedWatched(videoId)) actions.videoId = videoId;
   }
-  if (!actions.channel && !actions.videoId) return;
+  if (!actions.whitelistedChannel && !actions.channel && !actions.videoId) return;
 
   showBlacklistHoverButton(container, actions, quick);
 }

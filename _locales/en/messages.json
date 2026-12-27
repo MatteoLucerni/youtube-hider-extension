@@ -1125,7 +1125,7 @@
   },
   "buttonWhitelisted": {
     "message": "Whitelisted",
-    "description": "On-page button state next to Subscribe when the channel is on the Channel Whitelist. Must contain 'Whitelist' in English."
+    "description": "On-page button state when the channel is on the Channel Whitelist, next to Subscribe and over a video thumbnail on hover. Must contain 'Whitelist' in English. Shown on small thumbnails: keep it short."
   },
   "buttonResumeWhitelist": {
     "message": "Resume Whitelist",
