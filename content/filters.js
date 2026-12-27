@@ -103,6 +103,8 @@ function injectDimStyles() {
       max-width: 100%;
     }
     .yt-hider-whitelist-label {
+      padding-block: 4px;
+      text-box: trim-both cap alphabetic;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
