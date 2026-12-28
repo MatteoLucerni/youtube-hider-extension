@@ -1,5 +1,33 @@
 # Changelog
 
+### Version 4.2.3
+
+**Fixed**
+
+- A section of videos, like **Most relevant** at the top of Subscriptions, disappeared entirely as soon as one of its videos was filtered, and in Dim mode as soon as one was dimmed. Now only the filtered videos are hidden, and the section goes away only when all of its videos are hidden. Shorts sections are still hidden as before
+
+### Version 4.2.2
+
+**Fixed**
+
+- On video and channel pages the extension filtered the page again about 9 times per second, for as long as the page stayed open. The Whitelist and Blacklist buttons next to Subscribe rewrote their own text on every pass, and the extension took that for a change made by YouTube. The buttons are now updated only when something changes. A slower check stays in place on these pages, 4 times per second for 3 seconds after the page changes and then once per second, so videos whose details arrive late are still filtered
+
+### Version 4.2.1
+
+**Changed**
+
+- Filtering a page takes less work, with the same videos hidden as before. Long channel and word lists are looked up faster, the search for Mixes and playlists runs once instead of twice, the text of each video is read once for all the filters instead of once per filter, and the Undo countdown touches the page only when its number changes
+
+### Version 4.2.0
+
+**Added**
+
+- **Hovering a video now shows when its channel is whitelisted.** On a video from a channel on your Channel Whitelist, the hover buttons show a green **Whitelisted** in place of **Blacklist**, next to **Watched**. Click it to take the channel off the whitelist, with the same 3-second **Undo** as the other buttons: nothing changes until the countdown ends. Nothing is visible until you hover, and on the channel's own page the button next to Subscribe still does this job
+
+**Fixed**
+
+- The text of the buttons on video cards (Watched, Whitelisted, Whitelist, Blacklist, Unblacklist, Unmark and Undo) sat slightly too high, with more space below it than above. It is now centered
+
 ### Version 4.1.1
 
 **Changed**

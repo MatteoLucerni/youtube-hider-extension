@@ -103,6 +103,7 @@ function injectDimStyles() {
       max-width: 100%;
     }
     .yt-hider-whitelist-label {
+      line-height: 24px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -134,10 +135,12 @@ function injectDimStyles() {
     .yt-hider-watched-btn.yt-hider-blacklist-btn--solid:hover {
       background: rgba(0, 0, 0, 0.92);
     }
+    .yt-hider-whitelist-btn.yt-hider-whitelist-btn--active,
     .yt-hider-whitelist-btn.yt-hider-whitelist-btn-pending {
       background: #123d2c;
       color: #8fe3ac;
     }
+    .yt-hider-whitelist-btn.yt-hider-whitelist-btn--active:hover,
     .yt-hider-whitelist-btn.yt-hider-whitelist-btn-pending:hover {
       background: #18513a;
     }
@@ -254,8 +257,9 @@ function startUndoCountdown(btn, onComplete) {
   const timer = setInterval(() => {
     const remainingMs = deadline - Date.now();
     const numberEl = btn.querySelector('.yt-hider-undo-countdown-number');
-    if (numberEl)
-      numberEl.textContent = Math.max(0, Math.ceil(remainingMs / 1000));
+    const remainingSeconds = String(Math.max(0, Math.ceil(remainingMs / 1000)));
+    if (numberEl && numberEl.textContent !== remainingSeconds)
+      numberEl.textContent = remainingSeconds;
 
     if (remainingMs <= 0) {
       clearInterval(timer);
@@ -390,6 +394,60 @@ function createBlacklistButton(channel, onCommit) {
 
   btn.ytHiderCancelPending = () => {
     if (btn.classList.contains('yt-hider-blacklist-btn-pending')) {
+      cancelPending();
+      renderIdle();
+    }
+  };
+
+  return btn;
+}
+
+function createWhitelistedButton(channel, onCommit) {
+  const btn = document.createElement('button');
+  btn.className = 'yt-hider-whitelist-btn yt-hider-whitelist-btn--active';
+
+  let cancelCountdown = null;
+
+  const renderIdle = () => {
+    btn.classList.remove('yt-hider-whitelist-btn-pending');
+    btn.title = getText(isMultiChannel(channel) ? 'tooltipWhitelistRemoveMany' : 'tooltipWhitelistRemoveOne');
+    renderBadgeButtonLabel(btn, getText('buttonWhitelisted'));
+    btn.insertAdjacentHTML('beforeend', INLINE_WHITELIST_CHECK_ICON);
+  };
+  renderIdle();
+
+  const cancelPending = () => {
+    if (cancelCountdown) {
+      cancelCountdown();
+      cancelCountdown = null;
+    }
+  };
+
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (btn.classList.contains('yt-hider-whitelist-btn-pending')) {
+      cancelPending();
+      renderIdle();
+      return;
+    }
+
+    if (!isChannelExempt(channel)) return;
+
+    renderBadgeButtonLabel(btn, getText('buttonUndo'), true);
+    btn.removeAttribute('title');
+    btn.classList.add('yt-hider-whitelist-btn-pending');
+
+    cancelCountdown = startUndoCountdown(btn, () => {
+      cancelCountdown = null;
+      setChannelWhitelisted(channel, false);
+      if (onCommit) onCommit();
+    });
+  });
+
+  btn.ytHiderCancelPending = () => {
+    if (btn.classList.contains('yt-hider-whitelist-btn-pending')) {
       cancelPending();
       renderIdle();
     }
@@ -843,7 +901,41 @@ function getDateFilterReason(ageDays) {
   return null;
 }
 
+let filterPassCache = null;
+
+function beginFilterPass() {
+  filterPassCache = { metadataSpans: new Map(), metadataContainers: null, contentIdElements: null };
+}
+
+function endFilterPass() {
+  filterPassCache = null;
+}
+
+function getMetadataContainers() {
+  if (filterPassCache && filterPassCache.metadataContainers) return filterPassCache.metadataContainers;
+  const containers = document.querySelectorAll('yt-content-metadata-view-model, yt-lockup-view-model');
+  if (filterPassCache) filterPassCache.metadataContainers = containers;
+  return containers;
+}
+
+function getContentIdElements(prefix) {
+  let elements = filterPassCache && filterPassCache.contentIdElements;
+  if (!elements) {
+    elements = Array.from(document.querySelectorAll('[class*="content-id-"]'));
+    if (filterPassCache) filterPassCache.contentIdElements = elements;
+  }
+  return elements.filter(el => el.getAttribute('class').includes(`content-id-${prefix}`));
+}
+
 function getMetadataSpansFromContainer(metadataContainer) {
+  const cached = filterPassCache && filterPassCache.metadataSpans.get(metadataContainer);
+  if (cached) return cached;
+  const spans = readMetadataSpansFromContainer(metadataContainer);
+  if (filterPassCache) filterPassCache.metadataSpans.set(metadataContainer, spans);
+  return spans;
+}
+
+function readMetadataSpansFromContainer(metadataContainer) {
   const rowSelectors =
     '.yt-content-metadata-view-model-wiz__metadata-row, .yt-content-metadata-view-model__metadata-row, .ytContentMetadataViewModelMetadataRow';
   const textSelectors =
@@ -909,19 +1001,17 @@ function hideDateFilter() {
       }
     });
 
-  document
-    .querySelectorAll('yt-content-metadata-view-model, yt-lockup-view-model')
-    .forEach(metadataContainer => {
-      const allSpans = getMetadataSpansFromContainer(metadataContainer);
-      if (!allSpans.length) return;
+  getMetadataContainers().forEach(metadataContainer => {
+    const allSpans = getMetadataSpansFromContainer(metadataContainer);
+    if (!allSpans.length) return;
 
-      const result = resolveUploadAgeFromSpans(allSpans);
-      if (!result) return;
-      const dateReason = getDateFilterReason(result.ageDays);
-      if (!dateReason) return;
+    const result = resolveUploadAgeFromSpans(allSpans);
+    if (!result) return;
+    const dateReason = getDateFilterReason(result.ageDays);
+    if (!dateReason) return;
 
-      findAndHideContainer(result.span, selectors, dateReason);
-    });
+    findAndHideContainer(result.span, selectors, dateReason);
+  });
 }
 
 const PAST_LIVE_STREAM_REASON = 'reasonPastLiveStream';
@@ -998,21 +1088,45 @@ function hideUnderVisuals() {
 function hideNewFormatVideos() {
   const selectors = getVideoContainerSelectors();
 
-  document
-    .querySelectorAll('yt-content-metadata-view-model, yt-lockup-view-model')
-    .forEach(metadataContainer => {
-      const allSpans = getMetadataSpansFromContainer(metadataContainer);
-      if (!allSpans.length) return;
+  getMetadataContainers().forEach(metadataContainer => {
+    const allSpans = getMetadataSpansFromContainer(metadataContainer);
+    if (!allSpans.length) return;
 
-      const result = resolveViewsFromSpans(allSpans);
+    const result = resolveViewsFromSpans(allSpans);
 
-      if (!result) return;
-      const viewsReason = getViewsFilterReason(result.views);
-      if (!viewsReason) return;
-      if (isLiveVideo(result.span)) return;
+    if (!result) return;
+    const viewsReason = getViewsFilterReason(result.views);
+    if (!viewsReason) return;
+    if (isLiveVideo(result.span)) return;
 
-      findAndHideContainer(result.span, selectors, viewsReason);
-    });
+    findAndHideContainer(result.span, selectors, viewsReason);
+  });
+}
+
+function isSectionFullyFiltered(section) {
+  const cardSelector = 'ytd-rich-item-renderer';
+  const hiddenSelector = '[data-yt-hider-hidden]';
+  const hasHiddenShelf = Array.from(section.querySelectorAll(hiddenSelector)).some(
+    element => !element.closest(cardSelector),
+  );
+  if (hasHiddenShelf) return true;
+
+  const cards = Array.from(section.querySelectorAll(cardSelector));
+  return (
+    cards.length > 0 &&
+    cards.every(card => card.matches(hiddenSelector) || card.querySelector(hiddenSelector))
+  );
+}
+
+function updateSectionVisibility(section) {
+  if (isSectionFullyFiltered(section)) {
+    forceHide(section);
+    return;
+  }
+  if (!section.dataset.ytHiderHidden) return;
+  section.style.display = '';
+  delete section.dataset.ytHiderHidden;
+  delete section.dataset.ytHiderCard;
 }
 
 function hideShorts() {
@@ -1115,11 +1229,7 @@ function hideShorts() {
     }
   });
 
-  document.querySelectorAll('ytd-rich-section-renderer').forEach(section => {
-    if (section.querySelector('[data-yt-hider-hidden], [data-yt-hider-dimmed]')) {
-      forceHide(section);
-    }
-  });
+  document.querySelectorAll('ytd-rich-section-renderer').forEach(updateSectionVisibility);
 
   document
     .querySelectorAll('ytd-mini-guide-entry-renderer a[href^="/shorts"]')
@@ -1215,7 +1325,7 @@ function isCoreFilterPath(pathname) {
 }
 
 function hideMixes() {
-  document.querySelectorAll('[class*="content-id-RD"]').forEach(el => {
+  getContentIdElements('RD').forEach(el => {
     const item =
       el.closest('ytd-rich-item-renderer, ytm-rich-item-renderer') ||
       el.closest('yt-lockup-view-model');
@@ -1242,7 +1352,7 @@ function shouldHideMixes(pathname) {
 }
 
 function hidePlaylists() {
-  document.querySelectorAll('[class*="content-id-PL"]').forEach(el => {
+  getContentIdElements('PL').forEach(el => {
     const item =
       el.closest('ytd-rich-item-renderer, ytm-rich-item-renderer') ||
       el.closest('yt-lockup-view-model');
@@ -1313,13 +1423,11 @@ function hidePastLiveStreams() {
       }
     });
 
-  document
-    .querySelectorAll('yt-content-metadata-view-model, yt-lockup-view-model')
-    .forEach(metadataContainer => {
-      const spans = getMetadataSpansFromContainer(metadataContainer);
-      const span = findPastStreamSpan(spans);
-      if (span) findAndHideContainer(span, selectors, PAST_LIVE_STREAM_REASON);
-    });
+  getMetadataContainers().forEach(metadataContainer => {
+    const spans = getMetadataSpansFromContainer(metadataContainer);
+    const span = findPastStreamSpan(spans);
+    if (span) findAndHideContainer(span, selectors, PAST_LIVE_STREAM_REASON);
+  });
 }
 
 function shouldHideLives(pathname) {

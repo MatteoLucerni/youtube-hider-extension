@@ -1,5 +1,8 @@
 let currentPath = window.location.pathname;
 let pageLoadTimeout = null;
+let lastPageMutationAt = 0;
+let lastFilterPassAt = 0;
+let safetyPassRunning = false;
 
 const PAGE_SELECTORS = {
   '/': [
@@ -61,6 +64,16 @@ async function startHiding(pathname) {
 
   await waitForPageElements(pathname);
 
+  beginFilterPass();
+  try {
+    applyPageFilters(pathname);
+  } finally {
+    endFilterPass();
+  }
+}
+
+function applyPageFilters(pathname) {
+  lastFilterPassAt = Date.now();
   releaseRecycledCards();
 
   const canHideBlacklisted = shouldHideBlacklisted(pathname);
@@ -163,7 +176,24 @@ function onVisibilityChange() {
   }
 }
 
+function runSafetyPass() {
+  if (safetyPassRunning || document.visibilityState !== 'visible') return;
+  if (!prefs.extensionEnabled || !isInlineWhitelistPath(currentPath)) return;
+
+  const now = Date.now();
+  const pageIsActive = now - lastPageMutationAt < TIMING.SAFETY_PASS_ACTIVE_WINDOW;
+  const interval = pageIsActive ? TIMING.SAFETY_PASS_ACTIVE : TIMING.SAFETY_PASS_IDLE;
+  if (now - lastFilterPassAt < interval) return;
+  if (detectPageChange()) return;
+
+  safetyPassRunning = true;
+  startHiding(currentPath).finally(() => {
+    safetyPassRunning = false;
+  });
+}
+
 function onMutations(mutations) {
+  lastPageMutationAt = Date.now();
   const cacheChanged = mutations.some(
     m => m.type === 'attributes' && m.attributeName === YT_HIDER_CACHE_ATTR,
   );
@@ -236,6 +266,7 @@ async function init() {
   logger.log('MutationObserver started');
 
   document.addEventListener('visibilitychange', onVisibilityChange);
+  setInterval(runSafetyPass, TIMING.SAFETY_PASS_ACTIVE);
 
   if (isYouTube() && prefs.extensionEnabled) {
     const tutorialPending = !prefs.tutorialCompleted;

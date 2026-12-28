@@ -1,7 +1,7 @@
 const INLINE_WHITELIST_BTN_ID = 'yt-hider-inline-whitelist-btn';
 
 const INLINE_WHITELIST_CHECK_ICON =
-  '<svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  '<svg width="12" height="12" viewBox="0 -1.25 12 12" fill="none" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function isInlineWhitelistPath(pathname) {
   return pathname === '/watch' || isChannelPagePath(pathname);
@@ -208,16 +208,16 @@ function updateInlineChannelActionButtonState(btn, prefix, channel, { isActive, 
   btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
 
   const tooltip = btn.querySelector(`.${prefix}-tooltip`);
-  if (tooltip) tooltip.textContent = tooltipText;
+  if (tooltip && tooltip.textContent !== tooltipText) tooltip.textContent = tooltipText;
 
   const icon = btn.querySelector(`.${prefix}-icon`);
   if (icon) {
-    icon.innerHTML = isActive ? iconMarkup : '';
+    if (icon.hasChildNodes() !== isActive) icon.innerHTML = isActive ? iconMarkup : '';
     icon.style.display = isActive ? 'inline-flex' : 'none';
   }
 
   const labelEl = btn.querySelector(`.${prefix}-label`);
-  if (labelEl) labelEl.textContent = label;
+  if (labelEl && labelEl.textContent !== label) labelEl.textContent = label;
 }
 
 function createInlineWhitelistButton(channel, isFlexibleActionsRow) {
