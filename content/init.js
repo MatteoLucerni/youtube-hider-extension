@@ -61,6 +61,15 @@ async function startHiding(pathname) {
 
   await waitForPageElements(pathname);
 
+  beginFilterPass();
+  try {
+    applyPageFilters(pathname);
+  } finally {
+    endFilterPass();
+  }
+}
+
+function applyPageFilters(pathname) {
   releaseRecycledCards();
 
   const canHideBlacklisted = shouldHideBlacklisted(pathname);

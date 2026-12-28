@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.2.1
+
+**Changed**
+
+- Filtering a page takes less work, with the same videos hidden as before. Long channel and word lists are looked up faster, the search for Mixes and playlists runs once instead of twice, the text of each video is read once for all the filters instead of once per filter, and the Undo countdown touches the page only when its number changes
+
 ### Version 4.2.0
 
 **Added**
