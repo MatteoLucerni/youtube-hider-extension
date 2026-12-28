@@ -1103,6 +1103,32 @@ function hideNewFormatVideos() {
   });
 }
 
+function isSectionFullyFiltered(section) {
+  const cardSelector = 'ytd-rich-item-renderer';
+  const hiddenSelector = '[data-yt-hider-hidden]';
+  const hasHiddenShelf = Array.from(section.querySelectorAll(hiddenSelector)).some(
+    element => !element.closest(cardSelector),
+  );
+  if (hasHiddenShelf) return true;
+
+  const cards = Array.from(section.querySelectorAll(cardSelector));
+  return (
+    cards.length > 0 &&
+    cards.every(card => card.matches(hiddenSelector) || card.querySelector(hiddenSelector))
+  );
+}
+
+function updateSectionVisibility(section) {
+  if (isSectionFullyFiltered(section)) {
+    forceHide(section);
+    return;
+  }
+  if (!section.dataset.ytHiderHidden) return;
+  section.style.display = '';
+  delete section.dataset.ytHiderHidden;
+  delete section.dataset.ytHiderCard;
+}
+
 function hideShorts() {
   document.querySelectorAll('ytm-rich-section-renderer').forEach(section => {
     if (section.querySelector('ytm-shorts-lockup-view-model')) {
@@ -1203,11 +1229,7 @@ function hideShorts() {
     }
   });
 
-  document.querySelectorAll('ytd-rich-section-renderer').forEach(section => {
-    if (section.querySelector('[data-yt-hider-hidden], [data-yt-hider-dimmed]')) {
-      forceHide(section);
-    }
-  });
+  document.querySelectorAll('ytd-rich-section-renderer').forEach(updateSectionVisibility);
 
   document
     .querySelectorAll('ytd-mini-guide-entry-renderer a[href^="/shorts"]')
