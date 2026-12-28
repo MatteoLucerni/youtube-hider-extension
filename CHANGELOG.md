@@ -1,5 +1,11 @@
 # Changelog
 
+### Version 4.2.3
+
+**Fixed**
+
+- A section of videos, like **Most relevant** at the top of Subscriptions, disappeared entirely as soon as one of its videos was filtered, and in Dim mode as soon as one was dimmed. Now only the filtered videos are hidden, and the section goes away only when all of its videos are hidden. Shorts sections are still hidden as before
+
 ### Version 4.2.2
 
 **Fixed**
