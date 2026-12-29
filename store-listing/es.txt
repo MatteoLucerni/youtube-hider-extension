@@ -12,7 +12,7 @@ Quita automáticamente los videos que ya viste, filtra por vistas o fecha de sub
 ✔ Elige entre ocultar por completo el contenido filtrado o atenuarlo con una capa que muestra el motivo del filtro
 ✔ Tres pestañas claras: Filtros, Listas y Ajustes, y cada filtro se ajusta por página con un clic
 ✔ Botón de configuración integrado en el encabezado de YouTube para acceder al instante desde cualquier página
-✔ Todo se sincroniza automáticamente entre tus dispositivos: configuración, Whitelist, Blacklist y los 3000 últimos videos marcados, sin exportar nada
+✔ Todo se sincroniza automáticamente entre tus dispositivos: configuración, Whitelist, Blacklist y videos marcados, sin exportar nada
 
 Funciona en Inicio, canales, Suscripciones, Búsqueda y videos relacionados.
 Totalmente de código abierto y ligero, sin rastreo y sin servidores propios: tus datos se quedan en tu navegador y solo se sincronizan a través de tu propia cuenta del navegador.

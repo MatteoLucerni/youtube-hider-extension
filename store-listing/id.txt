@@ -12,7 +12,7 @@ Hapus video yang sudah ditonton secara otomatis, filter berdasarkan penayangan a
 ✔ Pilih untuk menyembunyikan konten yang terfilter sepenuhnya atau meredupkannya dengan lapisan yang menampilkan alasan filter
 ✔ Tiga tab yang jelas: Filter, Daftar, dan Pengaturan, setiap filter bisa diatur per halaman dengan satu klik
 ✔ Tombol setelan terpasang langsung di header YouTube untuk akses instan dari halaman mana pun
-✔ Semuanya disinkronkan otomatis di semua perangkat Anda: setelan, Whitelist, Blacklist, dan 3.000 video terbaru yang ditandai, tanpa perlu ekspor
+✔ Semuanya disinkronkan otomatis di semua perangkat Anda: setelan, Whitelist, Blacklist, dan video yang ditandai, tanpa perlu ekspor
 
 Berfungsi di Beranda, halaman saluran, Subscription, Penelusuran, dan video terkait.
 Sepenuhnya open source dan ringan, tanpa pelacakan dan tanpa server sendiri: data Anda tetap di browser dan hanya disinkronkan lewat akun browser Anda sendiri.
