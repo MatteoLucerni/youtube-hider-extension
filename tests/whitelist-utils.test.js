@@ -16,6 +16,10 @@ const {
   computeMarkedWatchedUpdate,
   normalizeMarkedWatchedMetaEntry,
   pruneMarkedWatchedMeta,
+  buildMarkedWatchedMetaItems,
+  readMarkedWatchedMetaItems,
+  countUnsyncedMarkedWatched,
+  computeMarkedWatchedRemovals,
   channelListIncludes,
   normalizeTitleKeyword,
   titleKeywordListIncludes,
@@ -220,6 +224,27 @@ test('pruneMarkedWatchedMeta: keeps metadata only for ids still marked', () => {
   assert.deepEqual(normalizeMarkedWatchedMetaEntry('  two   spaces ', ['/@a', '/channel/uc1']), ['two spaces', '/@a']);
 });
 
+test('marked watched metadata: each video has its own storage key and unrelated keys are ignored', () => {
+  const items = buildMarkedWatchedMetaItems({ '1Tl2FtV06qo': ['  Two  words ', '/@a'], bad: ['x', ''] });
+  assert.deepEqual(items, { 'mwm.1Tl2FtV06qo': ['Two words', '/@a'] });
+  assert.deepEqual(readMarkedWatchedMetaItems({ ...items, markedWatched: [], 'mwm.bad': ['x', ''] }), {
+    '1Tl2FtV06qo': ['Two words', '/@a'],
+  });
+});
+
+test('countUnsyncedMarkedWatched: only the videos past the sync window stay in one browser', () => {
+  assert.equal(countUnsyncedMarkedWatched(0), 0);
+  assert.equal(countUnsyncedMarkedWatched(3000), 0);
+  assert.equal(countUnsyncedMarkedWatched(3412), 412);
+});
+
+test('computeMarkedWatchedRemovals: records only removed videos that were past the sync window', () => {
+  const list = Array.from({ length: 3002 }, (_, i) => [fakeVideoId(i), i + 1]);
+  assert.equal(computeMarkedWatchedRemovals(list, list.slice(0, 3001), [], 9000), null);
+  assert.deepEqual(computeMarkedWatchedRemovals(list, list.slice(1), [], 9000), [[fakeVideoId(0), 9000]]);
+  assert.equal(computeMarkedWatchedRemovals(list.slice(2), [], [], 9000), null);
+});
+
 test('local storage split: markedWatched lives in local next to the channel lists', () => {
   const { local, sync } = splitChannelListUpdates({ markedWatched: [], channelWhitelist: [], dimMode: true });
   assert.deepEqual(Object.keys(local).sort(), ['channelWhitelist', 'markedWatched']);
@@ -242,10 +267,11 @@ test('local storage split: the title lists live in local, their switches stay in
 
 test('describeMarkedWatchedCount: warns before the list is full and says what happens at the limit', () => {
   assert.deepEqual(describeMarkedWatchedCount(0), { text: 'No videos marked yet', nearLimit: false });
-  assert.deepEqual(describeMarkedWatchedCount(1), { text: '1 video of 3,000', nearLimit: false });
-  assert.deepEqual(describeMarkedWatchedCount(2699), { text: '2,699 videos of 3,000', nearLimit: false });
-  assert.equal(describeMarkedWatchedCount(2700).nearLimit, true);
-  assert.match(describeMarkedWatchedCount(2700).text, /^2,700 videos of 3,000\. Almost full/);
+  assert.deepEqual(describeMarkedWatchedCount(1), { text: '1 video of 20,000', nearLimit: false });
+  assert.deepEqual(describeMarkedWatchedCount(3001), { text: '3,001 videos of 20,000', nearLimit: false });
+  assert.equal(describeMarkedWatchedCount(18999).nearLimit, false);
+  assert.equal(describeMarkedWatchedCount(19000).nearLimit, true);
+  assert.match(describeMarkedWatchedCount(19000).text, /^19,000 videos of 20,000\. Almost full/);
   assert.match(describeMarkedWatchedCount(MARKED_WATCHED_LIMIT).text, /Full: each new mark drops the oldest one$/);
 });
 

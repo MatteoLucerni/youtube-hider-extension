@@ -313,7 +313,12 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Video yang Anda tandai dengan tombol Ditonton di YouTube. Video ini disembunyikan seperti video yang sudah ditonton. Hapus salah satunya untuk menampilkannya lagi. Maksimal 3.000 video disimpan: lebih dari itu, tanda tertua dihapus"
+    "message": "Video yang Anda tandai dengan tombol Ditonton di YouTube. Video ini disembunyikan seperti video yang sudah ditonton. Hapus salah satunya untuk menampilkannya lagi. Maksimal $limit$ video disimpan",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "Mengikuti \"$setting$\": video yang ditandai hanya disembunyikan di halaman tempat filter itu aktif",
@@ -322,6 +327,31 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "$count$ video terbaru disinkronkan di semua perangkat Anda",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "$count$ video lainnya tetap di browser ini dan disembunyikan dengan cara yang sama. Untuk menyalinnya ke perangkat lain, gunakan \"$export$\" di sini dan \"$import$\" di sana",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "Tidak disinkronkan"
   },
   "manageSwitchOn": {
     "message": "Aktif"
@@ -1193,6 +1223,17 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ video, $synced$ terbaru disinkronkan",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

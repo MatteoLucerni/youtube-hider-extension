@@ -796,7 +796,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let text;
     if (nearLimit) text = getText('markedNearLimit', [formatLocaleNumber(marked), formatLocaleNumber(MARKED_WATCHED_LIMIT)]);
     else if (syncPaused) text = getText('markedSyncPausedShort');
-    else if (marked) text = getPluralText('markedFollowsWatched', marked, formatLocaleNumber(marked));
+    else if (countUnsyncedMarkedWatched(marked)) {
+      text = getPluralText('markedPartlySynced', marked, [
+        formatLocaleNumber(marked),
+        formatLocaleNumber(MARKED_WATCHED_SYNC_LIMIT),
+      ]);
+    } else if (marked) text = getPluralText('markedFollowsWatched', marked, formatLocaleNumber(marked));
     else text = getText('markedNoneFollowsWatched');
     markedStatus.textContent = text;
     markedStatus.classList.toggle('is-near-limit', nearLimit);

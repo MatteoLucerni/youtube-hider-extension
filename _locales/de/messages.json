@@ -389,7 +389,12 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Videos, die du auf YouTube mit der Schaltfläche Gesehen markiert hast. Sie werden wie gesehene Videos ausgeblendet. Entferne eines, damit es wieder erscheint. Bis zu 3.000 Videos werden gespeichert: danach fällt die älteste Markierung weg"
+    "message": "Videos, die du auf YouTube mit der Schaltfläche Gesehen markiert hast. Sie werden wie gesehene Videos ausgeblendet. Entferne eines, damit es wieder erscheint. Bis zu $limit$ Videos werden gespeichert",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "Folgt „$setting$“: Markierte Videos werden nur auf den Seiten ausgeblendet, auf denen dieser Filter an ist",
@@ -398,6 +403,45 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "Die neuesten $count$ Videos werden zwischen deinen Geräten synchronisiert",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_one": {
+    "message": "Das übrige Video ($count$) bleibt in diesem Browser und wird genauso ausgeblendet. Um es auf ein anderes Gerät zu kopieren, nutze hier „$export$“ und dort „$import$“",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "Die übrigen $count$ bleiben in diesem Browser und werden genauso ausgeblendet. Um sie auf ein anderes Gerät zu kopieren, nutze hier „$export$“ und dort „$import$“",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "Nicht synchronisiert"
   },
   "manageSwitchOn": {
     "message": "An"
@@ -1516,6 +1560,28 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_one": {
+    "message": "$count$ Video, neueste $synced$ synchronisiert",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ Videos, neueste $synced$ synchronisiert",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

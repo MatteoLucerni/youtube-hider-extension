@@ -23,7 +23,7 @@ function isMarkedWatchedSyncKey(key) {
 }
 
 async function encodeMarkedWatched(list) {
-  const entries = normalizeMarkedWatched(list);
+  const entries = getMarkedWatchedSyncWindow(list);
   let previous = 0;
   const payload = {
     i: entries.map(entry => entry[0]).join(''),
@@ -64,16 +64,24 @@ function planMarkedWatchedSyncWrite(currentItems, newItems) {
   return planSyncWrite(currentItems, newItems, isMarkedWatchedSyncKey);
 }
 
-function mergeMarkedWatched(local, base, remote) {
+function mergeMarkedWatched(local, base, remote, removals = [], syncLimit = MARKED_WATCHED_SYNC_LIMIT) {
   const l = normalizeMarkedWatched(local);
   const r = normalizeMarkedWatched(remote);
   const b = base ? normalizeMarkedWatched(base) : [];
   const baseIds = new Set(b.map(entry => entry[0]));
   const remoteIds = new Set(r.map(entry => entry[0]));
-  const removed = base ? new Set(b.filter(entry => !remoteIds.has(entry[0])).map(entry => entry[0])) : new Set();
+  const oldestRemote = r.length >= syncLimit ? r[0] : null;
+  const agedOut = entry => !!oldestRemote && compareMarkedWatched(entry, oldestRemote) < 0;
+  const removed = new Set(
+    b.filter(entry => !remoteIds.has(entry[0]) && !agedOut(entry)).map(entry => entry[0]),
+  );
+  const removedHereAt = new Map(normalizeMarkedWatched(removals));
+  const wasRemovedHere = entry => removedHereAt.has(entry[0]) && removedHereAt.get(entry[0]) >= entry[1];
   const kept = l.filter(entry => !removed.has(entry[0]));
   const keptIds = new Set(kept.map(entry => entry[0]));
-  const fromRemote = r.filter(entry => keptIds.has(entry[0]) || !baseIds.has(entry[0]));
+  const fromRemote = r.filter(
+    entry => keptIds.has(entry[0]) || (!baseIds.has(entry[0]) && !wasRemovedHere(entry)),
+  );
   return normalizeMarkedWatched([...kept, ...fromRemote]);
 }
 

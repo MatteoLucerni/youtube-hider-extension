@@ -53,7 +53,6 @@ const BASE_LOCAL_SETTINGS = {
   titleWhitelist: [],
   titleBlacklist: [],
   markedWatched: [],
-  markedWatchedMeta: {},
 };
 
 const WATCHED_THRESHOLD_CANDIDATES = [90, 80, 70, 60, 50, 40, 30, 20, 10];

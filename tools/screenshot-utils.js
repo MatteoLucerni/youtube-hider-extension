@@ -1,3 +1,5 @@
+const { buildMarkedWatchedMetaItems } = require('../content/whitelist-utils');
+
 const MANAGER_SAMPLE_VIDEO_IDS = [
   'dQw4w9WgXcQ',
   'jNQXAC9IVRw',
@@ -38,10 +40,10 @@ async function buildManagerSample() {
     video.id,
     now - (videos.length - index) * MANAGER_SAMPLE_SPACING_SECONDS,
   ]);
-  const markedWatchedMeta = Object.fromEntries(
+  const meta = Object.fromEntries(
     videos.map(video => [video.id, [video.details.title, video.details.channel]])
   );
-  return { markedWatched, markedWatchedMeta };
+  return { markedWatched, ...buildMarkedWatchedMetaItems(meta) };
 }
 
 const LIST_SAMPLE_WHITELIST = [
