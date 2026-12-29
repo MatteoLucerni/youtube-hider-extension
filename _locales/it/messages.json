@@ -465,13 +465,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "I video che hai segnato con il pulsante Visto su YouTube. Vengono nascosti come i video già visti. Rimuovine uno per farlo ricomparire. Se ne conservano fino a $limit$, e i $synced$ più recenti si sincronizzano tra i tuoi dispositivi",
+    "message": "I video che hai segnato con il pulsante Visto su YouTube. Vengono nascosti come i video già visti. Rimuovine uno per farlo ricomparire. Se ne conservano fino a $limit$",
     "placeholders": {
       "limit": {
         "content": "$1"
-      },
-      "synced": {
-        "content": "$2"
       }
     }
   },

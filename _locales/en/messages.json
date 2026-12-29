@@ -506,16 +506,12 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Videos you marked with the Watched button on YouTube. They are hidden like watched videos. Remove one to bring it back. Up to $limit$ videos are kept, and the $synced$ most recent sync across your devices",
+    "message": "Videos you marked with the Watched button on YouTube. They are hidden like watched videos. Remove one to bring it back. Up to $limit$ videos are kept",
     "description": "Intro paragraph of the Marked as watched tab. 'Watched' is the on-page button label (buttonWatched) and 'Hide Watched Videos' the card title (hideWatchedTitle): keep them identical to those translations.",
     "placeholders": {
       "limit": {
         "content": "$1",
         "example": "20,000"
-      },
-      "synced": {
-        "content": "$2",
-        "example": "3,000"
       }
     }
   },

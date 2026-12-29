@@ -434,7 +434,7 @@ body.manage-page {
     background: var(--accent-blue);
 }
 
-.manage-tab-count.is-near-limit {
+.manage-tab[role='tab'] .manage-tab-count.is-near-limit {
     color: #1a1a1a;
     background: var(--accent-amber);
 }
@@ -514,6 +514,22 @@ body.manage-page {
 }
 
 .panel-note[hidden] {
+    display: none;
+}
+
+.limit-note {
+    margin: 0 0 var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: var(--radius-box);
+}
+
+.limit-note[hidden] {
     display: none;
 }
 

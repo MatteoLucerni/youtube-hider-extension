@@ -313,13 +313,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "YouTube の「視聴済み」ボタンで印を付けた動画です。視聴済みの動画と同じように非表示になります。削除すると再び表示されます。保存できるのは $limit$ 本までで、新しい $synced$ 本がデバイス間で同期されます",
+    "message": "YouTube の「視聴済み」ボタンで印を付けた動画です。視聴済みの動画と同じように非表示になります。削除すると再び表示されます。$limit$ 本まで保存できます",
     "placeholders": {
       "limit": {
         "content": "$1"
-      },
-      "synced": {
-        "content": "$2"
       }
     }
   },

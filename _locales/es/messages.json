@@ -465,13 +465,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Los videos que marcaste con el botón Visto en YouTube. Se ocultan como los videos vistos. Quita uno para que vuelva a aparecer. Se guardan hasta $limit$, y los $synced$ más recientes se sincronizan entre tus dispositivos",
+    "message": "Los videos que marcaste con el botón Visto en YouTube. Se ocultan como los videos vistos. Quita uno para que vuelva a aparecer. Se guardan hasta $limit$",
     "placeholders": {
       "limit": {
         "content": "$1"
-      },
-      "synced": {
-        "content": "$2"
       }
     }
   },

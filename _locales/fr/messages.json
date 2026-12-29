@@ -465,13 +465,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Les vidéos que vous avez marquées avec le bouton Vue sur YouTube. Elles sont masquées comme les vidéos vues. Retirez-en une pour la faire réapparaître. Jusqu'à $limit$ vidéos sont conservées, et les $synced$ plus récentes sont synchronisées entre vos appareils",
+    "message": "Les vidéos que vous avez marquées avec le bouton Vue sur YouTube. Elles sont masquées comme les vidéos vues. Retirez-en une pour la faire réapparaître. Jusqu'à $limit$ vidéos sont conservées",
     "placeholders": {
       "limit": {
         "content": "$1"
-      },
-      "synced": {
-        "content": "$2"
       }
     }
   },

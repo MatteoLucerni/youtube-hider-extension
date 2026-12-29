@@ -313,13 +313,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Video yang Anda tandai dengan tombol Ditonton di YouTube. Video ini disembunyikan seperti video yang sudah ditonton. Hapus salah satunya untuk menampilkannya lagi. Maksimal $limit$ video disimpan, dan $synced$ yang terbaru disinkronkan di semua perangkat Anda",
+    "message": "Video yang Anda tandai dengan tombol Ditonton di YouTube. Video ini disembunyikan seperti video yang sudah ditonton. Hapus salah satunya untuk menampilkannya lagi. Maksimal $limit$ video disimpan",
     "placeholders": {
       "limit": {
         "content": "$1"
-      },
-      "synced": {
-        "content": "$2"
       }
     }
   },

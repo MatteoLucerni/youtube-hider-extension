@@ -125,6 +125,14 @@ document.addEventListener('DOMContentLoaded', () => {
     return countUnsyncedMarkedWatched(data[def.id].length);
   }
 
+  function renderLimitNote(def) {
+    const { limitNote } = views[def.id].refs;
+    const { text, nearLimit } =
+      def.kind === 'marked' ? describeMarkedWatchedCount(data[def.id].length) : { text: '', nearLimit: false };
+    limitNote.hidden = !nearLimit;
+    limitNote.textContent = nearLimit ? text : '';
+  }
+
   function renderSyncScope(def) {
     const refs = views[def.id].refs;
     const unsynced = countUnsyncedShown(def);
@@ -476,6 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
     refs.list.replaceChildren(...visible.map(item => buildRow(def, item)));
     restoreFocus(def, focusTarget);
 
+    renderLimitNote(def);
     renderSyncScope(def);
     refs.toolbar.hidden = total === 0;
     refs.footer.hidden = total === 0;
@@ -892,6 +901,7 @@ document.addEventListener('DOMContentLoaded', () => {
       switchLabel: q('switch-label'),
       switchInput: q('switch'),
       note: q('note'),
+      limitNote: q('limit-note'),
       syncScope: q('sync-scope'),
       syncScopeTitle: q('sync-scope-title'),
       syncScopeText: q('sync-scope-text'),
@@ -931,7 +941,7 @@ document.addEventListener('DOMContentLoaded', () => {
     refs.title.textContent = listName(def);
     refs.description.textContent = getText(
       def.descriptionKey,
-      def.kind === 'marked' ? [formatLocaleNumber(MARKED_WATCHED_LIMIT), formatLocaleNumber(MARKED_WATCHED_SYNC_LIMIT)] : [],
+      def.kind === 'marked' ? [formatLocaleNumber(MARKED_WATCHED_LIMIT)] : [],
     );
 
     if (def.enabledKey) {

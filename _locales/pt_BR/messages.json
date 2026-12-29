@@ -465,13 +465,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Os vídeos que você marcou com o botão Assistido no YouTube. Eles são ocultados como vídeos assistidos. Remova um para trazê-lo de volta. São mantidos até $limit$, e os $synced$ mais recentes são sincronizados entre seus dispositivos",
+    "message": "Os vídeos que você marcou com o botão Assistido no YouTube. Eles são ocultados como vídeos assistidos. Remova um para trazê-lo de volta. São mantidos até $limit$",
     "placeholders": {
       "limit": {
         "content": "$1"
-      },
-      "synced": {
-        "content": "$2"
       }
     }
   },

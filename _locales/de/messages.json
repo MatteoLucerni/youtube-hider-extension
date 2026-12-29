@@ -389,13 +389,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Videos, die du auf YouTube mit der Schaltfläche Gesehen markiert hast. Sie werden wie gesehene Videos ausgeblendet. Entferne eines, damit es wieder erscheint. Bis zu $limit$ Videos werden gespeichert, und die neuesten $synced$ werden zwischen deinen Geräten synchronisiert",
+    "message": "Videos, die du auf YouTube mit der Schaltfläche Gesehen markiert hast. Sie werden wie gesehene Videos ausgeblendet. Entferne eines, damit es wieder erscheint. Bis zu $limit$ Videos werden gespeichert",
     "placeholders": {
       "limit": {
         "content": "$1"
-      },
-      "synced": {
-        "content": "$2"
       }
     }
   },

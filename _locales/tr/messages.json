@@ -389,13 +389,10 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "YouTube'da İzlendi düğmesiyle işaretlediğiniz videolar. İzlenen videolar gibi gizlenirler. Geri getirmek için birini kaldırın. En fazla $limit$ video saklanır ve en yeni $synced$ video cihazlarınız arasında senkronize edilir",
+    "message": "YouTube'da İzlendi düğmesiyle işaretlediğiniz videolar. İzlenen videolar gibi gizlenirler. Geri getirmek için birini kaldırın. En fazla $limit$ video saklanır",
     "placeholders": {
       "limit": {
         "content": "$1"
-      },
-      "synced": {
-        "content": "$2"
       }
     }
   },
