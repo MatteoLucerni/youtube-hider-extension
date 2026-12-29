@@ -1,9 +1,12 @@
 const CHANNEL_LIST_STORAGE_KEYS = ['channelWhitelist', 'channelBlacklist'];
 const TITLE_LIST_STORAGE_KEYS = ['titleWhitelist', 'titleBlacklist'];
 const MARKED_WATCHED_KEY = 'markedWatched';
-const MARKED_WATCHED_META_KEY = 'markedWatchedMeta';
-const MARKED_WATCHED_LIMIT = 3000;
-const MARKED_WATCHED_WARN_AT = 2700;
+const MARKED_WATCHED_REMOVALS_KEY = 'markedWatchedRemovals';
+const MARKED_WATCHED_META_LEGACY_KEY = 'markedWatchedMeta';
+const MARKED_WATCHED_META_PREFIX = 'mwm.';
+const MARKED_WATCHED_LIMIT = 20000;
+const MARKED_WATCHED_WARN_AT = 19000;
+const MARKED_WATCHED_SYNC_LIMIT = 3000;
 const LOCAL_PREF_KEYS = [...CHANNEL_LIST_STORAGE_KEYS, ...TITLE_LIST_STORAGE_KEYS, MARKED_WATCHED_KEY];
 
 function splitChannelListUpdates(updates) {
@@ -149,6 +152,12 @@ function isValidVideoId(id) {
   return typeof id === 'string' && MARKED_WATCHED_ID_PATTERN.test(id);
 }
 
+function compareMarkedWatched(a, b) {
+  if (a[1] !== b[1]) return a[1] - b[1];
+  if (a[0] === b[0]) return 0;
+  return a[0] < b[0] ? -1 : 1;
+}
+
 function normalizeMarkedWatched(list, limit = MARKED_WATCHED_LIMIT) {
   if (!Array.isArray(list)) return [];
   const latest = new Map();
@@ -160,8 +169,26 @@ function normalizeMarkedWatched(list, limit = MARKED_WATCHED_LIMIT) {
   });
   const sorted = [...latest.entries()]
     .map(([id, markedAt]) => [id, markedAt])
-    .sort((a, b) => a[1] - b[1]);
+    .sort(compareMarkedWatched);
   return sorted.length > limit ? sorted.slice(sorted.length - limit) : sorted;
+}
+
+function countUnsyncedMarkedWatched(count) {
+  return Math.max(0, count - MARKED_WATCHED_SYNC_LIMIT);
+}
+
+function getMarkedWatchedSyncWindow(list) {
+  return normalizeMarkedWatched(list, MARKED_WATCHED_SYNC_LIMIT);
+}
+
+function computeMarkedWatchedRemovals(previousList, nextList, removals, now = Math.floor(Date.now() / 1000)) {
+  const previous = normalizeMarkedWatched(previousList);
+  const unsynced = previous.slice(0, countUnsyncedMarkedWatched(previous.length));
+  if (!unsynced.length) return null;
+  const kept = new Set(normalizeMarkedWatched(nextList).map(entry => entry[0]));
+  const removed = unsynced.filter(entry => !kept.has(entry[0]));
+  if (!removed.length) return null;
+  return normalizeMarkedWatched([...normalizeMarkedWatched(removals), ...removed.map(([id]) => [id, now])]);
 }
 
 function describeMarkedWatchedCount(count) {
@@ -190,11 +217,12 @@ function computeMarkedWatchedUpdate(list, ids, shouldMark, now = Math.floor(Date
   const current = normalizeMarkedWatched(list);
   const targetSet = new Set(targets);
   if (shouldMark) {
-    const next = normalizeMarkedWatched([
+    const upToDate = new Set(current.filter(entry => entry[1] === now).map(entry => entry[0]));
+    if (targets.every(id => upToDate.has(id))) return null;
+    return normalizeMarkedWatched([
       ...current.filter(entry => !targetSet.has(entry[0])),
       ...targets.map(id => [id, now]),
     ]);
-    return markedWatchedEqual(current, next) ? null : next;
   }
   const next = current.filter(entry => !targetSet.has(entry[0]));
   return next.length === current.length ? null : next;
@@ -215,6 +243,35 @@ function pruneMarkedWatchedMeta(meta, list) {
     if (Array.isArray(entry)) pruned[id] = normalizeMarkedWatchedMetaEntry(entry[0], entry[1]);
   });
   return pruned;
+}
+
+function getMarkedWatchedMetaKey(id) {
+  return MARKED_WATCHED_META_PREFIX + id;
+}
+
+function getMarkedWatchedMetaId(key) {
+  if (typeof key !== 'string' || !key.startsWith(MARKED_WATCHED_META_PREFIX)) return null;
+  const id = key.slice(MARKED_WATCHED_META_PREFIX.length);
+  return isValidVideoId(id) ? id : null;
+}
+
+function buildMarkedWatchedMetaItems(meta) {
+  const items = {};
+  Object.entries(meta || {}).forEach(([id, entry]) => {
+    if (isValidVideoId(id) && Array.isArray(entry)) {
+      items[getMarkedWatchedMetaKey(id)] = normalizeMarkedWatchedMetaEntry(entry[0], entry[1]);
+    }
+  });
+  return items;
+}
+
+function readMarkedWatchedMetaItems(items) {
+  const meta = {};
+  Object.entries(items || {}).forEach(([key, entry]) => {
+    const id = getMarkedWatchedMetaId(key);
+    if (id && Array.isArray(entry)) meta[id] = normalizeMarkedWatchedMetaEntry(entry[0], entry[1]);
+  });
+  return meta;
 }
 
 const LIST_EXPORT_FORMAT = 'youtube-hider-lists';
@@ -416,8 +473,11 @@ function parseListsImport(data, now = Math.floor(Date.now() / 1000)) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     MARKED_WATCHED_KEY,
-    MARKED_WATCHED_META_KEY,
+    MARKED_WATCHED_REMOVALS_KEY,
+    MARKED_WATCHED_META_LEGACY_KEY,
     MARKED_WATCHED_LIMIT,
+    MARKED_WATCHED_WARN_AT,
+    MARKED_WATCHED_SYNC_LIMIT,
     LOCAL_PREF_KEYS,
     LIST_EXPORT_FORMAT,
     parseChannelEntry,
@@ -434,7 +494,15 @@ if (typeof module !== 'undefined' && module.exports) {
     splitChannelListUpdates,
     pickStorageChanges,
     isValidVideoId,
+    compareMarkedWatched,
     normalizeMarkedWatched,
+    countUnsyncedMarkedWatched,
+    getMarkedWatchedSyncWindow,
+    computeMarkedWatchedRemovals,
+    getMarkedWatchedMetaKey,
+    getMarkedWatchedMetaId,
+    buildMarkedWatchedMetaItems,
+    readMarkedWatchedMetaItems,
     describeMarkedWatchedCount,
     markedWatchedEqual,
     markedWatchedIncludes,

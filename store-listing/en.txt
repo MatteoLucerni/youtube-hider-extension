@@ -12,7 +12,7 @@ Automatically remove watched videos, filter by views or upload date, and elimina
 ✔ Choose to fully hide filtered content or dim it with an overlay showing the filter reason
 ✔ Three clear tabs: Filters, Lists and Settings, with every filter set per page in one click
 ✔ Settings button built right into YouTube's header for instant access on any page
-✔ Everything syncs automatically across your devices: settings, whitelists, blacklists and marked videos, with no export needed
+✔ Everything syncs automatically across your devices: settings, whitelists, blacklists and your 3,000 most recent marked videos, with no export needed
 
 Works on Home, Channel, Subscriptions, Search and related video pages.
 Fully open source and lightweight, with no tracking and no servers of its own: your data stays in your browser and syncs only through your own browser account.

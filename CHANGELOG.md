@@ -1,5 +1,13 @@
 # Changelog
 
+### Version 4.3.0
+
+**Changed**
+
+- **Up to 20,000 videos can be marked as watched, up from 3,000.** The 3,000 most recent sync across your devices as before. The older ones are no longer dropped: they stay hidden in every browser that already has them. Past 3,000 videos, the Manage page explains how many are not synced and marks each of them **Not synced**, and **Export** and **Import** copy them to another device. The amber warning now appears from 19,000 videos on instead of 2,700
+- Removing videos, or clearing the whole list, also holds for the ones that are not synced: they do not come back from another device that still has them
+- The title and channel of each marked video are saved separately, so marking a video stays light however long the list is
+
 ### Version 4.2.3
 
 **Fixed**

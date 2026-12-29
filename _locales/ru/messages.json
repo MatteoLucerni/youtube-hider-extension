@@ -541,7 +541,12 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Видео, которые вы отметили кнопкой «Просмотрено» на YouTube. Они скрываются как просмотренные. Удалите видео из списка, чтобы оно снова появилось. Хранится до 3000 видео: сверх этого удаляется самая старая отметка"
+    "message": "Видео, которые вы отметили кнопкой «Просмотрено» на YouTube. Они скрываются как просмотренные. Удалите видео из списка, чтобы оно снова появилось. Хранится до $limit$ видео",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "Следует фильтру «$setting$»: отмеченные видео скрываются только на страницах, где он включён",
@@ -550,6 +555,73 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "Самые новые отметки ($count$) синхронизируются между вашими устройствами",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_one": {
+    "message": "Ещё $count$ видео остаётся в этом браузере и скрывается так же. Чтобы скопировать его на другое устройство, нажмите «$export$» здесь и «$import$» там",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_few": {
+    "message": "Остальные $count$ видео остаются в этом браузере и скрываются так же. Чтобы скопировать их на другое устройство, нажмите «$export$» здесь и «$import$» там",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_many": {
+    "message": "Остальные $count$ видео остаются в этом браузере и скрываются так же. Чтобы скопировать их на другое устройство, нажмите «$export$» здесь и «$import$» там",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "Остальные $count$ видео остаются в этом браузере и скрываются так же. Чтобы скопировать их на другое устройство, нажмите «$export$» здесь и «$import$» там",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "Не синхронизируется"
   },
   "manageSwitchOn": {
     "message": "Вкл"
@@ -2162,6 +2234,50 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_one": {
+    "message": "$count$ видео, синхронизируются последние $synced$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_few": {
+    "message": "$count$ видео, синхронизируются последние $synced$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_many": {
+    "message": "$count$ видео, синхронизируются последние $synced$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ видео, синхронизируются последние $synced$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

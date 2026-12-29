@@ -465,7 +465,12 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Os vídeos que você marcou com o botão Assistido no YouTube. Eles são ocultados como vídeos assistidos. Remova um para trazê-lo de volta. São mantidos até 3.000: depois disso, a marca mais antiga é descartada"
+    "message": "Os vídeos que você marcou com o botão Assistido no YouTube. Eles são ocultados como vídeos assistidos. Remova um para trazê-lo de volta. São mantidos até $limit$",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "Segue \"$setting$\": os vídeos marcados só são ocultados nas páginas em que esse filtro está ativado",
@@ -474,6 +479,59 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "Os $count$ vídeos mais recentes são sincronizados entre seus dispositivos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_one": {
+    "message": "O outro ($count$) fica neste navegador e é ocultado do mesmo jeito. Para copiá-lo para outro dispositivo, use \"$export$\" aqui e \"$import$\" lá",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_many": {
+    "message": "Os outros $count$ ficam neste navegador e são ocultados do mesmo jeito. Para copiá-los para outro dispositivo, use \"$export$\" aqui e \"$import$\" lá",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "Os outros $count$ ficam neste navegador e são ocultados do mesmo jeito. Para copiá-los para outro dispositivo, use \"$export$\" aqui e \"$import$\" lá",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "Não sincronizado"
   },
   "manageSwitchOn": {
     "message": "Ativa"
@@ -1839,6 +1897,39 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_one": {
+    "message": "$count$ vídeo, últimos $synced$ sincronizados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_many": {
+    "message": "$count$ vídeos, últimos $synced$ sincronizados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ vídeos, últimos $synced$ sincronizados",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

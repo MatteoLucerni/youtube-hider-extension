@@ -313,7 +313,12 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "YouTube の「視聴済み」ボタンで印を付けた動画です。視聴済みの動画と同じように非表示になります。削除すると再び表示されます。保存できるのは 3,000 本までで、超えると最も古い印から削除されます"
+    "message": "YouTube の「視聴済み」ボタンで印を付けた動画です。視聴済みの動画と同じように非表示になります。削除すると再び表示されます。$limit$ 本まで保存できます",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "「$setting$」に従います。視聴済みにした動画は、このフィルタが有効なページでのみ非表示になります",
@@ -322,6 +327,31 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "新しい $count$ 本の動画がデバイス間で同期されます",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "残りの $count$ 本はこのブラウザに保存され、同じように非表示になります。別のデバイスにコピーするには、ここで「$export$」、そのデバイスで「$import$」を使ってください",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "同期対象外"
   },
   "manageSwitchOn": {
     "message": "オン"
@@ -1193,6 +1223,17 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ 本、新しい $synced$ 本を同期",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

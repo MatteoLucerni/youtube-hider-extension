@@ -12,7 +12,7 @@ YouTube Hider, görmek istemediklerinizi gizleyerek YouTube'u temizlemenize yard
 ✔ Filtrelenen içeriği tamamen gizleyin ya da filtre nedenini gösteren bir katmanla soldurun
 ✔ Üç net sekme: Filtreler, Listeler ve Ayarlar; her filtre tek tıkla sayfa bazında ayarlanır
 ✔ YouTube'un üst bilgisine yerleşik ayarlar düğmesiyle her sayfadan anında erişim
-✔ Her şey cihazlarınız arasında otomatik olarak senkronize edilir: ayarlar, Whitelist'ler, Blacklist'ler ve işaretlenen videolar, dışa aktarmaya gerek yok
+✔ Her şey cihazlarınız arasında otomatik olarak senkronize edilir: ayarlar, Whitelist'ler, Blacklist'ler ve en son işaretlenen 3.000 video, dışa aktarmaya gerek yok
 
 Ana Sayfa, kanal, Abonelikler, Arama ve ilgili video sayfalarında çalışır.
 Tamamen açık kaynaklı ve hafif; izleme yapmaz ve kendi sunucusu yoktur: verileriniz tarayıcınızda kalır ve yalnızca kendi tarayıcı hesabınız üzerinden senkronize edilir.

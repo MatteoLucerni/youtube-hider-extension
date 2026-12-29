@@ -28,7 +28,13 @@ const {
   planChannelListSyncWrite,
 } = require('../channel-list-sync.js');
 
-const { MARKED_WATCHED_LIMIT } = require('../content/whitelist-utils.js');
+const {
+  MARKED_WATCHED_LIMIT,
+  MARKED_WATCHED_SYNC_LIMIT,
+  normalizeMarkedWatched,
+  markedWatchedEqual,
+  computeMarkedWatchedRemovals,
+} = require('../content/whitelist-utils.js');
 
 function seededRandom(seed) {
   let state = seed >>> 0;
@@ -67,8 +73,8 @@ test('marked watched: encode and decode round-trip keeps ids, times and order', 
   assert.deepEqual(await decodeMarkedWatched(await encodeMarkedWatched([])), []);
 });
 
-test('marked watched: a full list of 3000 videos fits next to a reasonable share for the channel lists', async () => {
-  const list = randomMarkedWatched(MARKED_WATCHED_LIMIT, 7);
+test('marked watched: a full sync window of 3000 videos fits next to a reasonable share for the channel lists', async () => {
+  const list = randomMarkedWatched(MARKED_WATCHED_SYNC_LIMIT, 7);
   const encoded = await encodeMarkedWatched(list);
   const items = buildMarkedWatchedSyncItems(encoded, 'gen1');
   const bytes = getSyncItemsBytes(items);
@@ -146,9 +152,115 @@ test('marked watched merge: the union is cut back to the limit, oldest first', (
   assert.deepEqual(merged[merged.length - 1], ['1Tl2FtV06qo', newest + 100]);
 });
 
+test('marked watched: only the most recent 3000 videos are encoded for sync', async () => {
+  const list = randomMarkedWatched(MARKED_WATCHED_SYNC_LIMIT + 412, 13);
+  const decoded = await decodeMarkedWatched(await encodeMarkedWatched(list));
+  assert.equal(markedWatchedEqual(decoded, list.slice(412)), true);
+});
+
+test('marked watched merge: a video that only aged out of a full sync window is kept', () => {
+  const base = [['1Tl2FtV06qo', 10], ['-zWP3XVLvJU', 20]];
+  const remote = [['-zWP3XVLvJU', 20], ['l9plo_h4fMQ', 40]];
+  assert.deepEqual(mergeMarkedWatched(base, base, remote, [], 2), [
+    ['1Tl2FtV06qo', 10],
+    ['-zWP3XVLvJU', 20],
+    ['l9plo_h4fMQ', 40],
+  ]);
+});
+
+test('marked watched merge: a video removed on another device goes away even when the window is full', () => {
+  const local = [['BYTxPFj44uo', 5], ['1Tl2FtV06qo', 10], ['-zWP3XVLvJU', 20]];
+  const base = [['1Tl2FtV06qo', 10], ['-zWP3XVLvJU', 20]];
+  const remote = [['BYTxPFj44uo', 5], ['-zWP3XVLvJU', 20]];
+  assert.deepEqual(mergeMarkedWatched(local, base, remote, [], 2), [['BYTxPFj44uo', 5], ['-zWP3XVLvJU', 20]]);
+});
+
+test('marked watched merge: marks made in the same second age out in one fixed order', () => {
+  const base = [['AAAAAAAAAAA', 10], ['BBBBBBBBBBB', 10]];
+  const remote = [['BBBBBBBBBBB', 10], ['CCCCCCCCCCC', 10]];
+  assert.deepEqual(mergeMarkedWatched([...base].reverse(), base, remote, [], 2), [
+    ['AAAAAAAAAAA', 10],
+    ['BBBBBBBBBBB', 10],
+    ['CCCCCCCCCCC', 10],
+  ]);
+});
+
+test('marked watched merge: a video removed here while out of sync does not come back from another device', () => {
+  const removals = [['1Tl2FtV06qo', 50]];
+  assert.deepEqual(mergeMarkedWatched([], [], [['1Tl2FtV06qo', 10]], removals, 2), []);
+  assert.deepEqual(mergeMarkedWatched([], [], [['1Tl2FtV06qo', 60]], removals, 2), [['1Tl2FtV06qo', 60]]);
+  assert.deepEqual(mergeMarkedWatched([['1Tl2FtV06qo', 10]], [], [['1Tl2FtV06qo', 10]], removals, 2), [
+    ['1Tl2FtV06qo', 10],
+  ]);
+});
+
+function createSyncedDevices(count) {
+  const cloud = { list: [], gen: null, parent: null };
+  let nextGen = 1;
+  const devices = Array.from({ length: count }, () => ({ list: [], base: null, gen: null, removals: [] }));
+  const syncDevice = device => {
+    if (cloud.gen !== null && cloud.gen !== device.gen) {
+      const base = device.gen !== null && cloud.parent === device.gen ? device.base : null;
+      device.list = mergeMarkedWatched(device.list, base, cloud.list, device.removals);
+      device.base = cloud.list;
+      device.gen = cloud.gen;
+    }
+    const syncWindow = normalizeMarkedWatched(device.list, MARKED_WATCHED_SYNC_LIMIT);
+    if (device.base && markedWatchedEqual(syncWindow, device.base)) return false;
+    Object.assign(cloud, { list: syncWindow, parent: device.gen, gen: nextGen++ });
+    device.base = syncWindow;
+    device.gen = cloud.gen;
+    return true;
+  };
+  const settle = () => {
+    for (let round = 0; round < 12; round++) {
+      if (!devices.map(syncDevice).some(Boolean)) return round;
+    }
+    throw new Error('The devices never stopped writing to each other');
+  };
+  const remove = (device, ids, now) => {
+    const next = device.list.filter(entry => !ids.has(entry[0]));
+    device.removals = computeMarkedWatchedRemovals(device.list, next, device.removals, now) || device.removals;
+    device.list = next;
+  };
+  return { devices, settle, remove };
+}
+
+test('marked watched sync: marking past 3000 keeps the older videos on every device that had them', () => {
+  const { devices, settle } = createSyncedDevices(2);
+  const all = randomMarkedWatched(MARKED_WATCHED_SYNC_LIMIT + 500, 17);
+  devices[0].list = all.slice(0, MARKED_WATCHED_SYNC_LIMIT);
+  settle();
+  devices[0].list = all;
+  settle();
+  assert.equal(markedWatchedEqual(devices[0].list, all), true);
+  assert.equal(markedWatchedEqual(devices[1].list, all), true);
+});
+
+test('marked watched sync: a new device receives the most recent 3000 and leaves the first one untouched', () => {
+  const { devices, settle } = createSyncedDevices(2);
+  const all = randomMarkedWatched(MARKED_WATCHED_SYNC_LIMIT + 500, 19);
+  devices[0].list = all;
+  settle();
+  assert.equal(devices[0].list.length, all.length);
+  assert.equal(markedWatchedEqual(devices[1].list, all.slice(500)), true);
+});
+
+test('marked watched sync: clearing a list longer than the sync window empties the other device too', () => {
+  const { devices, settle, remove } = createSyncedDevices(2);
+  const all = randomMarkedWatched(MARKED_WATCHED_SYNC_LIMIT * 2 + 500, 23);
+  devices[0].list = all;
+  devices[1].list = all;
+  settle();
+  remove(devices[0], new Set(all.map(entry => entry[0])), all[all.length - 1][1] + 10);
+  settle();
+  assert.equal(devices[0].list.length, 0);
+  assert.equal(devices[1].list.length, 0);
+});
+
 test('sync planner: the channel lists evict the marked videos when both do not fit', async () => {
   const watchedItems = buildMarkedWatchedSyncItems(
-    await encodeMarkedWatched(randomMarkedWatched(MARKED_WATCHED_LIMIT, 5)),
+    await encodeMarkedWatched(randomMarkedWatched(MARKED_WATCHED_SYNC_LIMIT, 5)),
     'w1',
   );
   const watchedBytes = getSyncItemsBytes(watchedItems);
@@ -171,7 +283,7 @@ test('sync planner: the channel lists evict the marked videos when both do not f
 
 test('sync planner: the marked videos never push the channel lists out', async () => {
   const watchedItems = buildMarkedWatchedSyncItems(
-    await encodeMarkedWatched(randomMarkedWatched(MARKED_WATCHED_LIMIT, 9)),
+    await encodeMarkedWatched(randomMarkedWatched(MARKED_WATCHED_SYNC_LIMIT, 9)),
     'w2',
   );
   const watchedBytes = getSyncItemsBytes(watchedItems);
