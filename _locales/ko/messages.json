@@ -313,7 +313,15 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "YouTube에서 시청함 버튼으로 표시한 동영상입니다. 시청한 동영상처럼 숨겨집니다. 다시 보이게 하려면 목록에서 삭제하세요. 최대 3,000개까지 보관되며, 이를 넘으면 가장 오래된 표시가 삭제됩니다"
+    "message": "YouTube에서 시청함 버튼으로 표시한 동영상입니다. 시청한 동영상처럼 숨겨집니다. 다시 보이게 하려면 목록에서 삭제하세요. 최대 $limit$개까지 보관되며, 최근 $synced$개는 기기 간에 동기화됩니다",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "\"$setting$\" 설정을 따릅니다. 표시한 동영상은 이 필터가 켜진 페이지에서만 숨겨집니다",
@@ -322,6 +330,31 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "최근 동영상 $count$개가 기기 간에 동기화됩니다",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "나머지 $count$개는 이 브라우저에 보관되며 똑같이 숨겨집니다. 다른 기기로 복사하려면 여기에서 \"$export$\", 다른 기기에서 \"$import$\"를 사용하세요",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "동기화 안 됨"
   },
   "manageSwitchOn": {
     "message": "켜짐"
@@ -1193,6 +1226,17 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "동영상 $count$개, 최근 $synced$개 동기화",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

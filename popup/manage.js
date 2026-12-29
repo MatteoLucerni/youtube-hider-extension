@@ -7,6 +7,7 @@ const MANAGE_SYNC_REFRESH_MS = 300;
 const MANAGE_SYNC_WARN_RATIO = 0.8;
 const MANAGE_CHANNEL_SYNC_STATE_KEY = 'channelListsSyncState';
 const MANAGE_MARKED_SYNC_STATE_KEY = 'markedWatchedSyncState';
+const MANAGE_PAUSED_SYNC_STATUSES = ['paused', 'outdated'];
 const MANAGE_STRING_LIST_KEYS = ['channelWhitelist', 'channelBlacklist', 'titleWhitelist', 'titleBlacklist'];
 
 const MANAGE_LISTS = [
@@ -102,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const enabled = {};
   let markedMeta = {};
+  let markedSyncStatus = null;
   let activeId = null;
   let snackbarTimer = null;
   let snackbarRemaining = 0;
@@ -116,6 +118,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function listName(def) {
     return getText(def.titleKey);
+  }
+
+  function countUnsyncedShown(def) {
+    if (def.kind !== 'marked' || MANAGE_PAUSED_SYNC_STATUSES.includes(markedSyncStatus)) return 0;
+    return countUnsyncedMarkedWatched(data[def.id].length);
+  }
+
+  function renderSyncScope(def) {
+    const refs = views[def.id].refs;
+    const unsynced = countUnsyncedShown(def);
+    refs.syncScope.hidden = unsynced === 0;
+    if (!unsynced) return;
+    refs.syncScopeTitle.textContent = getText('manageMarkedSyncScopeTitle', formatLocaleNumber(MARKED_WATCHED_SYNC_LIMIT));
+    refs.syncScopeText.textContent = getPluralText('manageMarkedSyncScopeText', unsynced, [
+      formatLocaleNumber(unsynced),
+      getText('manageExport'),
+      getText('manageImport'),
+    ]);
   }
 
   function countText(def, count) {
@@ -183,9 +203,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getItems(def) {
     if (def.kind === 'marked') {
-      return data[def.id].map(([id, markedAt]) => {
+      const unsynced = countUnsyncedShown(def);
+      return data[def.id].map(([id, markedAt], index) => {
         const info = markedMeta[id] || [];
-        return { id, markedAt, title: info[0] || '', channel: info[1] || '', sortText: info[0] || id };
+        return { isUnsynced: index < unsynced, id, markedAt, title: info[0] || '', channel: info[1] || '', sortText: info[0] || id };
       });
     }
     return data[def.id].map(entry => {
@@ -292,7 +313,16 @@ document.addEventListener('DOMContentLoaded', () => {
         ? formatLocaleDate(new Date(item.markedAt * 1000), { year: 'numeric', month: 'short', day: 'numeric' })
         : '';
       sub.textContent = [item.channel, markedOn && getText('manageMarkedOn', markedOn)].filter(Boolean).join(' · ');
-      main.appendChild(sub);
+      const subLine = document.createElement('span');
+      subLine.className = 'item-sub-line';
+      subLine.appendChild(sub);
+      if (item.isUnsynced) {
+        const badge = document.createElement('span');
+        badge.className = 'item-badge is-neutral';
+        badge.textContent = getText('manageMarkedUnsyncedBadge');
+        subLine.appendChild(badge);
+      }
+      main.appendChild(subLine);
       accessibleName = item.title || item.id;
     } else if (def.kind === 'channel') {
       row.appendChild(createChannelAvatar(def, item));
@@ -446,6 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
     refs.list.replaceChildren(...visible.map(item => buildRow(def, item)));
     restoreFocus(def, focusTarget);
 
+    renderSyncScope(def);
     refs.toolbar.hidden = total === 0;
     refs.footer.hidden = total === 0;
     refs.clearAll.textContent = getText('manageClearAll');
@@ -794,41 +825,48 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPanel(def);
   }
 
-  async function writeMarked(mutate) {
-    const stored = await chrome.storage.local.get([MARKED_WATCHED_KEY, MARKED_WATCHED_META_KEY]);
+  async function writeMarked(mutate, { meta = {}, recordRemovals = false } = {}) {
+    const stored = await chrome.storage.local.get([MARKED_WATCHED_KEY, MARKED_WATCHED_REMOVALS_KEY]);
     const currentList = normalizeMarkedWatched(stored[MARKED_WATCHED_KEY]);
-    const currentMeta = pruneMarkedWatchedMeta(stored[MARKED_WATCHED_META_KEY], currentList);
-    const result = mutate(currentList, currentMeta);
-    const nextList = normalizeMarkedWatched(result.list);
-    const nextMeta = pruneMarkedWatchedMeta(result.meta, nextList);
-    await chrome.storage.local.set({ [MARKED_WATCHED_KEY]: nextList, [MARKED_WATCHED_META_KEY]: nextMeta });
+    const nextList = normalizeMarkedWatched(mutate(currentList));
+    const updates = { [MARKED_WATCHED_KEY]: nextList };
+    if (recordRemovals) {
+      const removals = computeMarkedWatchedRemovals(currentList, nextList, stored[MARKED_WATCHED_REMOVALS_KEY]);
+      if (removals) updates[MARKED_WATCHED_REMOVALS_KEY] = removals;
+    }
+    await chrome.storage.local.set(updates);
+    const addedMeta = {};
+    Object.entries(pruneMarkedWatchedMeta(meta, nextList)).forEach(([id, entry]) => {
+      if (!markedMeta[id] || !markedMeta[id][0]) addedMeta[id] = entry;
+    });
+    Object.assign(markedMeta, addedMeta);
     data['marked-watched'] = nextList;
-    markedMeta = nextMeta;
     renderAll();
-    return { before: currentList, beforeMeta: currentMeta, after: nextList };
+    if (Object.keys(addedMeta).length) {
+      await chrome.storage.local.set(buildMarkedWatchedMetaItems(addedMeta)).catch(() => {});
+    }
+    return { before: currentList, after: nextList };
   }
 
   async function removeMarked(def, ids) {
     const targets = new Set(ids);
-    const { before, beforeMeta, after } = await writeMarked((list, meta) => ({
-      list: list.filter(entry => !targets.has(entry[0])),
-      meta,
-    }));
+    const metaBefore = {};
+    ids.forEach(id => {
+      if (markedMeta[id]) metaBefore[id] = markedMeta[id];
+    });
+    const { before, after } = await writeMarked(list => list.filter(entry => !targets.has(entry[0])), {
+      recordRemovals: true,
+    });
     ids.forEach(id => views[def.id].selected.delete(id));
     const afterIds = new Set(after.map(entry => entry[0]));
     const removedEntries = before.filter(entry => !afterIds.has(entry[0]));
     if (!removedEntries.length) return;
-    const removedMeta = {};
-    removedEntries.forEach(([id]) => {
-      if (beforeMeta[id]) removedMeta[id] = beforeMeta[id];
-    });
     const count = removedEntries.length;
     showSnackbar(getPluralText('manageMarkedRemoved', count, formatLocaleNumber(count)), {
       undo: () =>
-        writeMarked((list, meta) => ({
-          list: [...list, ...removedEntries],
-          meta: Object.assign({}, removedMeta, meta),
-        })).then(() => showSnackbar(getPluralText('manageRestored', count, formatLocaleNumber(count)))),
+        writeMarked(list => [...list, ...removedEntries], { meta: metaBefore }).then(() =>
+          showSnackbar(getPluralText('manageRestored', count, formatLocaleNumber(count))),
+        ),
     });
     renderPanel(def);
   }
@@ -854,6 +892,9 @@ document.addEventListener('DOMContentLoaded', () => {
       switchLabel: q('switch-label'),
       switchInput: q('switch'),
       note: q('note'),
+      syncScope: q('sync-scope'),
+      syncScopeTitle: q('sync-scope-title'),
+      syncScopeText: q('sync-scope-text'),
       addForm: q('add-form'),
       addLabel: q('add-label'),
       addInput: q('add-input'),
@@ -888,7 +929,10 @@ document.addEventListener('DOMContentLoaded', () => {
     views[def.id] = view;
 
     refs.title.textContent = listName(def);
-    refs.description.textContent = getText(def.descriptionKey);
+    refs.description.textContent = getText(
+      def.descriptionKey,
+      def.kind === 'marked' ? [formatLocaleNumber(MARKED_WATCHED_LIMIT), formatLocaleNumber(MARKED_WATCHED_SYNC_LIMIT)] : [],
+    );
 
     if (def.enabledKey) {
       refs.switchInput.setAttribute('aria-label', listName(def));
@@ -1146,12 +1190,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     let markedFull = false;
     if (imported.markedWatched.list.length) {
-      const { before, after } = await writeMarked((list, meta) => {
-        const nextMeta = Object.assign({}, imported.markedWatched.meta, meta);
-        Object.keys(imported.markedWatched.meta).forEach(id => {
-          if (!nextMeta[id] || !nextMeta[id][0]) nextMeta[id] = imported.markedWatched.meta[id];
-        });
-        return { list: [...list, ...imported.markedWatched.list], meta: nextMeta };
+      const { before, after } = await writeMarked(list => [...list, ...imported.markedWatched.list], {
+        meta: imported.markedWatched.meta,
       });
       const beforeIds = new Set(before.map(entry => entry[0]));
       added += after.filter(entry => !beforeIds.has(entry[0])).length;
@@ -1309,9 +1349,17 @@ document.addEventListener('DOMContentLoaded', () => {
       data['marked-watched'] = normalizeMarkedWatched(changes[MARKED_WATCHED_KEY].newValue);
       changed = true;
     }
-    if (changes[MARKED_WATCHED_META_KEY]) {
-      markedMeta = changes[MARKED_WATCHED_META_KEY].newValue || {};
+    Object.entries(changes).forEach(([key, change]) => {
+      const id = getMarkedWatchedMetaId(key);
+      if (!id) return;
+      if (change.newValue) markedMeta[id] = change.newValue;
+      else delete markedMeta[id];
       changed = true;
+    });
+    if (changes[MANAGE_MARKED_SYNC_STATE_KEY]) {
+      const status = (changes[MANAGE_MARKED_SYNC_STATE_KEY].newValue || {}).status || null;
+      changed = changed || status !== markedSyncStatus;
+      markedSyncStatus = status;
     }
     if (changes[MANAGE_CHANNEL_SYNC_STATE_KEY] || changes[MANAGE_MARKED_SYNC_STATE_KEY]) scheduleSyncRefresh();
     if (changed) {
@@ -1332,7 +1380,7 @@ document.addEventListener('DOMContentLoaded', () => {
   activate(readHash());
 
   Promise.all([
-    chrome.storage.local.get([...MANAGE_STRING_LIST_KEYS, MARKED_WATCHED_KEY, MARKED_WATCHED_META_KEY]),
+    chrome.storage.local.get(null),
     chrome.storage.sync.get(MANAGE_LISTS.filter(def => def.enabledKey).map(def => def.enabledKey)),
   ]).then(([local, sync]) => {
     MANAGE_LISTS.forEach(def => {
@@ -1343,7 +1391,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (def.enabledKey) enabled[def.enabledKey] = sync[def.enabledKey] !== false;
     });
     data['marked-watched'] = normalizeMarkedWatched(local[MARKED_WATCHED_KEY]);
-    markedMeta = local[MARKED_WATCHED_META_KEY] || {};
+    markedMeta = readMarkedWatchedMetaItems(local);
+    markedSyncStatus = (local[MANAGE_MARKED_SYNC_STATE_KEY] || {}).status || null;
     loaded = true;
     renderAll();
     scheduleSyncRefresh();

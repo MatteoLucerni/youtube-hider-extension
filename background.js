@@ -440,11 +440,13 @@ function scheduleMarkedWatchedPull() {
 async function readLocalMarkedWatchedState() {
   const local = await chrome.storage.local.get([
     MARKED_WATCHED_KEY,
+    MARKED_WATCHED_REMOVALS_KEY,
     MARKED_WATCHED_SYNC_BASE_KEY,
     MARKED_WATCHED_SYNC_STATE_KEY,
   ]);
   return {
     list: normalizeMarkedWatched(local[MARKED_WATCHED_KEY]),
+    removals: normalizeMarkedWatched(local[MARKED_WATCHED_REMOVALS_KEY]),
     base: Array.isArray(local[MARKED_WATCHED_SYNC_BASE_KEY])
       ? normalizeMarkedWatched(local[MARKED_WATCHED_SYNC_BASE_KEY])
       : null,
@@ -462,9 +464,27 @@ async function pauseMarkedWatchedSync() {
   await setMarkedWatchedSyncStatus(state, 'paused');
 }
 
+async function migrateMarkedWatchedMeta() {
+  const local = await chrome.storage.local.get([MARKED_WATCHED_META_LEGACY_KEY, MARKED_WATCHED_KEY]);
+  const legacy = local[MARKED_WATCHED_META_LEGACY_KEY];
+  if (!legacy) return;
+  const items = buildMarkedWatchedMetaItems(pruneMarkedWatchedMeta(legacy, local[MARKED_WATCHED_KEY]));
+  if (Object.keys(items).length) await chrome.storage.local.set(items);
+  await chrome.storage.local.remove(MARKED_WATCHED_META_LEGACY_KEY);
+}
+
+async function removeOrphanedMarkedWatchedMeta(previousList) {
+  const previous = normalizeMarkedWatched(previousList);
+  if (!previous.length) return;
+  const local = await chrome.storage.local.get(MARKED_WATCHED_KEY);
+  const current = new Set(normalizeMarkedWatched(local[MARKED_WATCHED_KEY]).map(entry => entry[0]));
+  const keys = previous.filter(entry => !current.has(entry[0])).map(entry => getMarkedWatchedMetaKey(entry[0]));
+  if (keys.length) await chrome.storage.local.remove(keys);
+}
+
 async function pullMarkedWatched() {
   const items = await chrome.storage.sync.get(null);
-  const { list, base, state } = await readLocalMarkedWatchedState();
+  const { list, removals, base, state } = await readLocalMarkedWatchedState();
   let nextList = list;
   const nextState = { ...state };
   const updates = {};
@@ -479,10 +499,10 @@ async function pullMarkedWatched() {
     }
     if (remote) {
       const mergeBase = resolveChannelListMergeBase(payload.parent, state.gen, base);
-      nextList = mergeMarkedWatched(list, mergeBase, remote);
+      nextList = mergeMarkedWatched(list, mergeBase, remote, removals);
       updates[MARKED_WATCHED_SYNC_BASE_KEY] = remote;
       nextState.gen = payload.gen;
-      nextState.status = markedWatchedEqual(nextList, remote) ? 'ok' : 'pending';
+      nextState.status = markedWatchedEqual(getMarkedWatchedSyncWindow(nextList), remote) ? 'ok' : 'pending';
       delete nextState.incompleteGen;
       delete nextState.incompleteSince;
     } else {
@@ -496,9 +516,7 @@ async function pullMarkedWatched() {
   }
 
   if (!markedWatchedEqual(list, nextList)) {
-    const local = await chrome.storage.local.get(MARKED_WATCHED_META_KEY);
     updates[MARKED_WATCHED_KEY] = nextList;
-    updates[MARKED_WATCHED_META_KEY] = pruneMarkedWatchedMeta(local[MARKED_WATCHED_META_KEY], nextList);
   }
   if (JSON.stringify(nextState) !== JSON.stringify(state)) {
     updates[MARKED_WATCHED_SYNC_STATE_KEY] = nextState;
@@ -509,6 +527,7 @@ async function pullMarkedWatched() {
 async function pushMarkedWatched() {
   const current = await chrome.storage.sync.get(null);
   const { list, base, state } = await readLocalMarkedWatchedState();
+  const syncWindow = getMarkedWatchedSyncWindow(list);
 
   const payload = readMarkedWatchedSyncPayload(current);
   if (payload.status === 'unsupported') {
@@ -517,12 +536,12 @@ async function pushMarkedWatched() {
   }
 
   const stalled = isChannelListSyncStalled(state, payload);
-  const inSync = !!base && markedWatchedEqual(list, base) && state.status === 'ok';
+  const inSync = !!base && markedWatchedEqual(syncWindow, base) && state.status === 'ok';
   if (inSync && !stalled) return;
   if (!base && !state.gen && !list.length) return;
 
   const gen = createChannelListGeneration();
-  const newItems = buildMarkedWatchedSyncItems(await encodeMarkedWatched(list), gen, state.gen || null);
+  const newItems = buildMarkedWatchedSyncItems(await encodeMarkedWatched(syncWindow), gen, state.gen || null);
   const plan = planMarkedWatchedSyncWrite(current, newItems);
 
   if (!plan.fits) {
@@ -549,7 +568,7 @@ async function pushMarkedWatched() {
   }
 
   await chrome.storage.local.set({
-    [MARKED_WATCHED_SYNC_BASE_KEY]: list,
+    [MARKED_WATCHED_SYNC_BASE_KEY]: syncWindow,
     [MARKED_WATCHED_SYNC_STATE_KEY]: { status: 'ok', gen },
   });
   logger.log('Marked watched videos synced:', plan.newBytes, 'bytes, generation', gen);
@@ -639,7 +658,13 @@ chrome.storage.onChanged.addListener((changes, area) => {
     if (CHANNEL_LIST_LOCAL_KEYS.some(key => key in changes)) {
       scheduleChannelListPush();
     }
-    if (MARKED_WATCHED_KEY in changes) scheduleMarkedWatchedPush();
+    if (MARKED_WATCHED_KEY in changes) {
+      scheduleMarkedWatchedPush();
+      enqueueChannelListSync(() => removeOrphanedMarkedWatchedMeta(changes[MARKED_WATCHED_KEY].oldValue));
+    }
+    if (changes[MARKED_WATCHED_META_LEGACY_KEY] && changes[MARKED_WATCHED_META_LEGACY_KEY].newValue) {
+      enqueueChannelListSync(() => migrateMarkedWatchedMeta());
+    }
     if ('channelBlacklist' in changes || 'titleBlacklist' in changes) refreshBadge();
     return;
   }
@@ -736,4 +761,5 @@ async function openManagerPage(list, current) {
 }
 
 initializeSettings();
+enqueueChannelListSync(() => migrateMarkedWatchedMeta());
 reconcileChannelLists();

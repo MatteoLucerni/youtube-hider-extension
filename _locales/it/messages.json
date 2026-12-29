@@ -465,7 +465,15 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "I video che hai segnato con il pulsante Visto su YouTube. Vengono nascosti come i video già visti. Rimuovine uno per farlo ricomparire. Se ne conservano fino a 3.000: oltre, si perde il segno più vecchio"
+    "message": "I video che hai segnato con il pulsante Visto su YouTube. Vengono nascosti come i video già visti. Rimuovine uno per farlo ricomparire. Se ne conservano fino a $limit$, e i $synced$ più recenti si sincronizzano tra i tuoi dispositivi",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "Segue «$setting$»: i video segnati vengono nascosti solo nelle pagine in cui quel filtro è attivo",
@@ -474,6 +482,59 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "I $count$ video più recenti si sincronizzano tra i tuoi dispositivi",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_one": {
+    "message": "L'altro ($count$) resta in questo browser e viene nascosto allo stesso modo. Per copiarlo su un altro dispositivo, usa «$export$» qui e «$import$» lì",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_many": {
+    "message": "Gli altri $count$ restano in questo browser e vengono nascosti allo stesso modo. Per copiarli su un altro dispositivo, usa «$export$» qui e «$import$» lì",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "Gli altri $count$ restano in questo browser e vengono nascosti allo stesso modo. Per copiarli su un altro dispositivo, usa «$export$» qui e «$import$» lì",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "Non sincronizzato"
   },
   "manageSwitchOn": {
     "message": "Attiva"
@@ -1839,6 +1900,39 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_one": {
+    "message": "$count$ video, sincronizzati gli ultimi $synced$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_many": {
+    "message": "$count$ video, sincronizzati gli ultimi $synced$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ video, sincronizzati gli ultimi $synced$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

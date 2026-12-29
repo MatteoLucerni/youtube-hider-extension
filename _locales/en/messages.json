@@ -207,7 +207,7 @@
       },
       "limit": {
         "content": "$2",
-        "example": "3,000"
+        "example": "20,000"
       }
     }
   },
@@ -221,7 +221,7 @@
       },
       "limit": {
         "content": "$2",
-        "example": "3,000"
+        "example": "20,000"
       }
     }
   },
@@ -231,11 +231,11 @@
     "placeholders": {
       "count": {
         "content": "$1",
-        "example": "2,701"
+        "example": "19,250"
       },
       "limit": {
         "content": "$2",
-        "example": "3,000"
+        "example": "20,000"
       }
     }
   },
@@ -245,11 +245,11 @@
     "placeholders": {
       "count": {
         "content": "$1",
-        "example": "2,750"
+        "example": "19,250"
       },
       "limit": {
         "content": "$2",
-        "example": "3,000"
+        "example": "20,000"
       }
     }
   },
@@ -259,11 +259,11 @@
     "placeholders": {
       "count": {
         "content": "$1",
-        "example": "3,000"
+        "example": "20,000"
       },
       "limit": {
         "content": "$2",
-        "example": "3,000"
+        "example": "20,000"
       }
     }
   },
@@ -273,11 +273,11 @@
     "placeholders": {
       "count": {
         "content": "$1",
-        "example": "3,000"
+        "example": "20,000"
       },
       "limit": {
         "content": "$2",
-        "example": "3,000"
+        "example": "20,000"
       }
     }
   },
@@ -506,8 +506,18 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Videos you marked with the Watched button on YouTube. They are hidden like watched videos. Remove one to bring it back. Up to 3,000 videos are kept: past that, the oldest mark is dropped",
-    "description": "Intro paragraph of the Marked as watched tab. 'Watched' is the on-page button label (buttonWatched) and 'Hide Watched Videos' the card title (hideWatchedTitle): keep them identical to those translations."
+    "message": "Videos you marked with the Watched button on YouTube. They are hidden like watched videos. Remove one to bring it back. Up to $limit$ videos are kept, and the $synced$ most recent sync across your devices",
+    "description": "Intro paragraph of the Marked as watched tab. 'Watched' is the on-page button label (buttonWatched) and 'Hide Watched Videos' the card title (hideWatchedTitle): keep them identical to those translations.",
+    "placeholders": {
+      "limit": {
+        "content": "$1",
+        "example": "20,000"
+      },
+      "synced": {
+        "content": "$2",
+        "example": "3,000"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "Follows $setting$: marked videos are hidden only on the pages where that filter is on",
@@ -518,6 +528,56 @@
         "example": "Watched videos"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "The $count$ most recent videos sync across your devices",
+    "description": "Title of the note on the Marked as watched tab, shown only when the list is longer than what syncs. $count$ is always 3,000.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,000"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_one": {
+    "message": "The other $count$ stays in this browser and is hidden just the same. To copy it to another device, use $export$ here and $import$ there",
+    "description": "Text under manageMarkedSyncScopeTitle: the older videos are not synced but keep working. $export$ and $import$ are the labels of the two buttons at the top of the page.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "export": {
+        "content": "$2",
+        "example": "Export"
+      },
+      "import": {
+        "content": "$3",
+        "example": "Import"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "The other $count$ stay in this browser and are hidden just the same. To copy them to another device, use $export$ here and $import$ there",
+    "description": "Text under manageMarkedSyncScopeTitle: the older videos are not synced but keep working. $export$ and $import$ are the labels of the two buttons at the top of the page.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "412"
+      },
+      "export": {
+        "content": "$2",
+        "example": "Export"
+      },
+      "import": {
+        "content": "$3",
+        "example": "Import"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "Not synced",
+    "description": "Small badge on a marked video that is not synced because it is older than the 3,000 most recent ones."
   },
   "manageSwitchOn": {
     "message": "On",
@@ -1955,21 +2015,49 @@
       }
     }
   },
+  "markedPartlySynced_one": {
+    "message": "$count$ video, latest $synced$ synced",
+    "description": "Status of the Marked as watched row when the list is longer than what syncs. Keep it short, it sits on one line in a 400px panel.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,412"
+      },
+      "synced": {
+        "content": "$2",
+        "example": "3,000"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ videos, latest $synced$ synced",
+    "description": "Status of the Marked as watched row when the list is longer than what syncs. Keep it short, it sits on one line in a 400px panel.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3,412"
+      },
+      "synced": {
+        "content": "$2",
+        "example": "3,000"
+      }
+    }
+  },
   "markedNoneFollowsWatched": {
     "message": "No videos yet, follows Watched videos",
     "description": "Status of the Marked as watched row when no video is marked."
   },
   "markedNearLimit": {
     "message": "$count$ of $limit$: the oldest drop off past that",
-    "description": "Amber status of the Marked as watched row near the 3,000 limit.",
+    "description": "Amber status of the Marked as watched row near the 20,000 limit.",
     "placeholders": {
       "count": {
         "content": "$1",
-        "example": "2,812"
+        "example": "19,250"
       },
       "limit": {
         "content": "$2",
-        "example": "3,000"
+        "example": "20,000"
       }
     }
   },

@@ -12,7 +12,7 @@ Remova automaticamente os vídeos assistidos, filtre por visualizações ou data
 ✔ Escolha entre ocultar totalmente o conteúdo filtrado ou esmaecê-lo com uma camada que mostra o motivo do filtro
 ✔ Três abas claras: Filtros, Listas e Configurações, com cada filtro ajustável por página em um clique
 ✔ Botão de configurações integrado ao cabeçalho do YouTube para acesso instantâneo em qualquer página
-✔ Tudo é sincronizado automaticamente entre seus dispositivos: configurações, Whitelist, Blacklist e vídeos marcados, sem precisar exportar
+✔ Tudo é sincronizado automaticamente entre seus dispositivos: configurações, Whitelist, Blacklist e os 3.000 últimos vídeos marcados, sem precisar exportar
 
 Funciona no Início, nos canais, em Inscrições, na Pesquisa e nos vídeos relacionados.
 Totalmente open source e leve, sem rastreamento e sem servidores próprios: seus dados ficam no seu navegador e só são sincronizados pela sua própria conta do navegador.

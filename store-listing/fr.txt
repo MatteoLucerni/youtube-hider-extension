@@ -12,7 +12,7 @@ Retirez automatiquement les vidéos déjà vues, filtrez par nombre de vues ou d
 ✔ Choisissez de masquer complètement le contenu filtré ou de l'assombrir avec un voile qui affiche la raison du filtre
 ✔ Trois onglets clairs : Filtres, Listes et Réglages, chaque filtre se règle page par page en un clic
 ✔ Bouton de réglages intégré à l'en-tête de YouTube, accessible instantanément depuis n'importe quelle page
-✔ Tout se synchronise automatiquement entre vos appareils : réglages, Whitelist, Blacklist et vidéos marquées, sans aucun export
+✔ Tout se synchronise automatiquement entre vos appareils : réglages, Whitelist, Blacklist et les 3 000 dernières vidéos marquées, sans aucun export
 
 Fonctionne sur l'accueil, les chaînes, les abonnements, la recherche et les vidéos suggérées.
 Entièrement open source et léger, sans pistage et sans aucun serveur propre : vos données restent dans votre navigateur et se synchronisent uniquement via votre propre compte de navigateur.

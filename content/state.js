@@ -213,49 +213,34 @@ function hasMarkedWatchedVideos() {
   return Array.isArray(prefs.markedWatched) && prefs.markedWatched.length > 0;
 }
 
-let markedWatchedMetaQueue = Promise.resolve();
-
-function runMarkedWatchedMetaUpdate(mutate, done) {
+function recordMarkedWatchedRemovals(previousList, nextList) {
+  if (!computeMarkedWatchedRemovals(previousList, nextList, [])) return;
   try {
-    chrome.storage.local.get(MARKED_WATCHED_META_KEY, result => {
-      try {
-        if (chrome.runtime.lastError) return done();
-        const meta = pruneMarkedWatchedMeta(result && result[MARKED_WATCHED_META_KEY], prefs.markedWatched);
-        if (!mutate(meta)) return done();
-        chrome.storage.local.set({ [MARKED_WATCHED_META_KEY]: meta }, () => {
-          if (chrome.runtime.lastError) {
-            logger.warn('Storage set failed:', chrome.runtime.lastError.message);
-          }
-          done();
-        });
-      } catch (e) {
-        logger.warn('Could not update marked watched metadata (context invalidated?)', e);
-        done();
-      }
+    chrome.storage.local.get(MARKED_WATCHED_REMOVALS_KEY, result => {
+      if (chrome.runtime.lastError) return;
+      const removals = computeMarkedWatchedRemovals(
+        previousList,
+        nextList,
+        result && result[MARKED_WATCHED_REMOVALS_KEY],
+      );
+      safeStorageSet('local', { [MARKED_WATCHED_REMOVALS_KEY]: removals });
     });
   } catch (e) {
-    logger.warn('Could not update marked watched metadata (context invalidated?)', e);
-    done();
+    logger.warn('Could not record removed marked videos (context invalidated?)', e);
   }
-}
-
-function updateMarkedWatchedMeta(mutate) {
-  markedWatchedMetaQueue = markedWatchedMetaQueue.then(
-    () => new Promise(resolve => runMarkedWatchedMetaUpdate(mutate, resolve)),
-  );
 }
 
 function setVideoMarkedWatched(videoId, shouldMark, details) {
   const next = computeMarkedWatchedUpdate(prefs.markedWatched, videoId, shouldMark);
   if (!next) return false;
+  const previous = prefs.markedWatched;
+  const updates = { [MARKED_WATCHED_KEY]: next };
+  if (shouldMark && details) {
+    updates[getMarkedWatchedMetaKey(videoId)] = normalizeMarkedWatchedMetaEntry(details.title, details.channel);
+  }
   prefs.markedWatched = next;
-  safeStorageSet('local', { [MARKED_WATCHED_KEY]: next });
-  updateMarkedWatchedMeta(meta => {
-    if (shouldMark && details) {
-      meta[videoId] = normalizeMarkedWatchedMetaEntry(details.title, details.channel);
-    }
-    return true;
-  });
+  safeStorageSet('local', updates);
+  if (!shouldMark) recordMarkedWatchedRemovals(previous, next);
   return true;
 }
 
@@ -265,16 +250,21 @@ const markedWatchedMetaChecked = new Set();
 const flushMarkedWatchedMetaBackfill = debounce(() => {
   const pending = pendingMarkedWatchedMeta;
   pendingMarkedWatchedMeta = new Map();
-  updateMarkedWatchedMeta(meta => {
-    let changed = false;
-    pending.forEach((details, videoId) => {
-      if (meta[videoId] && meta[videoId][0]) return;
-      if (!isVideoMarkedWatched(videoId) || !details.title) return;
-      meta[videoId] = normalizeMarkedWatchedMetaEntry(details.title, details.channel);
-      changed = true;
+  try {
+    chrome.storage.local.get([...pending.keys()].map(getMarkedWatchedMetaKey), result => {
+      if (chrome.runtime.lastError) return;
+      const stored = readMarkedWatchedMetaItems(result);
+      const missing = {};
+      pending.forEach((details, videoId) => {
+        if (stored[videoId] && stored[videoId][0]) return;
+        if (!isVideoMarkedWatched(videoId) || !details.title) return;
+        missing[videoId] = [details.title, details.channel];
+      });
+      if (Object.keys(missing).length) safeStorageSet('local', buildMarkedWatchedMetaItems(missing));
     });
-    return changed;
-  });
+  } catch (e) {
+    logger.warn('Could not update marked watched metadata (context invalidated?)', e);
+  }
 }, 2000);
 
 function queueMarkedWatchedMetaBackfill(videoId, details) {

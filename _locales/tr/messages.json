@@ -389,7 +389,15 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "YouTube'da İzlendi düğmesiyle işaretlediğiniz videolar. İzlenen videolar gibi gizlenirler. Geri getirmek için birini kaldırın. En fazla 3.000 video saklanır: bunu aşınca en eski işaret silinir"
+    "message": "YouTube'da İzlendi düğmesiyle işaretlediğiniz videolar. İzlenen videolar gibi gizlenirler. Geri getirmek için birini kaldırın. En fazla $limit$ video saklanır ve en yeni $synced$ video cihazlarınız arasında senkronize edilir",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "\"$setting$\" filtresini izler: işaretlenen videolar yalnızca bu filtrenin açık olduğu sayfalarda gizlenir",
@@ -398,6 +406,45 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "En yeni $count$ video cihazlarınız arasında senkronize edilir",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_one": {
+    "message": "Diğer $count$ video bu tarayıcıda kalır ve aynı şekilde gizlenir. Başka bir cihaza kopyalamak için burada \"$export$\", orada \"$import$\" düğmesini kullanın",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "Diğer $count$ video bu tarayıcıda kalır ve aynı şekilde gizlenir. Bunları başka bir cihaza kopyalamak için burada \"$export$\", orada \"$import$\" düğmesini kullanın",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "Senkronize değil"
   },
   "manageSwitchOn": {
     "message": "Açık"
@@ -1516,6 +1563,28 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_one": {
+    "message": "$count$ video, en yeni $synced$ video senkronize",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ video, en yeni $synced$ video senkronize",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

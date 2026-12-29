@@ -465,7 +465,15 @@
     }
   },
   "manageMarkedDescription": {
-    "message": "Les vidéos que vous avez marquées avec le bouton Vue sur YouTube. Elles sont masquées comme les vidéos vues. Retirez-en une pour la faire réapparaître. Jusqu'à 3 000 vidéos sont conservées : au-delà, la marque la plus ancienne est supprimée"
+    "message": "Les vidéos que vous avez marquées avec le bouton Vue sur YouTube. Elles sont masquées comme les vidéos vues. Retirez-en une pour la faire réapparaître. Jusqu'à $limit$ vidéos sont conservées, et les $synced$ plus récentes sont synchronisées entre vos appareils",
+    "placeholders": {
+      "limit": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
   },
   "manageMarkedNote": {
     "message": "Suit « $setting$ » : les vidéos marquées ne sont masquées que sur les pages où ce filtre est activé",
@@ -474,6 +482,59 @@
         "content": "$1"
       }
     }
+  },
+  "manageMarkedSyncScopeTitle": {
+    "message": "Les $count$ vidéos les plus récentes sont synchronisées entre vos appareils",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_one": {
+    "message": "L'autre ($count$) reste dans ce navigateur et est masquée de la même façon. Pour la copier sur un autre appareil, utilisez « $export$ » ici et « $import$ » là-bas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_many": {
+    "message": "Les $count$ autres restent dans ce navigateur et sont masquées de la même façon. Pour les copier sur un autre appareil, utilisez « $export$ » ici et « $import$ » là-bas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedSyncScopeText_other": {
+    "message": "Les $count$ autres restent dans ce navigateur et sont masquées de la même façon. Pour les copier sur un autre appareil, utilisez « $export$ » ici et « $import$ » là-bas",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "export": {
+        "content": "$2"
+      },
+      "import": {
+        "content": "$3"
+      }
+    }
+  },
+  "manageMarkedUnsyncedBadge": {
+    "message": "Non synchronisée"
   },
   "manageSwitchOn": {
     "message": "Active"
@@ -1839,6 +1900,39 @@
     "placeholders": {
       "count": {
         "content": "$1"
+      }
+    }
+  },
+  "markedPartlySynced_one": {
+    "message": "$count$ vidéo, les $synced$ dernières synchronisées",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_many": {
+    "message": "$count$ vidéos, les $synced$ dernières synchronisées",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
+      }
+    }
+  },
+  "markedPartlySynced_other": {
+    "message": "$count$ vidéos, les $synced$ dernières synchronisées",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "synced": {
+        "content": "$2"
       }
     }
   },

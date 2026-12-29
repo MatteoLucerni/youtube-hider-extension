@@ -51,8 +51,9 @@ YouTube knows nothing about a video you watched on another account or while your
 - A marked video stays hidden even when its channel or title is whitelisted, since marking it is a choice about that one video
 - In Dim mode the overlay reads **Marked as watched** and carries an **Unmark** button that brings the video back immediately
 - The **Marked as watched** row in the **Lists** tab shows how many videos are marked; **Manage** opens the **Marked as watched** tab of the [Manage page](#manage-page), which lists them newest first with thumbnail, title, channel and date
-- Up to 3,000 videos are kept. Marking one more drops the video marked longest ago. From 2,700 on, the count turns amber and warns about it
-- The list syncs across devices like the channel lists, sharing the same synced storage with them. The channel lists always come first: when both do not fit, syncing of the marked videos pauses, the row shows a "Sync paused" notice, and the list keeps working in this browser. Titles and channels stay on the device where a video was marked; other devices show its thumbnail until they come across the video on YouTube
+- Up to 20,000 videos are kept in the browser where you mark them, and the 3,000 most recent sync across your devices. Past 3,000 nothing is dropped: the older videos stay hidden in every browser that already has them, the Manage page says how many are not synced and marks each of them **Not synced**, and **Export** and **Import** copy them to another device
+- From 19,000 videos on, the count turns amber and warns that past 20,000 the oldest marks are dropped
+- The synced part shares the same synced storage as the channel lists. The channel lists always come first: when both do not fit, syncing of the marked videos pauses, the row shows a "Sync paused" notice, and the list keeps working in this browser. Titles and channels stay on the device where a video was marked; other devices show its thumbnail until they come across the video on YouTube
 
 ### Views Filter
 
@@ -266,7 +267,7 @@ youtube-hider-extension
 
 1. **Content scripts** (13 files in `content/`) load on YouTube pages in the order defined by `manifest.json`. They share a global scope via Chrome's isolated world. `page-bridge.js` is the exception: it runs in the page's `MAIN` world at `document_start` to read YouTube's own internal data and expose a video-id-to-channel cache and the IDs of videos YouTube labels as music via DOM attributes, since the isolated world can read the DOM but not the page's JavaScript globals.
 2. A **MutationObserver** watches for DOM changes and triggers hiding/filtering logic based on your preferences.
-3. Settings are stored in `chrome.storage.sync`, so they follow you across devices. The Channel Whitelist, Channel Blacklist, Title Whitelist and Title Blacklist are the exception: they live in `chrome.storage.local`, and the service worker mirrors them into `chrome.storage.sync` in one compact, compressed payload split into chunks, so they sync too without being capped by the 8 KB per-item sync quota. The marked watched videos work the same way, with their titles and channels kept in `chrome.storage.local` only.
+3. Settings are stored in `chrome.storage.sync`, so they follow you across devices. The Channel Whitelist, Channel Blacklist, Title Whitelist and Title Blacklist are the exception: they live in `chrome.storage.local`, and the service worker mirrors them into `chrome.storage.sync` in one compact, compressed payload split into chunks, so they sync too without being capped by the 8 KB per-item sync quota. The marked watched videos work the same way for the 3,000 most recent ones; the older ones, and all titles and channels, are kept in `chrome.storage.local` only.
 4. The **header button** (`content/header-button.js`) uses a closed Shadow DOM to encapsulate its styles from the host page. Its settings dropdown embeds `popup/popup.html` in an `<iframe>`, created fresh on every open, so the dropdown is always the same, unmodified popup UI.
 5. The **background service worker** manages badge updates, extension lifecycle events and messaging between popup/content scripts.
 
